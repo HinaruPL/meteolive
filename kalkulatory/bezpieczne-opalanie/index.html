@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator bezpiecznego opalania online — bezpieczny czas słońca | MeteoLive</title>
+  <meta name="description" content="Oblicz bezpieczny czas przebywania na słońcu. Kalkulator indeksu UV, fototypów skóry oraz filtrów SPF. Sprawdź indeks UV dla swojego miasta online.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/bezpieczne-opalanie/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator bezpiecznego opalania | MeteoLive">
+  <meta property="og:description" content="Oblicz dopuszczalny czas opalania i dobierz filtr SPF na podstawie indeksu UV i fototypu skóry.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/bezpieczne-opalanie/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator bezpiecznego opalania",
+          "item": "https://meteolive.pl/kalkulatory/bezpieczne-opalanie/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest fototyp skóry i jak wpływa na opalanie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fototyp skóry to klasyfikacja wrażliwości skóry na promieniowanie UV według skali Fitzpatricka (od 1 do 6). Osoby o jasnej karnacji (fototyp 1 i 2) ulegają poparzeniom bardzo szybko, podczas gdy ciemniejsze karnacje (fototyp 5 i 6) wykazują wyższą naturalną odporność."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co oznacza wskaźnik SPF na kremach ochronnych?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SPF (Sun Protection Factor) określa zdolność filtra do ochrony przed poparzeniem wywołanym promieniowaniem UV-B. Przykładowo, SPF 30 w teorii pozwala na trzydziestokrotne wydłużenie czasu bezpiecznego przebywania na słońcu."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Bezpieczne opalanie</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Bezpieczeństwo przeciwsłoneczne</span>
+        <h1>Kalkulator bezpiecznego opalania.</h1>
+        <p class="lead">Sprawdź maksymalny bezpieczny czas ekspozycji na słońce przed wystąpieniem oparzeń. Skorzystaj z wyszukiwarki miast lub asystenta, by pobrać aktualny indeks UV.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <div class="calc-grid">
+          <div>
+            <h2>Dobierz parametry ekspozycji</h2>
+            <form id="uv-form">
+              <div class="calc-form-group">
+                <label for="uv-search-input">Wyszukaj miasto (aby automatycznie pobrać indeks UV):</label>
+                <div class="calc-search-container">
+                  <input class="calc-input" id="uv-search-input" type="search" placeholder="Wpisz nazwę miasta (np. Gdańsk, Warszawa)..." autocomplete="off">
+                  <div class="calc-search-results" id="uv-search-results" style="display: none;"></div>
+                </div>
+                <span id="uv-fetch-status" style="font-size: 0.85rem; color: var(--accent-2); display: block; margin-top: 4px;"></span>
+              </div>
+
+              <div class="calc-form-group">
+                <label for="uv-preset">Lub wybierz przybliżone nasłonecznienie:</label>
+                <select class="calc-select" id="uv-preset">
+                  <option value="">-- Wybierz warunki (lub wpisz indeks ręcznie poniżej) --</option>
+                  <option value="9">Lato, bezchmurne południe (Indeks UV: 9)</option>
+                  <option value="6">Lato, popołudnie / lekkie chmury (Indeks UV: 6)</option>
+                  <option value="4">Wiosna/Jesień, bezchmurnie (Indeks UV: 4)</option>
+                  <option value="2">Zima / Pełne zachmurzenie (Indeks UV: 2)</option>
+                </select>
+              </div>
+
+              <div class="calc-form-group">
+                <label for="uv-input">Indeks UV (od 0 do 12):</label>
+                <input class="calc-input" id="uv-input" type="number" value="5" min="0" max="12" step="0.1" required>
+              </div>
+
+              <div class="calc-form-group">
+                <label for="skin-select">Fototyp skóry (Fitzpatrick):</label>
+                <select class="calc-select" id="skin-select" required>
+                  <option value="1">Fototyp I (Celtycki) — bardzo jasna skóra, piegi, łatwo ulega oparzeniom, nigdy się nie opala</option>
+                  <option value="2" selected>Fototyp II (Północnoeuropejski) — jasna skóra, łatwo ulega oparzeniom, opala się słabo</option>
+                  <option value="3">Fototyp III (Środkowoeuropejski) — skóra lekko śniada, rzadko ulega oparzeniom, opala się dobrze</option>
+                  <option value="4">Fototyp IV (Południowoeuropejski) — skóra śniada/oliwkowa, oparzenia rzadkie, opala się łatwo i mocno</option>
+                  <option value="5">Fototyp V (Azjatycki/Mulaci) — skóra ciemnobrązowa, oparzenia skrajnie rzadkie</option>
+                  <option value="6">Fototyp VI (Afrykański) — skóra bardzo ciemna/czarna, nigdy nie ulega oparzeniom</option>
+                </select>
+              </div>
+
+              <div class="calc-form-group">
+                <label for="spf-select">Zastosowany filtr przeciwsłoneczny (SPF):</label>
+                <select class="calc-select" id="spf-select" required>
+                  <option value="1">Brak filtra ochronnego (SPF 1)</option>
+                  <option value="15">Niska ochrona (SPF 15)</option>
+                  <option value="30">Wysoka ochrona (SPF 30)</option>
+                  <option value="50">Bardzo wysoka ochrona (SPF 50)</option>
+                </select>
+              </div>
+
+              <button class="calc-btn calc-btn-primary" type="button" id="calc-btn">OBLICZ BEZPIECZNY CZAS SŁOŃCA</button>
+            </form>
+          </div>
+
+          <div>
+            <h2>Wyniki kalkulacji</h2>
+            <div class="calc-result-box" id="result-box">
+              <p style="text-align: center; color: var(--muted); margin: 40px 0;">Wprowadź dane i kliknij przycisk obliczeń...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Fizyka i biologia promieniowania ultrafioletowego</h2>
+        <p>Promieniowanie ultrafioletowe (UV) stanowi część spektrum promieniowania słonecznego o długości fali krótszej niż światło widzialne. Ze względu na działanie biologiczne dzieli się je na trzy pasma:</p>
+        <ul>
+          <li><strong>UV-C (100–280 nm):</strong> Promieniowanie o najwyższej energii, które jest całkowicie pochłaniane przez ziemską warstwę ozonową. Nie dociera do powierzchni Ziemi.</li>
+          <li><strong>UV-B (280–315 nm):</strong> Stanowi około 5% promieniowania docierającego do lądu. Odpowiada za syntezę witaminy D w skórze, ale jednocześnie wywołuje rumień, poparzenia słoneczne oraz bezpośrednio uszkadza DNA komórkowe, zwiększając ryzyko rozwoju nowotworów skóry.</li>
+          <li><strong>UV-A (315–400 nm):</strong> Stanowi 95% docierającego promieniowania. Przenika do głębszych warstw skóry właściwej, niszcząc włókna kolagenowe (fotostarzenie) i generując wolne rodniki odpowiedzialne za uszkodzenia pośrednie.</li>
+        </ul>
+
+        <h3>Dermatologiczna skala Fitzpatricka</h3>
+        <p>Wrażliwość na promieniowanie UV różni się w zależności od stężenia melaniny w naskórku. W 1975 roku dermatolog Thomas B. Fitzpatrick stworzył klasyfikację określającą fototypy skóry na podstawie skłonności do oparzeń i zdolności do opalenizny. Każdy fototyp ma określoną tzw. **minimalną dawkę rumieniową (MED)**, wyrażaną w dżulach na metr kwadratowy (\(\text{J/m}^2\)). Dla fototypu I dawka MED wynosi około \(200\text{ J/m}^2\), natomiast dla odpornego fototypu IV wynosi już ponad \(450\text{ J/m}^2\).</p>
+
+        <h3>Rola wskaźnika SPF w fotoprotekcji</h3>
+        <p>Wskaźnik SPF (Sun Protection Factor) określa skuteczność ochrony przed promieniowaniem UV-B. W teorii SPF określa krotność wydłużenia czasu bezpiecznej ekspozycji przed wystąpieniem poparzenia. Matematyczny model bezpiecznego czasu opalania (\(t_{\text{safe}}\) w minutach) definiuje wzór:</p>
+        
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ t_{\text{safe}} = \frac{C_{\text{phototype}} \cdot \text{SPF}}{\text{UV}} \]
+        </div>
+        
+        <p>Gdzie \(C_{\text{phototype}}\) to stała fizjologiczna przypisana do fototypu skóry (np. 8 dla fototypu I, 14 dla fototypu III), a \(\text{UV}\) to aktualna wartość Indeksu UV. Należy jednak pamiętać, że w rzeczywistości żaden filtr nie chroni w 100%, a pot i woda zmywają warstwę ochronną, dlatego zaleca się ponowne nakładanie kremu co 2 godziny.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/najpopularniejsze-miasta-pogoda/">Najpopularniejsze miasta</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/radar-wiatru/">Radar wiatru</a> · <a href="/mapa-temperatury/">Mapa temperatury</a> · <a href="/ostrzezenia-pogodowe/">Ostrzeżenia pogodowe</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    (function() {
+      // Form elements
+      const uvInput = document.getElementById('uv-input');
+      const uvPreset = document.getElementById('uv-preset');
+      const skinSelect = document.getElementById('skin-select');
+      const spfSelect = document.getElementById('spf-select');
+      const calcBtn = document.getElementById('calc-btn');
+      const resultBox = document.getElementById('result-box');
+
+      // Search elements
+      const searchInput = document.getElementById('uv-search-input');
+      const searchResults = document.getElementById('uv-search-results');
+      const fetchStatus = document.getElementById('uv-fetch-status');
+
+      // Get parameters from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const uvParam = urlParams.get('uv');
+      if (uvParam) {
+        const parsedUv = parseFloat(uvParam);
+        if (!Number.isNaN(parsedUv) && parsedUv >= 0 && parsedUv <= 12) {
+          uvInput.value = parsedUv.toFixed(1);
+          fetchStatus.textContent = 'Wczytano indeks UV z parametrów strony: ' + parsedUv.toFixed(1);
+        }
+      }
+
+      // Handler for preset select
+      uvPreset.addEventListener('change', function() {
+        if (uvPreset.value) {
+          uvInput.value = uvPreset.value;
+        }
+      });
+
+      // City search inside calculator
+      let searchTimeout = null;
+
+      async function performSearch() {
+        const query = searchInput.value.trim().toLowerCase();
+        if (query.length < 2) {
+          searchResults.style.display = 'none';
+          return;
+        }
+
+        // Cities database is loaded globally in script.js as weatherCities
+        // Let's filter weatherCities
+        if (typeof weatherCities === 'undefined' || !weatherCities.length) {
+          // If not loaded, let's fetch it now
+          try {
+            const res = await fetch('/data/weather-cities.json');
+            window.weatherCities = await res.json();
+          } catch {
+            return;
+          }
+        }
+
+        const matches = weatherCities.filter(c => 
+          c.name.toLowerCase().includes(query) || c.slug.toLowerCase().includes(query)
+        ).slice(0, 5);
+
+        if (matches.length) {
+          searchResults.innerHTML = matches.map(c => `
+            <button class="calc-search-item" type="button" data-lat="${c.lat}" data-lon="${c.lon}" data-name="${c.name}">
+              ${c.name} (${c.voivodeship})
+            </button>
+          `).join('');
+          searchResults.style.display = 'block';
+        } else {
+          searchResults.style.display = 'none';
+        }
+      }
+
+      searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(performSearch, 150);
+      });
+
+      // Calculate UV based on coordinates, hour, day of year and clouds
+      function estimateUV(lat, lon, cloudPercent) {
+        const now = new Date();
+        
+        // 1. Calculate Solar Altitude (Elevation)
+        // Simple astronomical estimation
+        const hour = now.getUTCHours() + 1.0; // Estimate Polish timezone (approx UTC+1 / UTC+2)
+        const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+        
+        // Solar declination (approx)
+        const declination = 23.45 * Math.sin((360 / 365) * (dayOfYear - 80) * Math.PI / 180);
+        
+        // Hour angle (approx)
+        const hourAngle = (hour - 12) * 15;
+        
+        // sin(Elevation) = sin(Lat) * sin(Decl) + cos(Lat) * cos(Decl) * cos(HA)
+        const latRad = lat * Math.PI / 180;
+        const declRad = declination * Math.PI / 180;
+        const haRad = hourAngle * Math.PI / 180;
+        
+        const sinElevation = Math.sin(latRad) * Math.sin(declRad) + 
+                             Math.cos(latRad) * Math.cos(declRad) * Math.cos(haRad);
+        
+        const elevationRad = Math.asin(sinElevation);
+        const elevationDeg = elevationRad * 180 / Math.PI;
+        
+        if (elevationDeg <= 0) return 0.0;
+        
+        // 2. Base clear sky UV Index
+        // Maximum UV at equator in June is ~12. Clear sky index scales with sin(Elevation)
+        let clearSkyUv = 12.5 * sinElevation;
+        
+        // Seasonal adjust (e.g. ozone thickness / atmospheric mass)
+        // High index in summer, lower in winter
+        const seasonalFactor = 0.8 + 0.2 * Math.cos((360/365)*(dayOfYear - 172)*Math.PI/180);
+        clearSkyUv *= seasonalFactor;
+        
+        // 3. Clouds attenuation
+        // formula: UV = ClearSky * (1 - 0.7 * (clouds/100)^2)
+        const cloudFactor = 1.0 - 0.75 * Math.pow(cloudPercent / 100, 2);
+        
+        const finalUv = Math.max(0.0, clearSkyUv * cloudFactor);
+        return parseFloat(finalUv.toFixed(1));
+      }
+
+      searchResults.addEventListener('click', async function(e) {
+        const btn = e.target.closest('.calc-search-item');
+        if (!btn) return;
+
+        const name = btn.dataset.name;
+        const lat = parseFloat(btn.dataset.lat);
+        const lon = parseFloat(btn.dataset.lon);
+
+        searchResults.style.display = 'none';
+        searchInput.value = name;
+        fetchStatus.textContent = 'Pobieram dane prognozy dla miasta: ' + name + '...';
+
+        try {
+          // Fetch compact forecast from MET Norway
+          const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`);
+          if (!res.ok) throw new Error('MET Norway error');
+          const data = await res.json();
+          
+          // Get cloud cover
+          const currentDetails = data.properties.timeseries[0].data.instant.details;
+          const cloudPercent = currentDetails.cloud_area_fraction ?? 0;
+
+          // Estimate UV index
+          const calculatedUv = estimateUV(lat, lon, cloudPercent);
+          uvInput.value = calculatedUv;
+          
+          fetchStatus.textContent = `Zaczytano dane dla: ${name} (Zachmurzenie: ${cloudPercent}%, Szacowany Indeks UV: ${calculatedUv})`;
+          calculateSafeTime(); // Auto-recalculate
+        } catch (error) {
+          console.error(error);
+          fetchStatus.textContent = 'Błąd pobierania danych. Wpisz wartość UV ręcznie.';
+        }
+      });
+
+      // Close search results when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.calc-search-container')) {
+          searchResults.style.display = 'none';
+        }
+      });
+
+      function calculateSafeTime() {
+        const UV = parseFloat(uvInput.value);
+        const phototype = parseInt(skinSelect.value);
+        const SPF = parseInt(spfSelect.value);
+
+        if (Number.isNaN(UV) || UV < 0) {
+          resultBox.innerHTML = '<p class="calc-alert calc-alert-danger">Wprowadź prawidłową wartość Indeksu UV!</p>';
+          return;
+        }
+
+        if (UV === 0) {
+          resultBox.innerHTML = `
+            <h3 class="calc-result-title">Brak zagrożenia oparzeniami</h3>
+            <p>Indeks UV wynosi <strong>0</strong>. Oznacza to, że promieniowanie ultrafioletowe nie dociera do powierzchni ziemi (np. w nocy lub podczas bardzo grubej warstwy chmur chłodnego frontu).</p>
+            <div class="calc-alert calc-alert-success">
+              <div>
+                <strong>Bezpiecznie</strong>
+                <p style="margin: 5px 0 0; font-size: 0.88rem; font-weight: normal; color: inherit;">Możesz przebywać na zewnątrz bez ograniczeń czasowych i filtrów ochronnych.</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Phototype constants (C_phototype / safe baseline minutes)
+        // Fitzpatrick photo factor
+        let C_phototype = 10;
+        if (phototype === 1) C_phototype = 7;
+        else if (phototype === 2) C_phototype = 10;
+        else if (phototype === 3) C_phototype = 14;
+        else if (phototype === 4) C_phototype = 18;
+        else if (phototype === 5) C_phototype = 25;
+        else if (phototype === 6) C_phototype = 45;
+
+        // safe time formula: t_safe = C_phototype * SPF / UV
+        const safeMinutes = (C_phototype * SPF) / UV;
+        const roundedMinutes = Math.round(safeMinutes);
+
+        let riskClass = 'calc-alert-success';
+        let riskText = 'NISKIE RYZYKO OPARZENIA';
+        let riskDesc = 'Skóra jest dobrze zabezpieczona. Pamiętaj jednak, by nałożyć krem ponownie po wyjściu z wody.';
+
+        if (safeMinutes < 20) {
+          riskClass = 'calc-alert-danger';
+          riskText = 'BARDZO WYSOKIE RYZYKO POPARZENIA';
+          riskDesc = 'Czas bezpiecznej ekspozycji jest skrajnie krótki. Unikaj słońca w godzinach 11:00-15:00, załóż nakrycie głowy i koniecznie zastosuj wyższy filtr SPF!';
+        } else if (safeMinutes < 45) {
+          riskClass = 'calc-alert-warning';
+          riskText = 'UMIARKOWANE RYZYKO POPARZENIA';
+          riskDesc = 'Uważaj na słońce. Nakładaj filtr SPF obficie i noś okulary przeciwsłoneczne z filtrem UV.';
+        }
+
+        // Standard recommended SPF table
+        let recommendedSpf = 'SPF 15';
+        if (UV >= 8) recommendedSpf = 'SPF 50';
+        else if (UV >= 4) recommendedSpf = 'SPF 30';
+
+        resultBox.innerHTML = `
+          <h3 class="calc-result-title">Wyniki kalkulacji</h3>
+          <p>Indeks UV: <strong>${UV.toFixed(1)}</strong></p>
+          <p>Fototyp skóry: <strong>Fototyp ${phototype}</strong></p>
+          <p>Zastosowana ochrona: <strong>SPF ${SPF}</strong></p>
+          
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 15px 0;">
+          
+          <p style="font-size: 1.15rem;">Maksymalny czas bezpiecznego opalania:</p>
+          <p style="font-size: 2.5rem; font-weight: 900; color: var(--accent); margin: 5px 0;">
+            ${roundedMinutes} minut
+          </p>
+
+          <p style="margin-top: 15px;">Minimalny zalecany filtr SPF dla tej pogody: <strong style="color: var(--accent-2);">${recommendedSpf}</strong></p>
+
+          <div class="calc-alert ${riskClass}">
+            <div>
+              <strong>${riskText}</strong>
+              <p style="margin: 5px 0 0; font-size: 0.88rem; font-weight: normal; color: inherit;">${riskDesc}</p>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-top: 16px; line-height: 1.5;">*Uwaga: Kalkulator podaje wartości szacunkowe dla zdrowej skóry. Rzeczywisty czas może być krótszy z powodu spocenia się, kontaktu z piaskiem, wodą lub wiatrem.</p>
+        `;
+      }
+
+      calcBtn.addEventListener('click', calculateSafeTime);
+    })();
+  </script>
+</body>
+</html>

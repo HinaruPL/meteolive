@@ -161,7 +161,7 @@ function cityPage(city) {
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <header class="site-header"><div class="container nav"><a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a><nav class="nav-links" aria-label="Główna nawigacja"><a href="/radar-burz/">Burze</a><a href="/radar-opadow/">Opady</a><a href="/radar-wiatru/">Wiatr</a><a href="/mapa-temperatury/">Temperatura</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/pogoda/">Pogoda</a></nav></div></header>
+  <header class="site-header"><div class="container nav"><a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a><nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav></div></header>
   <main>
     <section class="hero"><div class="container"><nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/pogoda/">Pogoda</a><span>›</span><a href="/pogoda/${escapeHtml(city.voivodeshipSlug)}/">${voivodeship}</a><span>›</span><span>${name}</span></nav><span class="eyebrow"><span class="pulse"></span> Pogoda dla miasta</span><h1>Pogoda ${name}.</h1><p class="lead">Sprawdź lokalną prognozę pogody dla miasta ${name}, radar opadów ustawiony na okolice miasta, radar burz, mapę wiatru, temperaturę oraz oficjalne ostrzeżenia pogodowe. Województwo: ${voivodeship}. Powiat: ${county}.</p></div></section>
 
@@ -277,7 +277,7 @@ function cityPage(city) {
   <footer class="footer">
     <div class="container footer-grid">
       <span>© <span data-year></span> MeteoLive</span>
-      <span><a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
     </div>
   </footer>
   <script src="/script.js?v=city-search-ranking-20260614"></script>

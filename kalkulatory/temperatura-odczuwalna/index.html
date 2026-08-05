@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator temperatury odczuwalnej (Wind Chill / Humidex) | MeteoLive</title>
+  <meta name="description" content="Oblicz temperaturę odczuwalną online. Sprawdź wpływ wiatru (wskaźnik Wind Chill) oraz wpływ wilgotności (indeks Humidex) na ludzki organizm.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/temperatura-odczuwalna/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator temperatury odczuwalnej | MeteoLive">
+  <meta property="og:description" content="Oblicz wskaźniki odczuwalności termicznej (wiatr i wilgotność) na podstawie danych pogodowych.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/temperatura-odczuwalna/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator temperatury odczuwalnej",
+          "item": "https://meteolive.pl/kalkulatory/temperatura-odczuwalna/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym różni się wskaźnik Wind Chill od indeksu Humidex?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wskaźnik Wind Chill mierzy wychładzający wpływ wiatru przy niskich temperaturach (poniżej 10°C). Indeks Humidex mierzy parność i obciążenie organizmu gorącym, wilgotnym powietrzem przy wysokich temperaturach (powyżej 20°C)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dlaczego wiatr obniża temperaturę odczuwalną?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wiatr przyspiesza odprowadzanie ciepła z powierzchni skóry, zdmuchując cienką warstwę nagrzanego powietrza izolującą ciało od chłodnego otoczenia. Zwiększa to tempo parowania potu, wywołując uczucie większego chłodu."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Temperatura odczuwalna</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Wpływ aury na organizm</span>
+        <h1>Jak odczuwamy temperaturę?</h1>
+        <p class="lead">Wpisz rzeczywiste parametry pogody, aby obliczyć temperaturę odczuwalną z uwzględnieniem siły wiatru (Wind Chill) lub wilgotności względnej (Humidex).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <div class="calc-grid">
+          <div>
+            <h2>Kalkulator odczuwalności termicznej</h2>
+            <form id="feels-form">
+              <div class="calc-form-group">
+                <label for="temp-val">Rzeczywista temperatura powietrza (°C):</label>
+                <input class="calc-input" id="temp-val" type="number" value="5" min="-50" max="50" step="0.5" required>
+              </div>
+
+              <div class="calc-form-group">
+                <label for="wind-val">Prędkość wiatru:</label>
+                <div style="display: grid; grid-template-columns: 1fr auto; gap: 8px;">
+                  <input class="calc-input" id="wind-val" type="number" value="15" min="0" max="150" step="0.5">
+                  <select class="calc-select" id="wind-unit">
+                    <option value="kmh">km/h</option>
+                    <option value="ms">m/s</option>
+                    <option value="knots">węzły</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="calc-form-group">
+                <label for="humidity-val">Wilgotność względna (%):</label>
+                <input class="calc-input" id="humidity-val" type="number" value="60" min="0" max="100" step="1">
+              </div>
+
+              <button class="calc-btn calc-btn-primary" type="button" id="calc-btn">OBLICZ TEMPERATURĘ ODCZUWALNĄ</button>
+            </form>
+          </div>
+
+          <div>
+            <h2>Wynik kalkulacji</h2>
+            <div class="calc-result-box" id="result-box">
+              <p style="text-align: center; color: var(--muted); margin: 40px 0;">Wprowadź dane i kliknij przycisk obliczeń...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Fizjologiczne mechanizmy odczuwania temperatury</h2>
+        <p>Rzeczywista temperatura otoczenia mierzona w cieniu na wysokości 2 metrów (zgodnie ze standardami WMO) rzadko odpowiada temu, co naprawdę czuje ludzkie ciało. Nasza skóra reaguje na przepływ energii cieplnej, na który wpływają dwa kluczowe procesy fizyczne: konwekcja (wymuszona przez ruch powietrza) oraz parowanie wody.</p>
+
+        <h3>Wskaźnik Wind Chill — chłodzący wpływ wiatru</h3>
+        <p>Gdy na zewnątrz jest chłodno (poniżej 10°C), a powietrze porusza się szybko, wiatr usuwa warstwę ciepłego, nasyconego wilgocią powietrza, która tworzy naturalny bufor izolacyjny wokół naszego ciała. Prowadzi to do szybkiego wychładzania skóry drogą konwekcji. Wskaźnik Wind Chill (WCT) został opracowany przez naukowców z Kanady i USA (w oparciu o badania zachowania tkanek w niskich temperaturach) i opisuje go wzór:</p>
+
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ T_{WC} = 13.12 + 0.6215 \cdot T - 11.37 \cdot V^{0.16} + 0.3965 \cdot T \cdot V^{0.16} \]
+        </div>
+
+        <p>Gdzie \(T\) to rzeczywista temperatura powietrza (°C), a \(V\) to prędkość wiatru wyrażona w kilometrach na godzinę (km/h). Model ten ma zastosowanie przy wietrze silniejszym niż 4.8 km/h oraz temperaturze równej lub niższej niż 10°C.</p>
+
+        <h3>Indeks Humidex — parność i wilgotność w upalne dni</h3>
+        <p>Gdy na zewnątrz panują wysokie temperatury (powyżej 20°C), ludzki organizm chroni się przed przegrzaniem głównie poprzez pocenie się – odparowanie 1 grama wody (potu) z powierzchni skóry pobiera z ciała około 2.4 kilodżuli energii (ciepła parowania). Jeśli jednak powietrze jest skrajnie wilgotne, różnica ciśnień pary wodnej między skórą a otoczeniem spada, co drastycznie hamuje parowanie. Pot spływa po ciele, nie chłodząc go, co grozi udarem cieplnym.</p>
+        <p>Kanadyjski indeks *Humidex* (skrót od *Humidity Index*) szacuje to zjawisko za pomocą ciśnienia pary wodnej (\(e\)). Wzór ma postać:</p>
+
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ \text{Humidex} = T + \frac{5}{9} \cdot (e - 10) \]
+        </div>
+
+        <p>Gdzie \(e\) to rzeczywiste ciśnienie pary wodnej wyrażone w hektopaskalach (hPa), obliczane na podstawie temperatury (\(T\)) i wilgotności względnej (\(RH\)) przy użyciu formuły Magnusa:</p>
+
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ e = 6.11 \cdot 10^{\frac{7.5 \cdot T}{237.3 + T}} \cdot \frac{RH}{100} \]
+        </div>
+
+        <p>Wskaźnik Humidex powyżej 40 oznacza skrajną uciążliwość i zagrożenie dla zdrowia (wymagane ograniczenie wysiłku fizycznego), a wartości powyżej 45 mogą wywołać udar cieplny przy najmniejszej aktywności.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/najpopularniejsze-miasta-pogoda/">Najpopularniejsze miasta</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/radar-wiatru/">Radar wiatru</a> · <a href="/mapa-temperatury/">Mapa temperatury</a> · <a href="/ostrzezenia-pogodowe/">Ostrzeżenia pogodowe</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    (function() {
+      const tempVal = document.getElementById('temp-val');
+      const windVal = document.getElementById('wind-val');
+      const windUnit = document.getElementById('wind-unit');
+      const humidityVal = document.getElementById('humidity-val');
+      const resultBox = document.getElementById('result-box');
+      const calcBtn = document.getElementById('calc-btn');
+
+      function calculate() {
+        const T = parseFloat(tempVal.value);
+        let W = parseFloat(windVal.value) || 0;
+        const H = parseFloat(humidityVal.value) || 0;
+
+        if (Number.isNaN(T)) {
+          resultBox.innerHTML = '<p class="calc-alert calc-alert-danger">Wprowadź poprawną wartość temperatury!</p>';
+          return;
+        }
+
+        // Convert wind to km/h
+        const unit = windUnit.value;
+        let windKmh = W;
+        if (unit === 'ms') {
+          windKmh = W * 3.6;
+        } else if (unit === 'knots') {
+          windKmh = W * 1.852;
+        }
+
+        let resultHtml = '';
+
+        if (T <= 10 && windKmh >= 4.8) {
+          // Wind Chill calculation
+          // formula: WCT = 13.12 + 0.6215*T - 11.37*(V^0.16) + 0.3965*T*(V^0.16)
+          const powV = Math.pow(windKmh, 0.16);
+          const wct = 13.12 + 0.6215 * T - 11.37 * powV + 0.3965 * T * powV;
+          
+          let alertClass = 'calc-alert-success';
+          let alertTitle = 'Zadowalające samopoczucie';
+          let alertDesc = 'Brak bezpośredniego zagrożenia odmrożeniami. Pamiętaj jednak o odpowiednim ubiorze przy dłuższym przebywaniu na wietrze.';
+
+          if (wct <= -28) {
+            alertClass = 'calc-alert-danger';
+            alertTitle = 'Skrajne wychłodzenie — ryzyko odmrożeń!';
+            alertDesc = 'Odsłonięta skóra może ulec odmrożeniu w czasie krótszym niż 10-15 minut. Bezwzględnie unikaj dłuższego przebywania na zewnątrz.';
+          } else if (wct <= -10) {
+            alertClass = 'calc-alert-warning';
+            alertTitle = 'Wyraźne wychłodzenie organizmu';
+            alertDesc = 'Wysokie ryzyko szybkiego wychłodzenia. Noś ciepłą odzież chroniącą przed wiatrem (czapka, rękawiczki).';
+          }
+
+          resultHtml = `
+            <h3 class="calc-result-title">Wynik: Wskaźnik Wind Chill</h3>
+            <p>Zastosowano algorytm chłodzenia wiatrem dla temperatur niskich.</p>
+            <p>Rzeczywista temperatura: <strong>${T.toFixed(1)}°C</strong></p>
+            <p>Prędkość wiatru: <strong>${W.toFixed(1)} ${unit}</strong> (ok. ${windKmh.toFixed(1)} km/h)</p>
+            
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 15px 0;">
+            
+            <p style="font-size: 1.15rem;">Temperatura odczuwalna:</p>
+            <p style="font-size: 2.5rem; font-weight: 900; color: var(--accent); margin: 5px 0;">
+              ${Math.round(wct)}°C <span style="font-size: 1.25rem; font-weight: normal; color: var(--muted);">(${wct.toFixed(1)}°C)</span>
+            </p>
+
+            <div class="calc-alert ${alertClass}">
+              <div>
+                <strong>${alertTitle}</strong>
+                <p style="margin: 5px 0 0; font-size: 0.88rem; font-weight: normal; color: inherit;">${alertDesc}</p>
+              </div>
+            </div>
+          `;
+        } else if (T >= 20) {
+          // Humidex calculation
+          // formula: e = 6.11 * 10^(7.5 * T / (237.3 + T)) * (H / 100)
+          // Humidex = T + 5/9 * (e - 10)
+          const exponent = (7.5 * T) / (237.3 + T);
+          const e = 6.11 * Math.pow(10, exponent) * (H / 100);
+          const humidex = T + (5/9) * (e - 10);
+          
+          let alertClass = 'calc-alert-success';
+          let alertTitle = 'Komfort termiczny lub mały dyskomfort';
+          let alertDesc = 'Warunki sprzyjające aktywności na świeżym powietrzu. Pamiętaj o regularnym piciu wody.';
+
+          if (humidex >= 45) {
+            alertClass = 'calc-alert-danger';
+            alertTitle = 'Skrajne zagrożenie udarem cieplnym!';
+            alertDesc = 'Praca lub ćwiczenia fizyczne są niedozwolone. Bezwzględnie szukaj chłodnego, klimatyzowanego pomieszczenia.';
+          } else if (humidex >= 40) {
+            alertClass = 'calc-alert-danger';
+            alertTitle = 'Wysokie obciążenie organizmu (gorąco i wilgotno)';
+            alertDesc = 'Unikaj wysiłku na zewnątrz. Ryzyko wystąpienia skurczów termicznych i udaru cieplnego przy dłuższej ekspozycji.';
+          } else if (humidex >= 30) {
+            alertClass = 'calc-alert-warning';
+            alertTitle = 'Uczucie parności i dyskomfortu';
+            alertDesc = 'Ogranicz intensywne ćwiczenia. Dbaj o regularne nawadnianie organizmu i noś przewiewną odzież.';
+          }
+
+          resultHtml = `
+            <h3 class="calc-result-title">Wynik: Indeks Humidex</h3>
+            <p>Zastosowano algorytm parności i wilgotności dla temperatur ciepłych.</p>
+            <p>Rzeczywista temperatura: <strong>${T.toFixed(1)}°C</strong></p>
+            <p>Wilgotność względna: <strong>${H}%</strong></p>
+            <p>Ciśnienie pary wodnej (e): <strong>${e.toFixed(1)} hPa</strong></p>
+            
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 15px 0;">
+            
+            <p style="font-size: 1.15rem;">Temperatura odczuwalna (wilgotnościowa):</p>
+            <p style="font-size: 2.5rem; font-weight: 900; color: var(--accent); margin: 5px 0;">
+              ${Math.round(humidex)}°C <span style="font-size: 1.25rem; font-weight: normal; color: var(--muted);">(${humidex.toFixed(1)}°C)</span>
+            </p>
+
+            <div class="calc-alert ${alertClass}">
+              <div>
+                <strong>${alertTitle}</strong>
+                <p style="margin: 5px 0 0; font-size: 0.88rem; font-weight: normal; color: inherit;">${alertDesc}</p>
+              </div>
+            </div>
+          `;
+        } else {
+          // Normal range (between 10°C and 20°C, or low wind)
+          // Simple estimate blending both or returning real temperature
+          resultHtml = `
+            <h3 class="calc-result-title">Wynik: Zakres neutralny</h3>
+            <p>Wprowadzone parametry znajdują się w zakresie umiarkowanym (między 10°C a 20°C). Wiatry lub wilgotność nie wywołują skrajnych reakcji termicznych.</p>
+            <p>Rzeczywista temperatura: <strong>${T.toFixed(1)}°C</strong></p>
+            
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 15px 0;">
+            
+            <p style="font-size: 1.15rem;">Temperatura odczuwalna:</p>
+            <p style="font-size: 2.5rem; font-weight: 900; color: var(--accent); margin: 5px 0;">
+              ${Math.round(T)}°C
+            </p>
+
+            <div class="calc-alert calc-alert-success">
+              <div>
+                <strong>Optymalne warunki otoczenia</strong>
+                <p style="margin: 5px 0 0; font-size: 0.88rem; font-weight: normal; color: inherit;">Temperatura nie wywołuje skrajnego wychłodzenia ani przegrzania organizmu. Ciesz się pogodą!</p>
+              </div>
+            </div>
+          `;
+        }
+
+        resultBox.innerHTML = resultHtml;
+      }
+
+      calcBtn.addEventListener('click', calculate);
+    })();
+  </script>
+</body>
+</html>

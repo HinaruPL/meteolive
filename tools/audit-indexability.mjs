@@ -14,6 +14,8 @@ const requiredHubPaths = [
   '/najpopularniejsze-miasta-pogoda/',
   '/poradniki/',
   '/skad-bierzemy-dane-pogodowe/',
+  '/kalkulatory/',
+  '/slownik/',
 ];
 
 const canonicalSamplePaths = [
@@ -29,6 +31,12 @@ const canonicalSamplePaths = [
   '/pogoda-w-gorach/',
   '/najpopularniejsze-miasta-pogoda/',
   '/skad-bierzemy-dane-pogodowe/',
+  '/kalkulatory/',
+  '/kalkulatory/odleglosc-od-burzy/',
+  '/kalkulatory/temperatura-odczuwalna/',
+  '/kalkulatory/bezpieczne-opalanie/',
+  '/kalkulatory/quiz-burzowy/',
+  '/slownik/',
 ];
 
 function readUtf8(filePath) {
@@ -98,6 +106,8 @@ const htmlScanRoots = [
   'radar-wiatru',
   'regulamin',
   'skad-bierzemy-dane-pogodowe',
+  'kalkulatory',
+  'slownik',
 ];
 
 function collectHtmlFilesFromPath(targetPath) {

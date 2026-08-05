@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator odległości od burzy — stoper burzowy | MeteoLive</title>
+  <meta name="description" content="Oblicz jak daleko jest burza i piorun za pomocą interaktywnego stopera burzowego. Sprawdź czas między błyskiem a grzmotem i ocen ryzyko.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/odleglosc-od-burzy/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator odległości od burzy — stoper | MeteoLive">
+  <meta property="og:description" content="Interaktywny stoper i kalkulator odległości od burzy w oparciu o fizyczną prędkość dźwięku.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/odleglosc-od-burzy/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator odległości od burzy",
+          "item": "https://meteolive.pl/kalkulatory/odleglosc-od-burzy/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jak działa kalkulator odległości od burzy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Narzędzie mierzy czas między błyskiem pioruna a dźwiękiem grzmotu. Następnie mnoży ten czas przez prędkość dźwięku w powietrzu, która zależy od podanej temperatury otoczenia, dając dokładną odległość do wyładowania."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jaka jest prędkość dźwięku w powietrzu podczas burzy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prędkość dźwięku zależy od temperatury powietrza. W temperaturze 20°C wynosi ona około 343 m/s (około 1235 km/h). Dźwięk potrzebuje około 3 sekund na przebycie dystansu 1 kilometra."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Odległość od burzy</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Pomiar odległości wyładowania</span>
+        <h1>Jak daleko jest burza?</h1>
+        <p class="lead">Użyj naszego interaktywnego stopera burzowego, aby natychmiast zmierzyć czas między błyskiem pioruna a grzmotem i obliczyć dokładną odległość frontu burzowego.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <div class="calc-grid">
+          <div>
+            <h2>Interaktywny stoper burzowy</h2>
+            <p>Kliknij przycisk poniżej w momencie, gdy **zobaczysz błyskawicę (piorun)**. Gdy usłyszysz **dźwięk grzmotu**, kliknij ten sam przycisk ponownie, aby zatrzymać stoper i odczytać wynik.</p>
+            
+            <div class="stopwatch-container">
+              <div class="stopwatch-time" id="stopwatch-display">0.00s</div>
+              <button class="stopwatch-trigger" id="stopwatch-btn" type="button">ZOBACZYŁEM BŁYSK (START)</button>
+            </div>
+
+            <div class="calc-form-group" style="margin-top: 20px;">
+              <label for="temp-input">Temperatura powietrza (°C):</label>
+              <input class="calc-input" id="temp-input" type="number" value="20" min="-20" max="45" step="1">
+              <span style="font-size: 0.85rem; color: var(--muted);">Temperatura wpływa na prędkość dźwięku (im cieplej, tym dźwięk rozchodzi się szybciej).</span>
+            </div>
+          </div>
+
+          <div>
+            <h2>Wynik pomiaru</h2>
+            <div class="calc-result-box" id="result-box">
+              <p style="text-align: center; color: var(--muted); margin: 40px 0;">Czekam na uruchomienie stopera...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Fizyka wyładowań atmosferycznych — Światło i Dźwięk</h2>
+        <p>Błyskawica to gigantyczne wyładowanie elektrostatyczne, które gwałtownie podgrzewa otaczające je powietrze do temperatury dochodzącej do 30 000 Kelvinów (pięciokrotnie cieplejszej niż powierzchnia Słońca). To nagłe rozgrzanie powoduje gwałtowny wzrost ciśnienia i eksplozję powietrza, generując falę uderzeniową, którą słyszymy jako grzmot.</p>
+        
+        <p>Zarówno błyskawica (fala elektromagnetyczna), jak i grzmot (fala akustyczna) powstają w tym samym ułamku sekundy. Jednak prędkość ich rozchodzenia się w przestrzeni jest skrajnie różna:</p>
+        <ul>
+          <li><strong>Prędkość światła (\(c\)):</strong> Wynosi w przybliżeniu \(300\ 000\text{ km/s}\). Sprawia to, że błysk uderzającego pioruna dociera do naszych oczu praktycznie natychmiastowo, niezależnie od odległości wyładowania.</li>
+          <li><strong>Prędkość dźwięku (\(v_s\)):</strong> W powietrzu porusza się ze znacznie mniejszą prędkością — średnio około \(343\text{ m/s}\) (przy temperaturze 20°C). Oznacza to, że dźwięk potrzebuje blisko 3 sekund na pokonanie dystansu jednego kilometra.</li>
+        </ul>
+
+        <h3>Matematyczna zależność prędkości od temperatury</h3>
+        <p>Prędkość dźwięku w gazach zależy bezpośrednio od temperatury bezwzględnej ośrodka. Wzór fizyczny na prędkość dźwięku w suchym powietrzu ma postać:</p>
+        
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ v_s \approx 331.3 \cdot \sqrt{1 + \frac{T}{273.15}} \approx 331.3 + 0.606 \cdot T \]
+        </div>
+        
+        <p>Gdzie \(T\) to temperatura powietrza wyrażona w stopniach Celsjusza. Zmiana temperatury otoczenia o każde 10°C zmienia prędkość dźwięku o ponad 6 m/s, co wpływa na dokładność pomiaru na większych dystansach.</p>
+
+        <h3>Zasada bezpieczeństwa 30-30 w meteorologii</h3>
+        <p>Narodowe agencje bezpieczeństwa (takie jak amerykańska NOAA) zalecają stosowanie **zasady 30-30**, która pomaga ocenić ryzyko porażenia piorunem:</p>
+        <ol>
+          <li><strong>Pierwsza trzydziestka:</strong> Jeśli czas między zobaczeniem błysku a usłyszeniem grzmotu wynosi **mniej niż 30 sekund** (co oznacza, że burza znajduje się bliżej niż 10 kilometrów), natychmiast udaj się do bezpiecznego schronienia (np. murowanego budynku). Wyładowania mogą uderzać nawet kilkanaście kilometrów przed czołem chmury burzowej!</li>
+          <li><strong>Druga trzydziestka:</strong> Pozostań w schronieniu przez **co najmniej 30 minut** po usłyszeniu ostatniego grzmotu. Wiele wypadków porażenia piorunem zdarza się już po przejściu głównego frontu burzowego, gdy ludzie przedwcześnie opuszczają schronienie.</li>
+        </ol>
+
+        <h3>Różnica między radarem opadów a metodą akustyczną</h3>
+        <p>Radary meteorologiczne i detektory wyładowań (np. sieć Blitzortung) pokazują uderzenia piorunów z pewnym opóźnieniem (od kilku sekund do minuty) i określają współrzędne geograficzne wyładowań. Pomiar akustyczny za pomocą stopera daje natychmiastową informację lokalną bez dostępu do Internetu. Łączenie obu metod daje pełen obraz sytuacji: radar pozwala określić, w którym kierunku przemieszcza się cała komórka burzowa, a pomiar stoperem pozwala na ocenę bezpośredniego zagrożenia w Twojej precyzyjnej lokalizacji w danej chwili.</p>
+
+        <h3>Powstawanie ładunku elektrycznego w chmurze burzowej</h3>
+        <p>Chmura burzowa (Cumulonimbus) cechuje się silnymi pionowymi prądami wstępującymi dochodzącymi do 30-40 m/s. W jej wnętrzu dochodzi do zderzeń kryształków lodu i krup krup krupy śnieżnej. W wyniku tarcia drobne, lżejsze kryształki lodu naelektryzowane dodatnio są unoszone do górnej części chmury (kowadła), a cięższa krupa naelektryzowana ujemnie opada na dół. Powstała w ten sposób polaryzacja elektryczna chmury generuje ogromne różnice potencjałów (rzędu setek milionów woltów) między górą a dołem chmury oraz między podstawą chmury a uziemioną powierzchnią gruntu, co w konsekwencji prowadzi do przebicia dielektrycznego powietrza i uderzenia pioruna.</p>
+
+        <h3>Piorun z jasnego nieba — bolt from the blue</h3>
+        <p>Szczególnie niebezpiecznym zjawiskiem są wyładowania dodatnie pochodzące z górnej, dodatnio naładowanej części chmury (kowadła). Pioruny te mogą przebyć w poziomie odległość nawet kilkunastu kilometrów w czystym powietrzu przed uderzeniem w grunt. Spadają one na ziemię w miejscach, gdzie nie pada deszcz, a niebo wydaje się prawie bezchmurne (stąd potoczna nazwa „piorun z jasnego nieba”). Z tego powodu pomiar stoperem oraz zasada 30-30 są tak istotne — nawet jeśli burza wydaje się być oddalona, wyładowanie dodatnie o ogromnej energii może uderzyć w Twojej bezpośredniej okolicy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/najpopularniejsze-miasta-pogoda/">Najpopularniejsze miasta</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/radar-wiatru/">Radar wiatru</a> · <a href="/mapa-temperatury/">Mapa temperatury</a> · <a href="/ostrzezenia-pogodowe/">Ostrzeżenia pogodowe</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    (function() {
+      let startTime = null;
+      let intervalId = null;
+      let isRunning = false;
+
+      const display = document.getElementById('stopwatch-display');
+      const button = document.getElementById('stopwatch-btn');
+      const tempInput = document.getElementById('temp-input');
+      const resultBox = document.getElementById('result-box');
+
+      function updateDisplay() {
+        if (!startTime) return;
+        const elapsed = (Date.now() - startTime) / 1000;
+        display.textContent = elapsed.toFixed(2) + 's';
+      }
+
+      function start() {
+        startTime = Date.now();
+        intervalId = setInterval(updateDisplay, 30);
+        button.textContent = 'USŁYSZAŁEM GRZMOT (STOP)';
+        button.classList.add('active');
+        isRunning = true;
+        resultBox.innerHTML = '<p style="text-align: center; color: var(--accent-2); margin: 40px 0;">Mierzę czas opóźnienia grzmotu...</p>';
+      }
+
+      function stop() {
+        clearInterval(intervalId);
+        const elapsed = (Date.now() - startTime) / 1000;
+        display.textContent = elapsed.toFixed(2) + 's';
+        button.textContent = 'ZOBACZYŁEM BŁYSK (START)';
+        button.classList.remove('active');
+        isRunning = false;
+        calculate(elapsed);
+      }
+
+      function calculate(timeSeconds) {
+        const temp = parseFloat(tempInput.value) || 20;
+        // speed of sound vs = 331.3 + 0.606 * temp
+        const speed = 331.3 + 0.606 * temp;
+        const distanceM = timeSeconds * speed;
+        const distanceKm = distanceM / 1000;
+
+        let riskClass = 'calc-alert-success';
+        let riskText = 'BEZPIECZNIE';
+        let riskDesc = 'Burza jest daleko. Możesz kontynuować aktywność, ale obserwuj niebo i radary.';
+
+        if (timeSeconds < 30) {
+          riskClass = 'calc-alert-danger';
+          riskText = 'SKRAJNE NIEBEZPIECZEŃSTWO (Zasada 30-30)';
+          riskDesc = 'Burza jest bardzo blisko (poniżej 10 km). Natychmiast znajdź bezpieczne, murowane schronienie!';
+        } else if (timeSeconds < 60) {
+          riskClass = 'calc-alert-warning';
+          riskText = 'ZWIĘKSZONE ZAGROŻENIE';
+          riskDesc = 'Burza zbliża się w Twoim kierunku. Zakończ aktywności na otwartej przestrzeni i przygotuj się do schronienia.';
+        }
+
+        resultBox.innerHTML = `
+          <h3 class="calc-result-title">Wyniki kalkulacji</h3>
+          <p>Czas opóźnienia: <strong>${timeSeconds.toFixed(2)} sekund</strong></p>
+          <p>Temperatura powietrza: <strong>${temp}°C</strong></p>
+          <p>Prędkość fal akustycznych: <strong>${speed.toFixed(1)} m/s</strong> (ok. ${(speed*3.6).toFixed(0)} km/h)</p>
+          
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 15px 0;">
+          
+          <p style="font-size: 1.15rem;">Szacowana odległość od wyładowania:</p>
+          <p style="font-size: 2.2rem; font-weight: 900; color: var(--text); margin: 5px 0;">
+            ${distanceKm.toFixed(2)} km <span style="font-size: 1.25rem; font-weight: normal; color: var(--muted);">(${distanceM.toFixed(0)} m)</span>
+          </p>
+
+          <div class="calc-alert ${riskClass}">
+            <div>
+              <strong>Status: ${riskText}</strong>
+              <p style="margin: 5px 0 0; font-size: 0.88rem; font-weight: normal; color: inherit;">${riskDesc}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      button.addEventListener('click', function() {
+        if (!isRunning) {
+          start();
+        } else {
+          stop();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

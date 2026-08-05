@@ -68,7 +68,13 @@ def main():
         "pogoda-na-weekend/index.html",
         "pogoda-w-gorach/index.html",
         "pogoda-nad-morzem/index.html",
-        "poradniki/index.html"
+        "poradniki/index.html",
+        "kalkulatory/index.html",
+        "kalkulatory/odleglosc-od-burzy/index.html",
+        "kalkulatory/temperatura-odczuwalna/index.html",
+        "kalkulatory/bezpieczne-opalanie/index.html",
+        "kalkulatory/quiz-burzowy/index.html",
+        "slownik/index.html"
     ]
     
     all_ok = True

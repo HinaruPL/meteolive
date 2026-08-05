@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz: Bezpieczeństwo podczas burzy i wichury | MeteoLive</title>
+  <meta name="description" content="Przetestuj swoją wiedzę z zakresu bezpieczeństwa pogodowego. Rozwiąż interaktywny quiz o burzach, wichurach i upałach. Sprawdź, czy jesteś bezpieczny.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/quiz-burzowy/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Quiz: Bezpieczeństwo podczas burzy | MeteoLive">
+  <meta property="og:description" content="Sprawdź czy wiesz, jak zachować się w czasie ekstremalnej pogody. Interaktywny test wiedzy pogodowej.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/quiz-burzowy/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Quiz pogodowy",
+          "item": "https://meteolive.pl/kalkulatory/quiz-burzowy/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Dlaczego wiedza o bezpieczeństwie pogodowym jest ważna?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wiedza o prawidłowym zachowaniu podczas wyładowań atmosferycznych, silnego wiatru oraz upałów chroni zdrowie i życie. Wiele wypadków wynika z nieświadomości podstawowych praw fizyki i ignorowania ostrzeżeń."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Quiz burzowy</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Interaktywna edukacja synoptyczna</span>
+        <h1>Quiz: Bezpieczeństwo podczas burzy</h1>
+        <p class="lead">Przetestuj swoją wiedzę i dowiedz się, jak skutecznie chronić się przed ekstremalnymi zjawiskami pogodowymi (burze, pioruny, wichury, upały).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <div id="quiz-container">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress" id="quiz-progress"></div>
+          </div>
+          
+          <div class="quiz-question-box" id="question-box">
+            <!-- Question content will be injected here by JS -->
+          </div>
+
+          <div class="quiz-options" id="options-box">
+            <!-- Options will be injected here by JS -->
+          </div>
+
+          <div class="quiz-feedback" id="feedback-box" style="display: none;">
+            <!-- Feedback will be injected here by JS -->
+          </div>
+
+          <div style="margin-top: 24px; text-align: right;">
+            <button class="btn primary" id="next-btn" style="display: none;" type="button">NASTĘPNE PYTANIE →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Kompendium wiedzy: Jak przetrwać trudne warunki pogodowe?</h2>
+        <p>Edukacja w zakresie bezpieczeństwa meteorologicznego (tzw. *weather safety*) jest jednym z najważniejszych elementów ochrony ludzkiego życia na świeżym powietrzu. Co roku gwałtowne burze, silny wiatr oraz fale upałów zbierają tragiczne żniwo, choć wielu wypadków można by łatwo uniknąć przy zachowaniu podstawowych środków ostrożności.</p>
+
+        <h3>Porażenie piorunem — fizyka i mity</h3>
+        <p>Większość ludzi uważa, że najczęstszą przyczyną porażenia piorunem jest bezpośrednie uderzenie. Fizyka wyładowań doziemnych (typu CG — *Cloud-to-Ground*) wskazuje jednak na inne, bardziej powszechne zjawiska:</p>
+        <ul>
+          <li><strong>Napięcie krokowe:</strong> Gdy piorun uderza w drzewo lub ziemię, prąd elektryczny rozchodzi się promieniście w gruncie. Różnica potencjałów między stopami człowieka znajdującego się w pobliżu (napięcie krokowe) wywołuje przepływ prądu przez organizm. Im większa odległość między stopami, tym wyższe napięcie. Dlatego w czasie burzy stopy powinny być złączone!</li>
+          <li><strong>Wyładowanie boczny (iskra boczna):</strong> Następuje, gdy człowiek stoi w pobliżu wysokiego obiektu (np. pod drzewem). Prąd płynący przez pień przeskakuje na człowieka, szukając drogi o mniejszym oporze elektrycznym.</li>
+          <li><strong>Zasada klatki Faradaya w samochodzie:</strong> Karoseria zamkniętego samochodu wykonana z metalu działa jak klatka Faradaya. W przypadku uderzenia ładunek elektryczny spływa po zewnętrznej powierzchni blachy bezpośrednio do opon i ziemi, chroniąc osoby wewnątrz (pod warunkiem niekatowania metalowych elementów podwozia i karoserii).</li>
+        </ul>
+
+        <h3>Wichury — jak chronić mienie i siebie?</h3>
+        <p>Dynamiczne wiatry w Polsce są najczęściej powiązane z przechodzeniem aktywnych frontów chłodnych oraz zjawiskami szkwałowymi. Porywy wiatru przekraczające 90 km/h wywierają potężne ciśnienie dynamiczne na budynki i drzewostan. Kluczowe kroki bezpieczeństwa obejmują:</p>
+        <ol>
+          <li>Usunięcie wszelkich lekkich przedmiotów z balkonów, parapetów i tarasów.</li>
+          <li>Unikanie przebywania i parkowania aut w pobliżu wysokich drzew, rusztowań oraz reklam wielkoformatowych.</li>
+          <li>Zabezpieczenie okien i drzwi wejściowych w celu uniknięcia powstania niszczącego przeciągu.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/najpopularniejsze-miasta-pogoda/">Najpopularniejsze miasta</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/radar-wiatru/">Radar wiatru</a> · <a href="/mapa-temperatury/">Mapa temperatura</a> · <a href="/ostrzezenia-pogodowe/">Ostrzeżenia pogodowe</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    (function() {
+      const quizQuestions = [
+        {
+          question: "Burza zastaje Cię na otwartej przestrzeni (np. na łące). Jakie zachowanie jest NAJBEZPIECZNIEJSZE?",
+          options: [
+            "Położenie się płasko na ziemi",
+            "Kucnięcie ze złączonymi i przyciągniętymi stopami",
+            "Szybki bieg do najbliższego pojedynczego drzewa",
+            "Otwarcie parasola chroniącego przed deszczem"
+          ],
+          answer: 1,
+          feedback: "Kucnięcie ze złączonymi stopami minimalizuje ryzyko porażenia napięciem krokowym. Położenie się płasko na ziemi zwiększa obszar kontaktu z gruntem, przez który płynie prąd po uderzeniu pioruna w pobliżu."
+        },
+        {
+          question: "Czy podczas burzy jesteś bezpieczny w samochodzie z metalową karoserią?",
+          options: [
+            "Nie, metal przyciąga pioruny i zwiększa ryzyko",
+            "Tak, ponieważ gumowe opony całkowicie izolują auto od ziemi",
+            "Tak, metalowa karoseria działa jak klatka Faradaya, odprowadzając ładunek",
+            "Tak, ale tylko przy wyłączonym silniku i radiu"
+          ],
+          answer: 2,
+          feedback: "Metalowe nadwozie tworzy klatkę Faradaya — ładunek elektryczny spływa po zewnętrznej powierzchni metalu do ziemi. Izolacja gumowych opon jest mitem; napięcie rzędu milionów woltów bez trudu pokonuje opór gumy."
+        },
+        {
+          question: "Co oznacza oficjalne ostrzeżenie IMGW 1. stopnia o silnym wietrze?",
+          options: [
+            "Wiatr o prędkości niszczącej (huragan), bezwzględny zakaz wychodzenia",
+            "Wiatr o średniej prędkości 25-35 km/h, w porywach do 70-85 km/h",
+            "Lekki zefir niewymagający żadnych przygotowań",
+            "Wiatr wiejący wyłącznie w wyższych partiach gór"
+          ],
+          answer: 1,
+          feedback: "Ostrzeżenie 1. stopnia IMGW oznacza wiatr w porywach do 70-85 km/h. Taki wiatr może łamać gałęzie i utrudniać poruszanie się, dlatego należy zabezpieczyć balkony."
+        },
+        {
+          question: "Jesteś w lesie podczas burzy. Gdzie powinieneś szukać schronienia?",
+          options: [
+            "Pod najwyższym i najgrubszym drzewem w okolicy",
+            "Na skraju lasu, pod pojedynczym krzewem",
+            "W gęstwinie młodych, niskich drzew o podobnej wysokości",
+            "Na polanie leśnej, z dala od wszystkich krzewów"
+          ],
+          answer: 2,
+          feedback: "Najbezpieczniej schronić się pośród gęstwiny niskich drzew (młodnika). Wysokie drzewa przyciągają pioruny, a pojedyncze obiekty na otwartej przestrzeni stanowią punkt celowania wyładowań."
+        },
+        {
+          question: "Co należy zrobić ze sprzętem domowym (TV, router) podczas burzy?",
+          options: [
+            "Wystarczy wyłączyć urządzenia pilotem / przyciskiem zasilania",
+            "Koniecznie odłączyć wtyczki zasilające oraz kable sieciowe z gniazdek",
+            "Pozostawić włączone — filtry przeciwprzepięciowe chronią w 100%",
+            "Zasłonić urządzenia kocem termicznym"
+          ],
+          answer: 1,
+          feedback: "Jedyną skuteczną ochroną przed przepięciem z sieci energetycznej po uderzeniu pioruna w pobliżu jest fizyczne odłączenie wtyczek od gniazd zasilających i sieciowych."
+        },
+        {
+          question: "Co oznacza zasada 30-30 w bezpieczeństwie burzowym?",
+          options: [
+            "Po błysku licz do 30. Jeśli usłyszysz grzmot, znajdź schronienie. Zostań tam 30 minut po ostatnim grzmotu",
+            "Prędkość wiatru powyżej 30 m/s wymaga schronienia na 30 godzin",
+            "Zaleca się wypicie 30 ml wody co 30 minut podczas upału",
+            "Należy zamknąć wszystkie 30 okien w budynku w ciągu 30 sekund"
+          ],
+          answer: 0,
+          feedback: "Zasada 30-30 to standard bezpieczeństwa NOAA: uciekaj do schronienia jeśli opóźnienie grzmotu jest mniejsze niż 30 s, zostań tam 30 minut po burzy."
+        },
+        {
+          question: "Gwałtowny spadek ciśnienia atmosferycznego w krótkim czasie zwykle zwiastuje:",
+          options: [
+            "Nadejście stabilnego wyżu i słonecznej pogody",
+            "Nadejście frontu atmosferycznego i pogorszenie pogody (niż)",
+            "Nagłe ochłodzenie bez wiatru i chmur",
+            "Koniec sezonu burzowego w całym kraju"
+          ],
+          answer: 1,
+          feedback: "Szybki spadek ciśnienia wskazuje na zbliżanie się zatoki niskiego ciśnienia lub frontu, co niemal zawsze wiąże się z zachmurzeniem, opadami i wzrostem wiatru."
+        },
+        {
+          question: "Jakie jest NAJBEZPIECZNIEJSZE zachowanie podczas upałów (powyżej 32°C)?",
+          options: [
+            "Intensywny trening biegowy w pełnym słońcu",
+            "Picie wyłącznie słodkich napojów gazowanych i kawy",
+            "Unikanie słońca w godz. 11-15, nawadnianie (min. 2.5 l wody) i nakrycie głowy",
+            "Przebywanie w zimnej wodzie bez przerwy przez ponad 5 godzin"
+          ],
+          answer: 2,
+          feedback: "W czasie upałów należy unikać pełnego słońca w godzinach południowych, pić duże ilości wody i elektrolitów, a kawę/alkohol ograniczyć, ponieważ odwadniają."
+        },
+        {
+          question: "Czy pioruny mogą uderzać przy braku deszczu?",
+          options: [
+            "Nie, deszcz jest niezbędny do powstania przewodnictwa elektrycznego",
+            "Tak, tzw. suche burze lub wyładowania wyprzedzające deszcz o wiele kilometrów",
+            "Tak, ale tylko w rejonach górskich powyżej 2000 m n.p.m.",
+            "Nie, burza bezdeszczowa fizycznie nie istnieje"
+          ],
+          answer: 1,
+          feedback: "Tak. Pioruny mogą uderzać nawet kilkanaście kilometrów przed opadem deszczu (tzw. piorun z jasnego nieba). Istnieją też suche burze (wyładowania bez opadu docierającego do ziemi)."
+        },
+        {
+          question: "Gdzie szukać wiarygodnych, oficjalnych ostrzeżeń pogodowych dla Polski?",
+          options: [
+            "W dowolnej aplikacji na telefonie",
+            "Na profilach społecznościowych tzw. 'łowców burz'",
+            "Na oficjalnych stronach i w komunikatach IMGW-PIB",
+            "W wieczornych wiadomościach telewizyjnych"
+          ],
+          answer: 2,
+          feedback: "Jedyną państwową instytucją upoważnioną do wydawania oficjalnych ostrzeżeń i alertów meteorologicznych w Polsce jest Instytut Meteorologii i Gospodarki Wodnej (IMGW-PIB)."
+        }
+      ];
+
+      let currentQuestion = 0;
+      let score = 0;
+      let answered = false;
+
+      const questionBox = document.getElementById('question-box');
+      const optionsBox = document.getElementById('options-box');
+      const feedbackBox = document.getElementById('feedback-box');
+      const nextBtn = document.getElementById('next-btn');
+      const progressBar = document.getElementById('quiz-progress');
+
+      function loadQuestion() {
+        answered = false;
+        feedbackBox.style.display = 'none';
+        nextBtn.style.display = 'none';
+
+        // Update progress bar
+        const progressPercent = (currentQuestion / quizQuestions.length) * 100;
+        progressBar.style.width = progressPercent + '%';
+
+        const q = quizQuestions[currentQuestion];
+        questionBox.innerHTML = `
+          <span class="badge">Pytanie ${currentQuestion + 1} z ${quizQuestions.length}</span>
+          <h3>${q.question}</h3>
+        `;
+
+        optionsBox.innerHTML = q.options.map((opt, idx) => `
+          <button class="quiz-option" type="button" onclick="window.checkAnswer(${idx})">${opt}</button>
+        `).join('');
+      }
+
+      window.checkAnswer = function(selectedIdx) {
+        if (answered) return;
+        answered = true;
+
+        const q = quizQuestions[currentQuestion];
+        const options = optionsBox.querySelectorAll('.quiz-option');
+
+        options.forEach((btn, idx) => {
+          btn.style.cursor = 'default';
+          if (idx === q.answer) {
+            btn.classList.add('correct');
+          } else if (idx === selectedIdx) {
+            btn.classList.add('incorrect');
+          }
+        });
+
+        if (selectedIdx === q.answer) {
+          score++;
+        }
+
+        feedbackBox.innerHTML = `
+          <strong>${selectedIdx === q.answer ? '✅ Prawidłowa odpowiedź!' : '❌ Błędna odpowiedź!'}</strong>
+          <p>${q.feedback}</p>
+        `;
+        feedbackBox.style.display = 'block';
+        nextBtn.style.display = 'inline-block';
+      };
+
+      nextBtn.addEventListener('click', function() {
+        currentQuestion++;
+        if (currentQuestion < quizQuestions.length) {
+          loadQuestion();
+        } else {
+          showResults();
+        }
+      });
+
+      function showResults() {
+        progressBar.style.width = '100%';
+        let rank = 'Początkujący obserwator';
+        let desc = 'Masz podstawową orientację, ale przed wyjściem na szlak koniecznie doczytaj nasze poradniki!';
+
+        if (score === 10) {
+          rank = 'Ekspert przetrwania / Łowca Burz';
+          desc = 'Rewelacyjny wynik! Masz kompletną, profesjonalną wiedzę synoptyczną i potrafisz chronić siebie oraz innych.';
+        } else if (score >= 7) {
+          rank = 'Doświadczony synoptyk';
+          desc = 'Bardzo dobry wynik. Znasz zasady fizyki zjawisk burzowych i większość procedur bezpieczeństwa.';
+        } else if (score >= 4) {
+          rank = 'Zorientowany turysta';
+          desc = 'Znasz podstawowe zasady bezpieczeństwa, ale uważaj na mity i pamiętaj o sprawdzaniu radarów!';
+        }
+
+        questionBox.innerHTML = `
+          <h2>Koniec quizu! Twój wynik:</h2>
+          <p style="font-size: 3.5rem; font-weight: 900; color: var(--accent); margin: 15px 0;">${score} / ${quizQuestions.length}</p>
+        `;
+
+        optionsBox.innerHTML = `
+          <div class="quiz-result-screen">
+            <div class="quiz-badge">${rank}</div>
+            <p style="color: var(--muted); max-width: 600px; margin: 10px auto 26px; line-height: 1.7;">${desc}</p>
+            <button class="btn primary" onclick="window.restartQuiz()" type="button">SPRÓBUJ PONOWNIE</button>
+          </div>
+        `;
+
+        feedbackBox.style.display = 'none';
+        nextBtn.style.display = 'none';
+      }
+
+      window.restartQuiz = function() {
+        currentQuestion = 0;
+        score = 0;
+        loadQuestion();
+      };
+
+      loadQuestion();
+    })();
+  </script>
+</body>
+</html>
