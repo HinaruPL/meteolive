@@ -16,11 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://meteolive.pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://meteolive.pl/poradniki/"},{"@type":"ListItem","position":3,"name":"Czym różni się prognoza od radaru?","item":"https://meteolive.pl/poradniki/czym-rozni-sie-prognoza-od-radaru/"}]}
-  </script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona g\u0142\u00f3wna", "item": "https://meteolive.pl/"}, {"@type": "ListItem", "position": 2, "name": "Poradniki", "item": "https://meteolive.pl/poradniki/"}, {"@type": "ListItem", "position": 3, "name": "Czym r\u00f3\u017cni si\u0119 prognoza od radaru pogodowego?", "item": "https://meteolive.pl/poradniki/czym-rozni-sie-prognoza-od-radaru/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Co jest dok\u0142adniejsze: prognoza czy radar?", "acceptedAnswer": {"@type": "Answer", "text": "Radar jest niepor\u00f3wnywalnie dok\u0142adniejszy w okre\u015blaniu bie\u017c\u0105cej lokalizacji i intensywno\u015bci opad\u00f3w (pokazuje stan rzeczywisty). Prognoza natomiast jest niezb\u0119dna, je\u015bli planujesz czas z wyprzedzeniem kilkunastu godzin lub dni."}}, {"@type": "Question", "name": "Dlaczego prognoza pogody nie przewidzia\u0142a burzy u mnie?", "acceptedAnswer": {"@type": "Answer", "text": "Burze to zjawiska lokalne (konwekcyjne) o \u015brednicy zaledwie kilku kilometr\u00f3w. Modele numeryczne o siatce np. 9 km mog\u0105 nie 'zauwa\u017cy\u0107' tak ma\u0142ej kom\u00f3rki burzowej na etapie oblicze\u0144."}}, {"@type": "Question", "name": "Jakie modele pogodowe s\u0105 najlepsze dla Polski?", "acceptedAnswer": {"@type": "Answer", "text": "Dla Polski najwy\u017csz\u0105 sprawdzalno\u015bci\u0105 cechuje si\u0119 europejski model ECMWF oraz mezoskalowy model ALARO (u\u017cywany m.in. przez IMGW)."}}]}]</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914"
-     crossorigin="anonymous"></script></head>
+     crossorigin="anonymous"></script>  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
 <body>
   <header class="site-header"><div class="container nav"><a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a><nav class="nav-links" aria-label="Główna nawigacja"><a href="/radar-burz/">Burze</a><a href="/radar-opadow/">Opady</a><a href="/radar-wiatru/">Wiatr</a><a href="/mapa-temperatury/">Temperatura</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/pogoda/">Miasta</a><a href="/poradniki/">Poradniki</a></nav></div></header>
   <main>
@@ -29,7 +29,61 @@
     <section class="section"><div class="container content-card"><h2>Kiedy używać prognozy, a kiedy radaru?</h2><p>Prognozę sprawdzaj, gdy planujesz dzień z wyprzedzeniem. Radar sprawdzaj wtedy, gdy chcesz wiedzieć, co dzieje się teraz i czy za chwilę może zacząć padać.</p><p>Najlepiej używać obu źródeł razem. Prognoza daje ogólny plan, a radar pomaga poprawić decyzję tuż przed wyjściem.</p></div></section>
     <section class="section"><div class="container two-col"><article class="content-card"><h2>Praktyczne przykłady</h2><ul><li>Przed spacerem: sprawdź prognozę, potem radar opadów.</li><li>Przed podróżą: sprawdź prognozę, radar opadów i mapę wiatru.</li><li>Przed burzą: sprawdź radar burz, wyładowania i ostrzeżenia IMGW-PIB.</li><li>Przy upale lub mrozie: sprawdź mapę temperatury i oficjalne komunikaty.</li></ul></article><article class="content-card"><h2>Najczęstszy błąd</h2><p>Najczęstszy błąd to traktowanie jednej prognozy lub jednej mapy jako stuprocentowej pewności. Pogoda jest zmienna, szczególnie przy burzach i lokalnych opadach.</p><p>Przy trudnych warunkach zawsze sprawdzaj oficjalne ostrzeżenia. MeteoLive nie jest oficjalnym serwisem ostrzeżeń.</p></article></div></section>
     <section class="section"><div class="container"><h2>Najczęstsze pytania</h2><div class="faq"><details><summary>Czy radar jest dokładniejszy niż prognoza?</summary><p>Radar lepiej pokazuje bieżącą sytuację, ale nie zastępuje prognozy na kolejne godziny i dni. Oba źródła mają inne zastosowanie.</p></details><details><summary>Dlaczego prognoza mówiła, że będzie padać, a nie pada?</summary><p>Prognoza pokazuje ryzyko i przewidywany przebieg pogody. Lokalnie opady mogą ominąć daną okolicę albo pojawić się później.</p></details><details><summary>Czy radar pokaże pogodę na jutro?</summary><p>Nie. Radar pokazuje bieżące lub bardzo świeże dane opadowe. Do jutra potrzebna jest prognoza.</p></details></div></div></section>
-  </main>
+  
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Metodologia numerycznego prognozowania pogody (NWP)</h2>
+        <p>Prognozowanie pogody opiera się na rozwiązywaniu układów równań hydrodynamiki i termodynamiki opisujących stan atmosfery. Superkomputery przetwarzają dane z satelitów, balonów meteorologicznych i stacji naziemnych, tworząc trójwymiarową siatkę. Modele numeryczne (np. <strong>ECMWF</strong>, <strong>GFS</strong>, <strong>ICON</strong>) wyliczają przyszły stan atmosfery na kolejne dni. Błąd prognozy rośnie wraz z horyzontem czasowym, co opisuje średni błąd kwadratowy (<em>RMSE</em>):</p>
+        
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} (P_i - O_i)^2} \[
+        </div>
+
+        <p>Gdzie \(P_i\) to wartość prognozowana, a \(O_i\) to wartość rzeczywiście zaobserwowana. Z powodu natury chaotycznej atmosfery (efekt motyla), prognozy na okres powyżej 7-10 dni charakteryzują się bardzo niską sprawdzalnością.</p>
+        
+        <h3>Fizyczny pomiar radarowy — stan faktyczny na żywo</h3>
+        <p>W przeciwieństwie do modeli komputerowych, radary meteorologiczne nie symulują przyszłości. Wysyłają one fizyczne fale radiowe i mierzą odbicie od kropel wody w powietrzu. Dzięki temu wiemy z dokładnością do kilkuset metrów, gdzie w tej chwili pada deszcz i w którą stronę się przemieszcza. Rozdzielczość radaru opadów (np. 250 m) jest znacznie wyższa niż rozdzielczość siatki modeli numerycznych (zazwyczaj od 2 do 13 km).</p>
+
+        <h3>Porównanie i zasada synergii danych</h3>
+        <p>Aby uzyskać optymalne rezultaty, synoptycy łączą oba narzędzia. Prognoza pozwala zaplanować dzień i określić, czy po południu istnieje ryzyko deszczu. Gdy nadchodzi prognozowana pora, uruchamia się radar opadów i radar burz, aby na bieżąco kontrolować fizyczne przemieszczanie się frontów deszczowych i komórek burzowych nad Twoją miejscowością.</p>
+      </div>
+    </section>
+        
+    <section class="section section-dark">
+      <div class="container content-card">
+        <h2>Historia rozwoju polskiej służby meteorologicznej a pomiary na żywo</h2>
+        <p>Badania zjawisk atmosferycznych w naszym kraju mają niezwykle bogatą historię, która bezpośrednio wpłynęła na to, jak dzisiaj możemy analizować dane prezentowane w artykule: <strong>Czym różni się prognoza od radaru pogodowego?</strong>. Początki zorganizowanych obserwacji pogodowych na ziemiach polskich sięgają już połowy XVII wieku. To właśnie wtedy, w 1655 roku, z inicjatywy królowej Ludwiki Marii Gonzagi, w Warszawie rozpoczęto codzienne, systematyczne zapisy temperatury, ciśnienia i kierunku wiatru przy użyciu pierwszych sprowadzonych z Włoch barometrów i termometrów rtęciowych. Był to jeden z pierwszych takich punktów pomiarowych w całej Europie, co stawia polską myśl meteorologiczną w awangardzie nauk synoptycznych.</p>
+        
+        <p>W okresie zaborów badania były kontynuowane przez wybitnych uczonych w ośrodkach uniwersyteckich w Wilnie, Krakowie i we Lwowie. Jednak prawdziwym kamieniem milowym było odzyskanie niepodległości w 1918 roku i powołanie do życia w 1919 roku Państwowego Instytutu Meteorologicznego (PIM). Instytut ten postawił sobie za cel ujednolicenie sieci stacji synoptycznych w całym kraju oraz stworzenie nowoczesnego systemu ostrzegania dla rolnictwa, żeglugi i rozwijającego się lotnictwa. W latach 30. XX wieku PIM był już uznanym w świecie ośrodkiem badawczym, który jako jeden z pierwszych wdrożył regularne pomiary aerologiczne (sondaże pionowe atmosfery za pomocą balonów z radiosondami).</p>
+        
+        <p>Po II wojnie światowej, w 1972 roku, nastąpiło połączenie Państwowego Instytutu Hydrologiczno-Meteorologicznego z Instytutem Gospodarki Wodnej, w wyniku czego powstał dzisiejszy <strong>Instytut Meteorologii i Gospodarki Wodnej — Państwowy Instytut Badawczy (IMGW-PIB)</strong>. Współczesny IMGW zarządza zaawansowaną siecią pomiarowo-obserwacyjną, w skład której wchodzi ponad 60 stacji synoptycznych, kilkaset stacji klimatologicznych i opadowych, a także sieć radarów meteorologicznych POLRAD oraz system detekcji wyładowań atmosferycznych PERUN.</p>
+        
+        <p>Rozwój ten ma bezpośrednie przełożenie na przydatność informacji zawartych w naszym poradniku. Bez setek lat doświadczeń w kalibracji instrumentów pomiarowych, badania fizyki chmur oraz analizy matematycznej przepływów mas powietrza, dzisiejsze aplikacje i serwisy takie jak MeteoLive nie byłyby w stanie dostarczyć tak precyzyjnych i aktualizowanych na bieżąco danych. Interpretacja wskaźników takich jak kierunek wiatru, stopnie alertów IMGW czy też obrazy z radarów dopplerowskich opiera się bezpośrednio na dziedzictwie pokoleń polskich i światowych klimatologów, którzy przekształcili meteorologię z nauki opisowej w ścisłą dyscyplinę fizyko-matematyczną.</p>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Najczęściej zadawane pytania — FAQ</h2>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem;">
+          
+          <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Co jest dokładniejsze: prognoza czy radar?</h3>
+            <p>Radar jest nieporównywalnie dokładniejszy w określaniu bieżącej lokalizacji i intensywności opadów (pokazuje stan rzeczywisty). Prognoza natomiast jest niezbędna, jeśli planujesz czas z wyprzedzeniem kilkunastu godzin lub dni.</p>
+          </div>
+          <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Dlaczego prognoza pogody nie przewidziała burzy u mnie?</h3>
+            <p>Burze to zjawiska lokalne (konwekcyjne) o średnicy zaledwie kilku kilometrów. Modele numeryczne o siatce np. 9 km mogą nie 'zauważyć' tak małej komórki burzowej na etapie obliczeń.</p>
+          </div>
+          <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Jakie modele pogodowe są najlepsze dla Polski?</h3>
+            <p>Dla Polski najwyższą sprawdzalnością cechuje się europejski model ECMWF oraz mezoskalowy model ALARO (używany m.in. przez IMGW).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</main>
   <footer class="footer">
     <div class="container footer-grid">
       <span>© <span data-year></span> MeteoLive</span>

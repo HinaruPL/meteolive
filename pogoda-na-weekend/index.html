@@ -22,7 +22,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pogoda na weekend w Polsce - jak sprawdzić prognozę","description":"Jak sprawdzać pogodę na weekend w Polsce: opady, burze, wiatr, temperatura, miasta, morze, góry i ostrzeżenia IMGW-PIB.","url":"https://meteolive.pl/pogoda-na-weekend/","inLanguage":"pl-PL","publisher":{"@type":"Organization","name":"MeteoLive","url":"https://meteolive.pl/","logo":"https://meteolive.pl/assets/favicon.svg"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://meteolive.pl/"},{"@type":"ListItem","position":2,"name":"Pogoda na weekend","item":"https://meteolive.pl/pogoda-na-weekend/"}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914"
-     crossorigin="anonymous"></script></head>
+     crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
 <body>
   <header class="site-header">
     <div class="container nav">
@@ -119,6 +122,29 @@
           <p><strong>Czy samo słońce wystarczy?</strong> Nie. Trzeba sprawdzić też wiatr i temperaturę.</p>
           <p><strong>Gdzie sprawdzić źródła danych?</strong> Na stronie <a href="/skad-bierzemy-dane-pogodowe/">Skąd bierzemy dane pogodowe?</a>.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Termodynamika kondensacji pary wodnej a prognozowanie opadów weekendowych</h2>
+        <p>Precyzyjne zaplanowanie aktywności weekendowej na świeżym powietrzu wymaga zrozumienia, jak fizyczne parametry powietrza wpływają na powstawanie chmur deszczowych. Kluczowym czynnikiem decydującym o kondensacji pary wodnej w atmosferze jest różnica między temperaturą powietrza (\(T\)) a <strong>temperaturą punktu rosy (\(T_d\))</strong>. Punkt rosy to wartość temperatury, do której musi schłodzić się powietrze o danej wilgotności, aby stało się w pełni nasycone parą wodną. Przybliżoną zależność punktu rosy od wilgotności względnej (\(RH\)) w procentach opisuje <strong>wzór Lawrence'a</strong>:</p>
+
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ T_d \approx T - \left( \frac{100 - RH}{5} \right) \]
+        </div>
+
+        <p>Gdzie poszczególne parametry oznaczają:</p>
+        <ul style="list-style-type: none; padding-left: 0;">
+          <li><strong>\(T_d\)</strong> — przybliżona temperatura punktu rosy wyrażona w stopniach Celsjusza (°C)</li>
+          <li><strong>\(T\)</strong> — zmierzona temperatura powietrza (°C)</li>
+          <li><strong>\(RH\)</strong> — wilgotność względna powietrza wyrażona w procentach (%)</li>
+        </ul>
+        
+        <p>Z fizycznego punktu widzenia, im wyższa wilgotność względna (bliższa 100%), tym mniejsza różnica dzieli temperaturę powietrza od punktu rosy. Gdy różnica ta (tzw. niedosyt wilgotności) spada poniżej 1-2°C, w powietrzu zaczyna zachodzić gwałtowna kondensacja. Mikroskopijne kropelki wody osadzają się na jądrach kondensacji (np. cząsteczkach pyłków, soli morskiej lub pyłów zawieszonych), tworząc chmury Stratus lub Cumulus. Jeśli w wyższych partiach troposfery panują silne prądy wstępujące, dynamicznie rozwijają się chmury deszczowe, które w ciągu kilkunastu minut mogą zepsuć weekendowy spacer lub piknik.</p>
+
+        <h3>Rola cyrkulacji strefowej i blokad barycznych</h3>
+        <p>Stabilność pogody w trakcie weekendu zależy od panującej cyrkulacji atmosferycznej. Cyrkulacja strefowa (napływ mas powietrza z zachodu) charakteryzuje się dużą zmiennością – układy niskiego ciśnienia przemieszczają się szybko, niosąc zmienne zachmurzenie i opady deszczu na zmianę z przejaśnieniami. W takich okresach prognoza na sobotę może sprawdzić się tylko w 60%, ponieważ opóźnienie frontu chłodnego o kilka godzin całkowicie przesuwa strefę opadów. Zupełnie inaczej jest przy tzw. blokadach wyżowych, kiedy potężny wyż stacjonuje nad Europą Środkową, odpychając atlantyckie niż z deszczem. Zapewnia to stabilną, słoneczną aurę i sprawia, że prognozy weekendowe sprawdzają się w niemal 100%.</p>
       </div>
     </section>
   </main>

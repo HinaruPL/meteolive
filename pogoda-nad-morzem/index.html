@@ -22,7 +22,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pogoda nad morzem - jak sprawdzać warunki nad Bałtykiem","description":"Jak sprawdzać pogodę nad polskim morzem: wiatr, opady, burze, temperatura i bezpieczne planowanie wyjazdu.","url":"https://meteolive.pl/pogoda-nad-morzem/","inLanguage":"pl-PL","publisher":{"@type":"Organization","name":"MeteoLive","url":"https://meteolive.pl/","logo":"https://meteolive.pl/assets/favicon.svg"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://meteolive.pl/"},{"@type":"ListItem","position":2,"name":"Pogoda nad morzem","item":"https://meteolive.pl/pogoda-nad-morzem/"}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914"
-     crossorigin="anonymous"></script></head>
+     crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
 <body>
   <header class="site-header">
     <div class="container nav">
@@ -135,6 +138,32 @@
           <p>Jeśli radar pokazuje pas opadów albo rosnące chmury burzowe, nie czekaj do ostatniej chwili. Nad morzem pogoda może zmienić się bardzo szybko i zamiast plażowania lepiej wybrać spacer w mieście, muzeum albo krótszy wypad poza otwarte wybrzeże.</p>
           <p>W trudniejszej sytuacji zawsze sprawdź też <a href="/ostrzezenia-pogodowe/">ostrzeżenia pogodowe</a> i wróć do strony źródeł danych, żeby wiedzieć, skąd pochodzą mapy i prognozy.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Fizyka bryzy morskiej i hydrodynamika strefy brzegowej</h2>
+        <p>Klimat i pogoda nad polskim Bałtykiem są determinowane przez bezpośrednie sąsiedztwo dużego zbiornika wodnego. Woda morska, ze względu na swoje wysokie ciepło właściwe, nagrzewa się i oddaje ciepło znacznie wolniej niż ląd. Ta różnica temperatur generuje lokalną cyrkulację powietrza zwaną <strong>bryzą</strong>. Mechanizm ten opiera się na <strong>równaniu hydrostatycznym</strong> określającym zależność ciśnienia (\(P\)) od wysokości (\(z\)):</p>
+
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ P(z) = P_0 \cdot e^{-\frac{M g z}{R T}} \]
+        </div>
+
+        <p>Gdzie poszczególne parametry oznaczają:</p>
+        <ul style="list-style-type: none; padding-left: 0;">
+          <li><strong>\(P(z)\)</strong> — ciśnienie atmosferyczne na wysokości \(z\)</li>
+          <li><strong>\(P_0\)</strong> — średnie ciśnienie na poziomie morza (hPa)</li>
+          <li><strong>\(M\)</strong> — masa molowa powietrza (\(\approx 0.02896\text{ kg/mol}\))</li>
+          <li><strong>\(g\)</strong> — przyspieszenie ziemskie (\(9.81\text{ m/s}^2\))</li>
+          <li><strong>\(R\)</strong> — uniwersalna stała gazowa (\(8.314\text{ J/(mol}\cdot\text{K)}\))</li>
+          <li><strong>\(T\)</strong> — temperatura powietrza wyrażona w kelwinach (K)</li>
+        </ul>
+
+        <p>W słoneczny dzień ląd nagrzewa się bardzo szybko, co powoduje ogrzanie powietrza bezpośrednio nad nim. Ciepłe powietrze, jako lżejsze (o niższej gęstości), unosi się do góry, wywołując spadek ciśnienia przy ziemi. Nad chłodniejszym morzem powietrze pozostaje ciężkie i chłodne, co tworzy lokalny wyż. Różnica ciśnień zmusza chłodne powietrze znad morza do wiania w kierunku lądu (bryza dzienna). Zjawisko to przynosi gwałtowne ochłodzenie w strefie plaż (często o 5–8°C w ciągu kilkunastu minut) oraz wzrost wilgotności powietrza. W nocy sytuacja ulega odwróceniu – szybciej chłodzący się ląd staje się chłodniejszy niż powoli oddające ciepło morze, co generuje słabszy wiatr od lądu w stronę wody (bryza nocna).</p>
+
+        <h3>Zjawisko upwellingu i nagłe spadki temperatury wody</h3>
+        <p>Oprócz wiatru bryzowego, plażowicze nad Bałtykiem często spotykają się ze zjawiskiem <strong>upwellingu</strong>. Występuje ono wtedy, gdy wzdłuż wybrzeża wieje stały, silny wiatr (ze wschodu lub północnego wschodu). Pod wpływem siły Coriolisa (ruch obrotowy Ziemi), powierzchniowa, nagrzana warstwa wody jest odpychana w głąb morza. Na jej miejsce z głębin (nawet z kilkudziesięciu metrów) podnosi się lodowata woda o temperaturze zaledwie 6–10°C. Sprawia to, że mimo upalnego dnia i temperatury powietrza rzędu 30°C, woda w morzu staje się zbyt zimna do kąpieli, co drastycznie zmienia plany urlopowe turystów.</p>
       </div>
     </section>
   </main>

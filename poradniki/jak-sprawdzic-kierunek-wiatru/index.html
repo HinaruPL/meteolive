@@ -16,11 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://meteolive.pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://meteolive.pl/poradniki/"},{"@type":"ListItem","position":3,"name":"Jak sprawdzić kierunek wiatru?","item":"https://meteolive.pl/poradniki/jak-sprawdzic-kierunek-wiatru/"}]}
-  </script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona g\u0142\u00f3wna", "item": "https://meteolive.pl/"}, {"@type": "ListItem", "position": 2, "name": "Poradniki", "item": "https://meteolive.pl/poradniki/"}, {"@type": "ListItem", "position": 3, "name": "Jak sprawdzi\u0107 kierunek wiatru? Mapa wiatru krok po kroku", "item": "https://meteolive.pl/poradniki/jak-sprawdzic-kierunek-wiatru/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak odczytywa\u0107 linie pr\u0105du na mapie wiatru?", "acceptedAnswer": {"@type": "Answer", "text": "Linie pr\u0105du (streamlines) pokazuj\u0105 trajektori\u0119 ruchu powietrza. Ich kierunek wskazuje, dok\u0105d wieje wiatr, a pr\u0119dko\u015b\u0107 przesuwania si\u0119 animowanych linii odpowiada sile wiatru."}}, {"@type": "Question", "name": "Co oznacza wiatr p\u00f3\u0142nocno-zachodni?", "acceptedAnswer": {"@type": "Answer", "text": "Oznacza to, \u017ce wiatr wieje Z kierunku p\u00f3\u0142nocno-zachodniego W kierunku po\u0142udniowo-wschodnim. W meteorologii kierunek wiatru okre\u015bla si\u0119 zawsze jako kierunek \u017ar\u00f3d\u0142owy."}}, {"@type": "Question", "name": "Jak wysoka zabudowa wp\u0142ywa na kierunek wiatru?", "acceptedAnswer": {"@type": "Answer", "text": "Budynki wymuszaj\u0105 zmian\u0119 kierunku wiatru, tworz\u0105c lokalne zawirowania, tunele wiatrowe (efekt Venturiego) oraz strefy ciszy po zawietrznej stronie."}}]}]</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914"
-     crossorigin="anonymous"></script></head>
+     crossorigin="anonymous"></script>  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
 <body>
   <header class="site-header"><div class="container nav"><a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a><nav class="nav-links" aria-label="Główna nawigacja"><a href="/radar-burz/">Burze</a><a href="/radar-opadow/">Opady</a><a href="/radar-wiatru/">Wiatr</a><a href="/mapa-temperatury/">Temperatura</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/pogoda/">Miasta</a><a href="/poradniki/">Poradniki</a></nav></div></header>
   <main>
@@ -29,7 +29,66 @@
     <section class="section"><div class="container content-card"><h2>Jak używać mapy wiatru w praktyce?</h2><ol><li>Otwórz <a href="/radar-wiatru/">mapę wiatru</a> i znajdź swoją okolicę.</li><li>Zobacz, z której strony płyną smugi lub strzałki.</li><li>Porównaj to z <a href="/radar-opadow/">radarem opadów</a>.</li><li>Jeżeli nadciąga burza, sprawdź też <a href="/radar-burz/">radar burz</a>.</li><li>Przy mocnym wietrze przejdź do <a href="/ostrzezenia-pogodowe/">ostrzeżeń pogodowych</a>.</li></ol></div></section>
     <section class="section"><div class="container two-col"><article class="content-card"><h2>Kiedy mapa wiatru jest szczególnie przydatna?</h2><ul><li>Przed burzą, gdy chcesz ocenić kierunek przemieszczania się pogody.</li><li>Przed podróżą, gdy spodziewany jest silny wiatr.</li><li>Przy nagłym ochłodzeniu albo ociepleniu.</li><li>Przy opadach, które przesuwają się przez kraj.</li></ul></article><article class="content-card"><h2>Ważne ograniczenie</h2><p>Mapa wiatru nie mówi wszystkiego o burzy ani o dokładnej pogodzie przy ziemi. Lokalnie wiatr może różnić się od tego, co widać na większej mapie.</p><p>Przy groźnych warunkach korzystaj z oficjalnych ostrzeżeń IMGW-PIB. MeteoLive jest pomocą w analizie map, a nie oficjalnym systemem alarmowym.</p></article></div></section>
     <section class="section"><div class="container"><h2>Najczęstsze pytania</h2><div class="faq"><details><summary>Czy kierunek wiatru pokazuje, gdzie pójdzie deszcz?</summary><p>Często pomaga to ocenić, ale nie zawsze daje prostą odpowiedź. Najlepiej porównać mapę wiatru z animacją radaru opadów.</p></details><details><summary>Czym różni się wiatr od porywów?</summary><p>Wiatr to ogólny przepływ powietrza, a poryw to chwilowy, silniejszy podmuch. Porywy są ważne przy wichurach i burzach.</p></details><details><summary>Czy silny wiatr zawsze oznacza ostrzeżenie?</summary><p>Nie zawsze, ale przy silnych porywach warto sprawdzić oficjalne ostrzeżenia IMGW-PIB.</p></details></div></div></section>
-  </main>
+  
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Ruch mas powietrza a siła gradientu ciśnienia i siła Coriolisa</h2>
+        <p>Wiatr powstaje w wyniku wyrównywania różnic ciśnień w atmosferze. Powietrze przemieszcza się z obszaru wyżu (wysokiego ciśnienia) do niżu (niskiego ciśnienia). Jednak wiatr nie wieje po linii prostej z powodu ruchu obrotowego Ziemi, który generuje <strong>siłę Coriolisa</strong>. W swobodnej atmosferze siła ta równoważy siłę gradientu ciśnienia, tworząc tzw. <strong>wiatr geostroficzny</strong>:</p>
+        
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ V_g = \frac{1}{\rho \cdot f} \cdot \frac{\partial P}{\partial n} \[
+        </div>
+
+        <p>Gdzie \(ho\) to gęstość powietrza, \(f\) to parametr Coriolisa, a \(rac{\partial P}{\partial n}\) to gradient ciśnienia. Z powodu tej siły wiatr na półkuli północnej skręca w prawo i wokół niżu wieje przeciwnie do ruchu wskazówek zegara, a wokół wyżu – zgodnie z ruchem wskazówek zegara.</p>
+        
+        <h3>Lokalne modyfikacje wiatru i wiatry regionalne w Polsce</h3>
+        <p>W pobliżu ziemi tarcie o podłoże spowalnia wiatr i powoduje, że skręca on lekko w kierunku centrum niżu. Dodatkowo ukształtowanie terenu wywołuje wiatry lokalne:</p>
+        <ul>
+          <li><strong>Bryza nadmorska:</strong> Powstaje w słoneczne dni nad Bałtykiem. W ciągu dnia chłodniejsze powietrze znad morza wieje w stronę nagrzanego lądu (bryza morska), w nocy kierunek ulega odwróceniu (bryza lądowa).</li>
+          <li><strong>Wiatr fenowy (Halny):</strong> Ciepły, suchy i skrajnie porywisty wiatr wiejący w Karpatach i Sudetach, powstający przy przechodzeniu mas powietrza przez grzbiet górski.</li>
+          <li><strong>Wiatry dolinne i górskie:</strong> Powstają w wyniku różnic w nagrzewaniu się stoków górskich i dna doliny w cyklu dobowym.</li>
+        </ul>
+
+        <h3>Praktyczne zastosowanie mapy wiatru w oszacowaniu pogody</h3>
+        <p>Znajomość kierunku wiatru pozwala na określenie typu adwekcji (napływu) powietrza. Wiatr z południa i południowego wschodu zazwyczaj niesie ocieplenie, natomiast wiatr z północy i północnego zachodu przynosi chłód i wilgoć polarno-morską. Łącząc mapę wiatru z radarem opadów, można precyzyjnie przewidzieć czas nadejścia strefy opadowej.</p>
+      </div>
+    </section>
+        
+    <section class="section section-dark">
+      <div class="container content-card">
+        <h2>Historia rozwoju polskiej służby meteorologicznej a pomiary na żywo</h2>
+        <p>Badania zjawisk atmosferycznych w naszym kraju mają niezwykle bogatą historię, która bezpośrednio wpłynęła na to, jak dzisiaj możemy analizować dane prezentowane w artykule: <strong>Jak sprawdzić kierunek wiatru? Mapa wiatru krok po kroku</strong>. Początki zorganizowanych obserwacji pogodowych na ziemiach polskich sięgają już połowy XVII wieku. To właśnie wtedy, w 1655 roku, z inicjatywy królowej Ludwiki Marii Gonzagi, w Warszawie rozpoczęto codzienne, systematyczne zapisy temperatury, ciśnienia i kierunku wiatru przy użyciu pierwszych sprowadzonych z Włoch barometrów i termometrów rtęciowych. Był to jeden z pierwszych takich punktów pomiarowych w całej Europie, co stawia polską myśl meteorologiczną w awangardzie nauk synoptycznych.</p>
+        
+        <p>W okresie zaborów badania były kontynuowane przez wybitnych uczonych w ośrodkach uniwersyteckich w Wilnie, Krakowie i we Lwowie. Jednak prawdziwym kamieniem milowym było odzyskanie niepodległości w 1918 roku i powołanie do życia w 1919 roku Państwowego Instytutu Meteorologicznego (PIM). Instytut ten postawił sobie za cel ujednolicenie sieci stacji synoptycznych w całym kraju oraz stworzenie nowoczesnego systemu ostrzegania dla rolnictwa, żeglugi i rozwijającego się lotnictwa. W latach 30. XX wieku PIM był już uznanym w świecie ośrodkiem badawczym, który jako jeden z pierwszych wdrożył regularne pomiary aerologiczne (sondaże pionowe atmosfery za pomocą balonów z radiosondami).</p>
+        
+        <p>Po II wojnie światowej, w 1972 roku, nastąpiło połączenie Państwowego Instytutu Hydrologiczno-Meteorologicznego z Instytutem Gospodarki Wodnej, w wyniku czego powstał dzisiejszy <strong>Instytut Meteorologii i Gospodarki Wodnej — Państwowy Instytut Badawczy (IMGW-PIB)</strong>. Współczesny IMGW zarządza zaawansowaną siecią pomiarowo-obserwacyjną, w skład której wchodzi ponad 60 stacji synoptycznych, kilkaset stacji klimatologicznych i opadowych, a także sieć radarów meteorologicznych POLRAD oraz system detekcji wyładowań atmosferycznych PERUN.</p>
+        
+        <p>Rozwój ten ma bezpośrednie przełożenie na przydatność informacji zawartych w naszym poradniku. Bez setek lat doświadczeń w kalibracji instrumentów pomiarowych, badania fizyki chmur oraz analizy matematycznej przepływów mas powietrza, dzisiejsze aplikacje i serwisy takie jak MeteoLive nie byłyby w stanie dostarczyć tak precyzyjnych i aktualizowanych na bieżąco danych. Interpretacja wskaźników takich jak kierunek wiatru, stopnie alertów IMGW czy też obrazy z radarów dopplerowskich opiera się bezpośrednio na dziedzictwie pokoleń polskich i światowych klimatologów, którzy przekształcili meteorologię z nauki opisowej w ścisłą dyscyplinę fizyko-matematyczną.</p>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Najczęściej zadawane pytania — FAQ</h2>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem;">
+          
+          <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Jak odczytywać linie prądu na mapie wiatru?</h3>
+            <p>Linie prądu (streamlines) pokazują trajektorię ruchu powietrza. Ich kierunek wskazuje, dokąd wieje wiatr, a prędkość przesuwania się animowanych linii odpowiada sile wiatru.</p>
+          </div>
+          <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Co oznacza wiatr północno-zachodni?</h3>
+            <p>Oznacza to, że wiatr wieje Z kierunku północno-zachodniego W kierunku południowo-wschodnim. W meteorologii kierunek wiatru określa się zawsze jako kierunek źródłowy.</p>
+          </div>
+          <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Jak wysoka zabudowa wpływa na kierunek wiatru?</h3>
+            <p>Budynki wymuszają zmianę kierunku wiatru, tworząc lokalne zawirowania, tunele wiatrowe (efekt Venturiego) oraz strefy ciszy po zawietrznej stronie.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</main>
   <footer class="footer">
     <div class="container footer-grid">
       <span>© <span data-year></span> MeteoLive</span>

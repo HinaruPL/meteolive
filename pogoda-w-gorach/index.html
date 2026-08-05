@@ -22,7 +22,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pogoda w górach - jak sprawdzać warunki przed wyjściem","description":"Jak sprawdzać pogodę w górach: temperatura, wiatr, burze, opady, mgła, widoczność i bezpieczeństwo na szlaku.","url":"https://meteolive.pl/pogoda-w-gorach/","inLanguage":"pl-PL","publisher":{"@type":"Organization","name":"MeteoLive","url":"https://meteolive.pl/","logo":"https://meteolive.pl/assets/favicon.svg"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://meteolive.pl/"},{"@type":"ListItem","position":2,"name":"Pogoda w górach","item":"https://meteolive.pl/pogoda-w-gorach/"}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914"
-     crossorigin="anonymous"></script></head>
+     crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
 <body>
   <header class="site-header">
     <div class="container nav">
@@ -128,6 +131,22 @@
           <p>Najważniejsze to nie przyspieszać za wszelką cenę. Gdy zbliża się burza albo mocno spada widoczność, skróć trasę, zejdź niżej i wybierz bezpieczniejsze miejsce. W górach rozsądna decyzja jest zawsze lepsza niż gonienie za planem mimo złej pogody.</p>
           <p>Jeśli nie masz pewności, wróć do radarów i ostrzeżeń, a w razie potrzeby odpuść wyższe partie szlaku. To zwykła praktyczna ostrożność, a nie przesada.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Fizyka gradientu adiabatycznego w meteorologii górskiej</h2>
+        <p>Góry modyfikują pogodę w sposób gwałtowny i bezkompromisowy. Podstawowym zjawiskiem fizycznym, które powinien znać każdy turysta wkraczający na szlaki Tatr, Karkonoszy czy Beskidów, jest <strong>pionowy gradient temperatury</strong>. Powietrze unoszące się wzdłuż zbocza góry ulega rozprężeniu z powodu spadku ciśnienia atmosferycznego wraz z wysokością. Proces ten zachodzi bez wymiany ciepła z otoczeniem (adiabatycznie). Suchy i nienasycony powietrze ochładza się według <strong>gradientu suchoadiabatycznego (\(\Gamma_d\))</strong>:</p>
+
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ \Gamma_d = -\frac{dT}{dz} \approx 9.8\text{ }^{\circ}\text{C/km} \approx 1\text{ }^{\circ}\text{C / 100 m} \]
+        </div>
+
+        <p>Gdy wilgotność względna powietrza osiągnie 100%, para wodna ulega kondensacji, wydzielając utajone ciepło skraplania. Od tego poziomu unoszące się powietrze ochładza się wolniej, według <strong>gradientu wilgotnoadiabatycznego (\(\Gamma_m\))</strong>, który wynosi średnio około <strong>0.5°C na 100 m (\(5\text{ }^{\circ}\text{C/km}\))</strong>. Oznacza to, że wychodząc z Zakopanego (ok. 800 m n.p.m.) przy temperaturze 20°C, na szczycie Kasprowego Wierchu (ok. 2000 m n.p.m.) możemy spodziewać się temperatury zaledwie 8–10°C, a na Rysach (2500 m n.p.m.) bliskiej zeru, nawet w ciepłe letnie dni.</p>
+
+        <h3>Wymuszenie orograficzne i nagły rozwój burz</h3>
+        <p>Góry działają jak potężne zapory dla przepływających mas powietrza. Wiatr uderzający w pasmo górskie jest zmuszony do wznoszenia się (tzw. <strong>wznoszenie orograficzne</strong>). Wznoszące się ciepłe i wilgotne powietrze szybko osiąga poziom kondensacji, co prowadzi do błyskawicznego tworzenia się chmur typu Cumulus congestus, przekształcających się w chmury burzowe Cumulonimbus. Zjawisko to sprawia, że w górach burze mogą rozwijać się lokalnie w ciągu zaledwie 20-30 minut, nie nadchodząc z żadnego sąsiedniego obszaru widocznego na radarze opadów średniego zasięgu. Dlatego kluczowe jest nie tylko śledzenie map, ale też obserwacja nieba i reagowanie na dynamicznie rozbudowujące się pionowo chmury nad szczytami.</p>
       </div>
     </section>
   </main>

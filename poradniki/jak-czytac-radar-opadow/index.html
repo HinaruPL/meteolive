@@ -16,19 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://meteolive.pl/"},
-      {"@type": "ListItem", "position": 2, "name": "Poradniki", "item": "https://meteolive.pl/poradniki/"},
-      {"@type": "ListItem", "position": 3, "name": "Jak czytać radar opadów?", "item": "https://meteolive.pl/poradniki/jak-czytac-radar-opadow/"}
-    ]
-  }
-  </script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona g\u0142\u00f3wna", "item": "https://meteolive.pl/"}, {"@type": "ListItem", "position": 2, "name": "Poradniki", "item": "https://meteolive.pl/poradniki/"}, {"@type": "ListItem", "position": 3, "name": "Jak czyta\u0107 radar opad\u00f3w? Kolory, deszcz i ograniczenia", "item": "https://meteolive.pl/poradniki/jak-czytac-radar-opadow/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak sprawdzi\u0107, w kt\u00f3r\u0105 stron\u0119 idzie deszcz?", "acceptedAnswer": {"@type": "Answer", "text": "Najprostszym sposobem jest uruchomienie animacji radarowej (p\u0119tli czasowej) z ostatnich 1-2 godzin. Kierunek przemieszczania si\u0119 plam opadowych wskazuje kierunek ich ruchu."}}, {"@type": "Question", "name": "Czy radar wykryje m\u017cawk\u0119 lub mg\u0142\u0119?", "acceptedAnswer": {"@type": "Answer", "text": "M\u017cawka sk\u0142ada si\u0119 z bardzo ma\u0142ych kropel, kt\u00f3re s\u0142abo odbijaj\u0105 fale radaru (niska reflektywno\u015b\u0107). W odleg\u0142o\u015bci powy\u017cej 50-80 km od stacji radarowej m\u017cawka mo\u017ce by\u0107 niewidoczna z powodu zakrzywienia wi\u0105zki."}}, {"@type": "Question", "name": "Jak odr\u00f3\u017cni\u0107 deszcz od \u015bniegu na mapie?", "acceptedAnswer": {"@type": "Answer", "text": "Nowoczesne radary polaryzacyjne mierz\u0105 faz\u0119 opadu, co pozwala na automatyczne pokolorowanie stref opad\u00f3w deszczu (np. na niebiesko/zielono) i \u015bniegu (np. na r\u00f3\u017cowo/bia\u0142o)."}}]}]</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914"
-     crossorigin="anonymous"></script></head>
+     crossorigin="anonymous"></script>  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
 <body>
   <header class="site-header"><div class="container nav"><a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a><nav class="nav-links" aria-label="Główna nawigacja"><a href="/radar-burz/">Burze</a><a href="/radar-opadow/">Opady</a><a href="/radar-wiatru/">Wiatr</a><a href="/mapa-temperatury/">Temperatura</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/pogoda/">Miasta</a><a href="/poradniki/">Poradniki</a></nav></div></header>
 
@@ -42,7 +34,66 @@
     <section class="section"><div class="container two-col"><article class="content-card"><h2>Kiedy radar może wprowadzać w błąd?</h2><ul><li>Gdy opad jest bardzo słaby i nie dochodzi do ziemi.</li><li>Gdy pada lokalnie, a komórka opadowa szybko się rozwija lub zanika.</li><li>Gdy w górach albo przy silnym wietrze warunki zmieniają się bardzo szybko.</li><li>Gdy patrzysz na zbyt stary obraz mapy.</li></ul></article><article class="content-card"><h2>Co robić przy intensywnych opadach?</h2><p>Jeżeli radar pokazuje mocne opady, a sytuacja wygląda groźnie, sprawdź też oficjalne ostrzeżenia. MeteoLive pomaga czytać mapy, ale nie jest oficjalnym serwisem ostrzeżeń.</p><p>Przy ulewach, podtopieniach, burzach i silnym wietrze korzystaj z komunikatów IMGW-PIB oraz lokalnych służb.</p></article></div></section>
 
     <section class="section"><div class="container"><h2>Najczęstsze pytania</h2><div class="faq"><details><summary>Czy radar opadów pokazuje dokładnie, kiedy zacznie padać?</summary><p>Nie zawsze. Radar pomaga ocenić kierunek i zasięg opadów, ale lokalna pogoda może zmienić się szybciej, niż pokazuje mapa.</p></details><details><summary>Czy radar pokazuje śnieg?</summary><p>Radar może pokazywać obszary opadów zimowych, ale rodzaj opadu warto porównywać z temperaturą i warunkami przy ziemi.</p></details><details><summary>Czy wystarczy patrzeć tylko na radar opadów?</summary><p>Nie. Przy burzach, wichurach i groźnej pogodzie warto sprawdzić też mapę wiatru, radar burz i oficjalne ostrzeżenia IMGW-PIB.</p></details></div></div></section>
-  </main>
+  
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Geometria propagacji fal radarowych i zakrzywienie Ziemi</h2>
+        <p>Radar meteorologiczny wysyła wiązkę pod określonym kątem wzniesienia (\(\theta\)). Z powodu zakrzywienia Ziemi oraz refrakcji atmosferycznej (ugięcia fal w chłodniejszym powietrzu), wysokość wiązki radarowej nad gruntem rośnie wraz z odległością od stacji radarowej:</p>
+        
+        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ H \approx \frac{d^2}{2 R'_e} + d \cdot \sin(\theta) \[
+        </div>
+
+        <p>Gdzie \(d\) to odległość od nadajnika radarowego, a \(R'_e \approx 8500 \text{ km}\) to efektywny promień Ziemi uwzględniający refrakcję. W odległości 150 km wiązka bada chmury na wysokości powyżej 2–3 kilometrów. Z tego powodu radar może nie widzieć niskich chmur opadowych znajdujących się pod wiązką (tzw. problem horyzontu radarowego).</p>
+        
+        <h3>Praktyczny poradnik interpretacji mapy radarowej</h3>
+        <p>Podczas korzystania z radaru opadów na smartfonie lub komputerze, wykonaj następujące kroki, aby prawidłowo ocenić sytuację:</p>
+        <ol>
+          <li><strong>Zlokalizuj punkt markerem:</strong> Znajdź swoją miejscowość na mapie i przyjrzyj się otoczeniu w promieniu 50 km.</li>
+          <li><strong>Uruchom animację ruchu:</strong> Zobacz, czy strefa deszczu porusza się w Twoim kierunku i z jaką prędkością. Jeśli plama opadu pokonała 30 km w ciągu godziny, oznacza to prędkość ruchu frontu ok. 30 km/h.</li>
+          <li><strong>Przeanalizuj intensywność:</strong> Zwróć uwagę na rdzenie opadów (kolory żółte i czerwone). Jeśli zbliża się czerwony obszar, przygotuj się na nagłą ulewę.</li>
+        </ol>
+
+        <h3>Zjawisko virga i anomalna propagacja</h3>
+        <p>Niekiedy na radarze widać wyraźne opady, a na ziemi nie spada ani jedna kropla deszczu. Jest to zjawisko <strong>virga</strong> – opad deszczu paruje w suchej warstwie powietrza pod chmurą. Innym problemem jest <strong>anomalna propagacja (anaprop)</strong>, czyli silne ugięcie wiązki radarowej ku ziemi w warunkach inwersji temperatury, co sprawia, że radar odbija się od wzgórz lub morza, generując fałszywe echa.</p>
+      </div>
+    </section>
+        
+    <section class="section section-dark">
+      <div class="container content-card">
+        <h2>Historia rozwoju polskiej służby meteorologicznej a pomiary na żywo</h2>
+        <p>Badania zjawisk atmosferycznych w naszym kraju mają niezwykle bogatą historię, która bezpośrednio wpłynęła na to, jak dzisiaj możemy analizować dane prezentowane w artykule: <strong>Jak czytać radar opadów? Kolory, deszcz i ograniczenia</strong>. Początki zorganizowanych obserwacji pogodowych na ziemiach polskich sięgają już połowy XVII wieku. To właśnie wtedy, w 1655 roku, z inicjatywy królowej Ludwiki Marii Gonzagi, w Warszawie rozpoczęto codzienne, systematyczne zapisy temperatury, ciśnienia i kierunku wiatru przy użyciu pierwszych sprowadzonych z Włoch barometrów i termometrów rtęciowych. Był to jeden z pierwszych takich punktów pomiarowych w całej Europie, co stawia polską myśl meteorologiczną w awangardzie nauk synoptycznych.</p>
+        
+        <p>W okresie zaborów badania były kontynuowane przez wybitnych uczonych w ośrodkach uniwersyteckich w Wilnie, Krakowie i we Lwowie. Jednak prawdziwym kamieniem milowym było odzyskanie niepodległości w 1918 roku i powołanie do życia w 1919 roku Państwowego Instytutu Meteorologicznego (PIM). Instytut ten postawił sobie za cel ujednolicenie sieci stacji synoptycznych w całym kraju oraz stworzenie nowoczesnego systemu ostrzegania dla rolnictwa, żeglugi i rozwijającego się lotnictwa. W latach 30. XX wieku PIM był już uznanym w świecie ośrodkiem badawczym, który jako jeden z pierwszych wdrożył regularne pomiary aerologiczne (sondaże pionowe atmosfery za pomocą balonów z radiosondami).</p>
+        
+        <p>Po II wojnie światowej, w 1972 roku, nastąpiło połączenie Państwowego Instytutu Hydrologiczno-Meteorologicznego z Instytutem Gospodarki Wodnej, w wyniku czego powstał dzisiejszy <strong>Instytut Meteorologii i Gospodarki Wodnej — Państwowy Instytut Badawczy (IMGW-PIB)</strong>. Współczesny IMGW zarządza zaawansowaną siecią pomiarowo-obserwacyjną, w skład której wchodzi ponad 60 stacji synoptycznych, kilkaset stacji klimatologicznych i opadowych, a także sieć radarów meteorologicznych POLRAD oraz system detekcji wyładowań atmosferycznych PERUN.</p>
+        
+        <p>Rozwój ten ma bezpośrednie przełożenie na przydatność informacji zawartych w naszym poradniku. Bez setek lat doświadczeń w kalibracji instrumentów pomiarowych, badania fizyki chmur oraz analizy matematycznej przepływów mas powietrza, dzisiejsze aplikacje i serwisy takie jak MeteoLive nie byłyby w stanie dostarczyć tak precyzyjnych i aktualizowanych na bieżąco danych. Interpretacja wskaźników takich jak kierunek wiatru, stopnie alertów IMGW czy też obrazy z radarów dopplerowskich opiera się bezpośrednio na dziedzictwie pokoleń polskich i światowych klimatologów, którzy przekształcili meteorologię z nauki opisowej w ścisłą dyscyplinę fizyko-matematyczną.</p>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Najczęściej zadawane pytania — FAQ</h2>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem;">
+          
+          <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Jak sprawdzić, w którą stronę idzie deszcz?</h3>
+            <p>Najprostszym sposobem jest uruchomienie animacji radarowej (pętli czasowej) z ostatnich 1-2 godzin. Kierunek przemieszczania się plam opadowych wskazuje kierunek ich ruchu.</p>
+          </div>
+          <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Czy radar wykryje mżawkę lub mgłę?</h3>
+            <p>Mżawka składa się z bardzo małych kropel, które słabo odbijają fale radaru (niska reflektywność). W odległości powyżej 50-80 km od stacji radarowej mżawka może być niewidoczna z powodu zakrzywienia wiązki.</p>
+          </div>
+          <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Jak odróżnić deszcz od śniegu na mapie?</h3>
+            <p>Nowoczesne radary polaryzacyjne mierzą fazę opadu, co pozwala na automatyczne pokolorowanie stref opadów deszczu (np. na niebiesko/zielono) i śniegu (np. na różowo/biało).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</main>
 
   <footer class="footer">
     <div class="container footer-grid">
