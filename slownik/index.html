@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Słownik pojęć meteorologicznych i synoptycznych | MeteoLive</title>
-  <meta name="description" content="Kompleksowy słownik pojęć meteorologicznych. Dowiedz się, co oznaczają terminy takie jak CAPE, superkomórka burzowa, inwersja temperatury, biomet czy wał szkwałowy.">
+  <meta name="description" content="Kompleksowy słownik pojęć meteorologicznych. Poznaj znaczenie ponad 35 terminów takich jak CAPE, mezocyklon, inwersja temperatury, wał szkwałowy czy mammatus.">
   <link rel="canonical" href="https://meteolive.pl/slownik/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Słownik pojęć meteorologicznych | MeteoLive">
-  <meta property="og:description" content="Poznaj fachowe definicje i wyjaśnienia zjawisk pogodowych. Ponad 20 kluczowych haseł synoptycznych.">
+  <meta property="og:description" content="Poznaj fachowe definicje i wyjaśnienia zjawisk pogodowych. Ponad 35 kluczowych haseł synoptycznych z wyszukiwarką.">
   <meta property="og:url" content="https://meteolive.pl/slownik/">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,6 +65,7 @@
       place-items: center;
       font-weight: 800;
       cursor: pointer;
+      text-decoration: none;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .slownik-letter-btn:hover {
@@ -92,13 +93,17 @@
       border-radius: 6px;
       border: 1px solid rgba(56, 213, 255, 0.2);
     }
+    .glossary-search-box {
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav">
       <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
-      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/poradniki/">Poradniki</a></nav>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
     </div>
   </header>
 
@@ -108,22 +113,38 @@
         <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><span>Słownik synoptyczny</span></nav>
         <span class="eyebrow"><span class="pulse"></span> Baza wiedzy meteorologicznej</span>
         <h1>Słownik pojęć meteorologicznych</h1>
-        <p class="lead">Zrozum język, którym posługują się synoptycy. Nasz słownik to ponad 20 szczegółowych definicji kluczowych zjawisk, wskaźników fizycznych i procesów zachodzących w ziemskiej atmosferze.</p>
+        <p class="lead">Zrozum język, którym posługują się synoptycy. Nasz słownik to ponad 35 szczegółowych definicji kluczowych zjawisk, wskaźników fizycznych i procesów zachodzących w ziemskiej atmosferze.</p>
+
+        <div class="content-card glossary-search-box">
+          <div class="city-search-actions" style="margin-bottom: 12px;">
+            <div>
+              <h2>Wyszukaj hasło</h2>
+              <p class="city-search-help" style="margin: 4px 0 0 0;">Wpisz pojęcie lub powiązaną treść (np. chmura, upał, wskaźnik), by natychmiast przefiltrować wyniki.</p>
+            </div>
+          </div>
+          <div class="city-search-form" style="display: flex; gap: 12px; width: 100%;">
+            <input type="search" id="glossary-search" placeholder="Szukaj w słowniku..." style="flex: 1; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(6, 16, 29, 0.75); color: var(--text); border-radius: 16px; padding: 14px 18px; font: inherit;" aria-label="Wyszukaj pojęcie">
+          </div>
+          <p id="glossary-search-count" style="margin-top: 12px; font-size: 0.9rem; color: var(--accent-2); display: none; font-weight: 700;"></p>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="slownik-letter-nav" aria-label="Nawigacja alfabetyczna">
+          <a class="slownik-letter-btn" href="#term-a">A</a>
           <a class="slownik-letter-btn" href="#term-b">B</a>
           <a class="slownik-letter-btn" href="#term-c">C</a>
           <a class="slownik-letter-btn" href="#term-d">D</a>
           <a class="slownik-letter-btn" href="#term-e">E</a>
+          <a class="slownik-letter-btn" href="#term-f">F</a>
           <a class="slownik-letter-btn" href="#term-g">G</a>
           <a class="slownik-letter-btn" href="#term-i">I</a>
           <a class="slownik-letter-btn" href="#term-k">K</a>
           <a class="slownik-letter-btn" href="#term-m">M</a>
           <a class="slownik-letter-btn" href="#term-n">N</a>
+          <a class="slownik-letter-btn" href="#term-p">P</a>
           <a class="slownik-letter-btn" href="#term-s">S</a>
           <a class="slownik-letter-btn" href="#term-t">T</a>
           <a class="slownik-letter-btn" href="#term-u">U</a>
@@ -131,6 +152,22 @@
         </div>
 
         <div class="faq">
+          <!-- A -->
+          <article class="content-card slownik-term-card" id="term-a">
+            <h3><span class="letter-badge">A</span> Adwekcja</h3>
+            <p>Poziomy napływ (przenoszenie) mas powietrza nad dany obszar, charakteryzujących się innymi właściwościami fizycznymi — głównie temperaturą i wilgotnością. Wyróżniamy adwekcję ciepła (napływ mas cieplejszych, np. zwrotnikowych znad Sahary) oraz adwekcję chłodu (napływ powietrza polarnego lub arktycznego). Proces tem jest kluczowym czynnikiem wywołującym nagłe ocieplenia lub ochłodzenia i generującym fronty atmosferyczne.</p>
+          </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">A</span> Albedo</h3>
+            <p>Stosunek ilości promieniowania słonecznego odbitego od danej powierzchni do ilości promieniowania na nią padającego, wyrażany w procentach lub jako ułamek od 0 do 1. Powierzchnie o wysokim albedo (np. świeży śnieg odbijający do 90% światła) słabo się nagrzewają. Powierzchnie o niskim albedo (np. asfalt lub lasy iglaste absorbujące większość ciepła) silnie akumulują energię, co napędza powstawanie miejskich wysp ciepła.</p>
+          </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">A</span> Anemometr</h3>
+            <p>Przyrząd pomiarowy stosowany w stacjach meteorologicznych do wyznaczania prędkości (a często także kierunku) ruchu powietrza, czyli wiatru. Najpowszechniejsze są anemometry wiatraczkowe (czaszkowe), w których wirujące pod wpływem parcia wiatru półkuliste miseczki napędzają licznik obrotów. Współczesne profesjonalne systemy pomiarowe wykorzystują bezruchowe anemometry ultradźwiękowe.</p>
+          </article>
+
           <!-- B -->
           <article class="content-card slownik-term-card" id="term-b">
             <h3><span class="letter-badge">B</span> Biometeorologia</h3>
@@ -145,12 +182,17 @@
 
           <article class="content-card slownik-term-card" id="term-chmura">
             <h3><span class="letter-badge">C</span> Chmura szelfowa (Wał szkwałowy)</h3>
-            <p>Spektakularna, pozioma formacja chmurowa (najczęściej chmura typu *Arcus*) u u podstawy frontowej części burzy. Przypomina zawieszony na niebie wał lub szelf. Jej pojawienie się na horyzoncie zwiastuje nadejście gwałtownego wiatru szkwałowego, silnych opadów deszczu oraz intensywnych wyładowań. Powstaje na granicy zderzenia ciepłego prądu wstępującego z chłodnym prądem zstępującym burzy.</p>
+            <p>Spektakularna, pozioma formacja chmurowa (najczęściej chmura typu *Arcus*) u podstawy frontowej części burzy. Przypomina zawieszony na niebie wał lub szelf. Jej pojawienie się na horyzoncie zwiastuje nadejście gwałtownego wiatru szkwałowego, silnych opadów deszczu oraz intensywnych wyładowań. Powstaje na granicy zderzenia ciepłego prądu wstępującego z chłodnym prądem zstępującym burzy.</p>
           </article>
 
           <article class="content-card slownik-term-card" id="term-cyrkulacja">
             <h3><span class="letter-badge">C</span> Cyrkulacja strefowa</h3>
             <p>Dominujący w umiarkowanych szerokościach geograficznych (w tym w Polsce) przepływ mas powietrza wzdłuż równoleżników — najczęściej z zachodu na wschód. Cyrkulacja strefowa przynosi zwykle zmienną, wilgotną pogodę znad Oceanu Atlantyckiego, charakteryzującą się częstym przechodzeniem frontów atmosferycznych i umiarkowanymi temperaturami.</p>
+          </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">C</span> Cumulonimbus (Chmura kłębiasta deszczowa)</h3>
+            <p>Ogromna, gęsta chmura o bardzo dużej rozciągłości pionowej (często od kilkuset metrów do kilkunastu kilometrów wysokości, sięgająca granicy troposfery). Jest jedyną chmurą zdolną do generowania wyładowań atmosferycznych (burz), silnych opadów deszczu, gradu, śnieżyc oraz niebezpiecznych zjawisk wiatrowych. Charakteryzuje się ciemną podstawą i często białym, spłaszczonym wierzchołkiem zwanym kowadłem.</p>
           </article>
 
           <!-- D -->
@@ -163,6 +205,22 @@
           <article class="content-card slownik-term-card" id="term-e">
             <h3><span class="letter-badge">E</span> Echo radarowe</h3>
             <p>Sygnał elektromagnetyczny wysłany przez radar meteorologiczny, odbity od obiektów w atmosferze (głównie kropel wody, płatków śniegu lub ziaren gradu) i zarejestrowany przez odbiornik radaru. Siła odbicia (reflektywność) jest prezentowana na mapach w postaci kolorowych plam — kolory ciepłe (czerwony, fioletowy) oznaczają bardzo silne opady deszczu lub grad. Przeczytaj o tym w poradniku <a href="/poradniki/co-oznaczaja-kolory-na-radarze-pogodowym/">co oznaczają kolory na radarze pogodowym</a>.</p>
+          </article>
+
+          <!-- F -->
+          <article class="content-card slownik-term-card" id="term-f">
+            <h3><span class="letter-badge">F</span> Front chłodny</h3>
+            <p>Strefa przejściowa (graniczna) pomiędzy dwiema różnymi masami powietrza, w której chłodniejsze, cięższe i gęstsze powietrze dynamicznie wypiera i wsuwa się pod lżejsze powietrze ciepłe. Wypychane ku górze wilgotne powietrze gwałtownie się ochładza, co prowadzi do intensywnej konwekcji. Przejściu frontu chłodnego towarzyszą zwykle porywiste wiatry, nagły spadek temperatury, burze oraz ulewne opady deszczu lub gradu.</p>
+          </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">F</span> Front ciepły</h3>
+            <p>Granica mas powietrza, w której napływające cieplejsze i lżejsze powietrze nasuwa się powoli na ustępujące, chłodniejsze i gęstsze powietrze. Ze względu na łagodny kąt wznoszenia ciepłego powietrza, proces kondensacji zachodzi wolniej niż na froncie chłodnym. Front ciepły charakteryzuje się rozległą strefą zachmurzenia warstwowego (chmury piętra wysokiego i średniego, np. Cirrus, Altostratus) oraz długotrwałymi, ciągłymi opadami o umiarkowanym natężeniu.</p>
+          </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">F</span> Front okluzji</h3>
+            <p>Złożony front atmosferyczny powstający w procesie rozwoju niżu (cyklogenezy), gdy szybciej poruszający się front chłodny dogania wolniejszy front ciepły. Powietrze ciepłe, które dotychczas znajdowało się przy powierzchni Ziemi, zostaje całkowicie odcięte i wypchnięte do wyższych warstw troposfery. W zależności od temperatur mas powietrza wyróżnia się okluzję o charakterze frontu chłodnego lub ciepłego, przynoszącą zwykle długotrwałe zachmurzenie i opady.</p>
           </article>
 
           <!-- G -->
@@ -193,16 +251,42 @@
             <p>Pionowy ruch mas powietrza wywołany różnicami gęstości (ciepłe powietrze jest lżejsze i unosi się do góry, chłodne opada). Konwekcja jest głównym motorem napędowym pogody w lecie — prowadzi do kondensacji pary wodnej, powstawania chmur kłębiastych (*Cumulus*) i burzowych (*Cumulonimbus*).</p>
           </article>
 
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">K</span> Kowadło chmurowe (Incus)</h3>
+            <p>Charakterystyczna, płaska i rozległa struktura lodowa w najwyższej części chmury Cumulonimbus. Powstaje, gdy silny prąd wstępujący dociera do granicy troposfery (tropopauzy, około 10-12 km nad ziemią) i nie mogąc unosić się wyżej z powodu inwersji temperatury, zaczyna rozchodzić się poziomo. Z kowadła często wysuwają się niebezpieczne pioruny dodatnie uderzające w dużej odległości od deszczowego rdzenia burzy.</p>
+          </article>
+
           <!-- M -->
           <article class="content-card slownik-term-card" id="term-m">
             <h3><span class="letter-badge">M</span> Meteopatia</h3>
             <p>Wrażliwość organizmu ludzkiego na bodźce pogodowe. Osoby cierpiące na meteopatię (meteopaci) odczuwają szereg dolegliwości fizycznych i psychicznych (bóle głowy, stawów, drażliwość, zmęczenie) podczas gwałtownych zmian ciśnienia atmosferycznego, zmian wilgotności powietrza oraz przechodzenia frontów atmosferycznych (zwłaszcza frontu ciepłego).</p>
           </article>
 
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">M</span> Mammatus (Chmury wymieniaste)</h3>
+            <p>Zjawisko polegające na występowaniu półkulistych, kieszeniowatych wybrzuszeń zwisających u podstawy chmury (najczęściej na spodzie kowadła chmury burzowej Cumulonimbus). Powstają na skutek chłodnego prądu zstępującego nasyconego kryształkami lodu lub dużymi kroplami wody, które opadają w suche powietrze pod chmurą i gwałtownie parują, schładzając otoczenie i tworząc charakterystyczne bąble.</p>
+          </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">M</span> Mezocyklon</h3>
+            <p>Głęboki, rotujący w skali mezoskalowej (od 2 do 10 km średnicy) prąd wstępujący wewnątrz chmury burzowej, będący definiującą cechą superkomórki burzowej. Mezocyklon powstaje w wyniku oddziaływania silnego, pionowego i kierunkowego uskoku wiatru na unoszące się powietrze. Rotacja prądu wstępującego stabilizuje całą chmurę, umożliwiając jej wielogodzinny żywot i drastycznie zwiększając prawdopodobieństwo zejścia trąby powietrznej (tornado).</p>
+          </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">M</span> Mgła radiacyjna</h3>
+            <p>Mgła powstająca bezpośrednio przy gruncie w wyniku nocnego wypromieniowania ciepła z powierzchni Ziemi w przestrzeń kosmiczną (wypromieniowanie radiacyjne). Procesowi temu sprzyja bezchmurne niebo (brak powstrzymującej chłodzenie kołdry z chmur) oraz słaby wiatr (który nie miesza mas powietrza zbyt silnie). Wilgotne powietrze przy chłodnym gruncie osiąga temperaturę punktu rosy, co skutkuje kondensacją pary wodnej i powstaniem gęstej mgły.</p>
+          </article>
+
           <!-- N -->
           <article class="content-card slownik-term-card" id="term-n">
             <h3><span class="letter-badge">N</span> Niż baryczny (Cyklon)</h3>
             <p>Obszar w atmosferze o obniżonym ciśnieniu powietrza (najniższa wartość w centrum układu), oznaczany na mapach literą „N”. Na półkuli północnej powietrze wokół niżu wiruje przeciwnie do ruchu wskazówek zegara, kierując się do centrum. Z niżami związana jest niestabilna aura: duże zachmurzenie, silny wiatr oraz opady.</p>
+          </article>
+
+          <!-- P -->
+          <article class="content-card slownik-term-card" id="term-p">
+            <h3><span class="letter-badge">P</span> Punkt rosy</h3>
+            <p>Temperatura, do której musi schłodzić się powietrze przy niezmiennym ciśnieniu i wilgotności bezwzględnej, aby zawarta w nim para wodna stała się parą nasyconą. Oznacza to osiągnięcie wilgotności względnej na poziomie 100%. Dalsze obniżanie temperatury prowadzi do kondensacji nadmiaru pary wodnej i jej przemiany w fazę ciekłą (powstanie rosy, szronu, mgły lub chmury). Im wyższa temperatura punktu rosy latem, tym bardziej parne i męczące wydaje się powietrze.</p>
           </article>
 
           <!-- S -->
@@ -213,7 +297,12 @@
 
           <article class="content-card slownik-term-card" id="term-superkomorka">
             <h3><span class="letter-badge">S</span> Superkomórka burzowa</h3>
-            <p>Najgroźniejszy i najbardziej zorganizowany typ komórki burzowej. Jej cechą charakterystyczną jest rotujący prąd wstępujący (tzw. *mezocyklon*), wywołany silnym uskokiem wiatru w atmosferze. Superkomórki mogą trwać przez wiele godzin, przemieszczać się na odległość setek kilometrów i generować ekstremalne zjawiska: potężne gradobicia (grad powyżej 5 cm), niszczące wiatry zstępujące (downburst) oraz tornada.</p>
+            <p>Najgroźniejszy i najbardziej zorganizedowany typ komórki burzowej. Jej cechą charakterystyczną jest rotujący prąd wstępujący (tzw. *mezocyklon*), wywołany silnym uskokiem wiatru w atmosferze. Superkomórki mogą trwać przez wiele godzin, przemieszczać się na odległość setek kilometrów i generować ekstremalne zjawiska: potężne gradobicia (grad powyżej 5 cm), niszczące wiatry zstępujące (downburst) oraz tornada.</p>
+          </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">S</span> Sferics (Sferyki)</h3>
+            <p>Impulsy elektromagnetyczne o bardzo niskiej częstotliwości (VLF/ELF) wysyłane w eter przez uderzające pioruny. Powstają na skutek gwałtownego przepływu prądu o natężeniu dziesiątek tysięcy amperów w kanale wyładowania. Sferyki rozchodzą się w kanale jonosfera-ziemia na ogromne odległości i są rejestrowane przez anteny odbiorników systemów wykrywania wyładowań (np. Blitzortung), umożliwiając precyzyjną lokalizację burz na żywo.</p>
           </article>
 
           <!-- T -->
@@ -243,6 +332,16 @@
             <h3><span class="letter-badge">W</span> Wskaźnik UV (UV Index)</h3>
             <p>Międzynarodowy, ustandaryzowany parametr określający poziom natężenia promieniowania ultrafioletowego (UV) słońca docierającego do powierzchni Ziemi. Skala wskaźnika wynosi zazwyczaj od 0 (w nocy) do 11+ (ekstremalne nasłonecznienie w tropikach). Wartości powyżej 6 wymagają stosowania silnych kremów z filtrem oraz okularów przeciwsłonecznych. Oblicz bezpieczną dawkę w <a href="/kalkulatory/bezpieczne-opalanie/">kalkulatorze bezpiecznego opalania</a>.</p>
           </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">W</span> Wiatr halny</h3>
+            <p>Porywisty, ciepły i bardzo suchy wiatr typu fenowego, wiejący w polskich Karpatach (przede wszystkim w Tatrach). Powstaje na skutek różnicy ciśnień po obu stronach łańcucha górskiego. Wilgotne powietrze wznosząc się po słowackiej stronie ochładza się i skrapla (dając opad deszczu), po czym suche już powietrze opada gwałtownie po stronie polskiej do dolin (np. do Zakopanego), ocieplając się o 1°C na każde 100 m i powodując gwałtowne topnienie śniegu oraz silne porywy niszczące drzewostan.</p>
+          </article>
+
+          <article class="content-card slownik-term-card">
+            <h3><span class="letter-badge">W</span> Wilgotność względna</h3>
+            <p>Wyrażony w procentach stosunek rzeczywistej ilości pary wodnej zawartej w powietrzu do maksymalnej ilości, jaką powietrze mogłoby utrzymać w tej samej temperaturze i przy tym samym ciśnieniu. Wilgotność względna ulega dobowym zmianom (jest najwyższa nad ranem, gdy temperatura jest najniższa). Ma ogromny wpływ na odczuwanie ciepła (upalna parność przy wysokiej wilgotności latem) oraz na tempo powstawania mgieł i chmur.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -251,10 +350,64 @@
   <footer class="footer">
     <div class="container footer-grid">
       <span>© <span data-year></span> MeteoLive</span>
-      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/najpopularniejsze-miasta-pogoda/">Najpopularniejsze miasta</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/radar-wiatru/">Radar wiatru</a> · <a href="/mapa-temperatury/">Mapa temperatury</a> · <a href="/ostrzezenia-pogodowe/">Ostrzeżenia pogodowe</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/najpopularniejsze-miasta-pogoda/">Najpopularniejsze miasta</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
     </div>
   </footer>
 
   <script src="/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('glossary-search');
+      const searchCount = document.getElementById('glossary-search-count');
+      const termCards = document.querySelectorAll('.slownik-term-card');
+      const letterNav = document.querySelector('.slownik-letter-nav');
+      
+      // Create a "No results" element if it doesn't exist
+      let noResultsEl = document.getElementById('glossary-no-results');
+      if (!noResultsEl) {
+        noResultsEl = document.createElement('div');
+        noResultsEl.className = 'content-card';
+        noResultsEl.id = 'glossary-no-results';
+        noResultsEl.style.textAlign = 'center';
+        noResultsEl.style.padding = '50px 20px';
+        noResultsEl.style.display = 'none';
+        noResultsEl.innerHTML = `<div style="font-size: 3.5rem; margin-bottom: 20px;">🔍</div><h3 style="color: var(--accent); font-weight: 800; font-size: 1.5rem;">Brak wyników wyszukiwania</h3><p style="color: var(--muted); margin-top: 10px; max-width: 400px; margin-left: auto; margin-right: auto;">Nie znaleźliśmy pojęć pasujących do wpisanej frazy. Spróbuj poszukać słów kluczowych takich jak: burza, wiatr, radar, chmura lub front.</p>`;
+        document.querySelector('.faq').appendChild(noResultsEl);
+      }
+      
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+        
+        termCards.forEach(card => {
+          const title = card.querySelector('h3').textContent.toLowerCase();
+          const desc = card.querySelector('p').textContent.toLowerCase();
+          
+          if (title.includes(query) || desc.includes(query)) {
+            card.style.display = '';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        
+        if (query.length > 0) {
+          searchCount.style.display = 'block';
+          searchCount.textContent = `Znaleziono ${visibleCount} pasujących pojęć.`;
+          letterNav.style.display = 'none';
+          
+          if (visibleCount === 0) {
+            noResultsEl.style.display = 'block';
+          } else {
+            noResultsEl.style.display = 'none';
+          }
+        } else {
+          searchCount.style.display = 'none';
+          letterNav.style.display = 'flex';
+          noResultsEl.style.display = 'none';
+        }
+      });
+    });
+  </script>
 </body>
 </html>
