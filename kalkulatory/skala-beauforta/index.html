@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Przelicznik skali Beauforta i siły naporu wiatru | MeteoLive</title>
+  <meta name="description" content="Przelicznik prędkości wiatru: Skala Beauforta (0-12°B), km/h, m/s, węzły (knots) oraz dynamiczne parcie wiatru na metr kwadratowy powierzchni dachu i ścian.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/skala-beauforta/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Przelicznik skali Beauforta i parcia wiatru | MeteoLive">
+  <meta property="og:description" content="Przelicznik skali Beauforta, węzłów żeglarskich, km/h i fizycznej siły nacisku wiatru.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/skala-beauforta/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator skali Beauforta",
+          "item": "https://meteolive.pl/kalkulatory/skala-beauforta/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Co to jest skala Beauforta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Skala Beauforta to 13-stopniowa (od 0 do 12) empiryczna skala służąca do szacowania prędkości wiatru na podstawie jego widocznych efektów na powierzchni morza (fale, piana) oraz na lądzie (ruch gałęzi, dym z kominów, uszkodzenia budynków)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Od jakiej prędkości wiatru zaczyna się sztorm i huragan w skali Beauforta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sztorm zaczyna się od 8° w skali Beauforta (prędkość wiatru 62–74 km/h lub 34–40 węzłów). Stopień 12°B to orkan / huragan (prędkość powyżej 118 km/h lub powyżej 64 węzłów), powodujący niszczenie dachów i katastrofalne spustoszenia."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Skala Beauforta</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Aerodynamika i żeglarstwo</span>
+        <h1>Przelicznik skali Beauforta i parcia wiatru.</h1>
+        <p class="lead">Przeliczaj natychmiastowo prędkość wiatru pomiędzy km/h, m/s, węzłami (knots) a stopniami Beauforta (°B). Oblicz fizyczną siłę nacisku dynamicznego wiatru na 1 metr kwadratowy ściany, żagla lub połaci dachu.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Przelicznik prędkości i siły aerodynamicznej wiatru</h2>
+        
+        <form id="beaufort-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 1.5rem;">
+          <div>
+            <label for="wind-kmh" style="display:block; margin-bottom:0.5rem; font-weight:700;">Prędkość w km/h:</label>
+            <input type="number" id="wind-kmh" class="calc-input" value="45" min="0" max="300" step="1" style="width:100%;">
+          </div>
+
+          <div>
+            <label for="wind-ms" style="display:block; margin-bottom:0.5rem; font-weight:700;">Prędkość w m/s:</label>
+            <input type="number" id="wind-ms" class="calc-input" value="12.5" min="0" max="85" step="0.1" style="width:100%;">
+          </div>
+
+          <div>
+            <label for="wind-knots" style="display:block; margin-bottom:0.5rem; font-weight:700;">Węzły żeglarskie (knots):</label>
+            <input type="number" id="wind-knots" class="calc-input" value="24.3" min="0" max="160" step="0.1" style="width:100%;">
+          </div>
+
+          <div>
+            <label for="wind-bft" style="display:block; margin-bottom:0.5rem; font-weight:700;">Skala Beauforta (°B):</label>
+            <select id="wind-bft" class="calc-select" style="width:100%;">
+              <option value="0">0°B — Cisza (Flauta)</option>
+              <option value="1">1°B — Powiew</option>
+              <option value="2">2°B — Słaby wiatr</option>
+              <option value="3">3°B — Łagodny wiatr</option>
+              <option value="4">4°B — Umiarkowany wiatr</option>
+              <option value="5">5°B — Dość silny wiatr</option>
+              <option value="6" selected>6°B — Silny wiatr</option>
+              <option value="7">7°B — Bardzo silny wiatr</option>
+              <option value="8">8°B — Sztorm (Wichura)</option>
+              <option value="9">9°B — Silny sztorm</option>
+              <option value="10">10°B — Bardzo silny sztorm</option>
+              <option value="11">11°B — Gwałtowny sztorm</option>
+              <option value="12">12°B — Huragan / Orkan</option>
+            </select>
+          </div>
+        </form>
+
+        <div id="beaufort-result-card" style="margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(6, 16, 29, 0.85); border: 2px solid #ffd166; text-align: center;">
+          <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim);">Stopień w skali Beauforta i zjawiska</div>
+          <div id="bft-name-text" style="font-size: 2.2rem; font-weight: 900; color: #ffd166; margin: 0.5rem 0;">6°B — SILNY WIATR</div>
+          <div id="bft-press-text" style="font-size: 1.3rem; font-weight: 700; color: var(--accent); margin-bottom: 0.75rem;">Dynamiczne parcie wiatru: ~96 Pa (ok. 9.8 kg nacisku na m²)</div>
+          <p id="bft-desc-text" style="margin: 0; color: var(--text);">Grube gałęzie w ciągłym ruchu, świst wiatru w przewodach napowietrznych, trudności z utrzymaniem parasola w rękach. Na morzu tworzą się duże fale z białymi grzywaczami.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Fizyka parcia dynamicznego wiatru — Jak wiatr niszczy dachy?</h2>
+        <p>Gdy cząsteczki poruszającego się powietrza napotykają przeszkodę (ścianę budynku, dach, baner reklamowy, żagiel jachtu), ich prędkość zostaje wyhamowana niemal do zera. Zgodnie z równaniem Bernoulliego energia kinetyczna strumienia powietrza przekształca się w ciśnienie dynamiczne (\(q\)):</p>
+
+        <div style="margin: 1.5rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ q = \frac{1}{2} \rho v^2 \]
+        </div>
+
+        <p>Gdzie:</p>
+        <ul style="list-style-type: none; padding-left: 0;">
+          <li><strong>\(\rho \approx 1.225 \text{ kg/m}^3\)</strong> — gęstość suchego powietrza przy ciśnieniu 1013 hPa i temperaturze 15°C</li>
+          <li><strong>\(v\)</strong> — prędkość wiatru wyrażona w metrach na sekundę (m/s)</li>
+        </ul>
+
+        <p><strong>Uwaga na kwadrat prędkości!</strong> Ponieważ ciśnienie rośnie proporcjonalnie do <em>kwadratu prędkości</em>, dwukrotny wzrost prędkości wiatru oznacza <strong>czterokrotny wzrost siły naporu</strong>! Przy wietrze o prędkości 60 km/h (16.7 m/s) napór wynosi ok. 170 Pa (17 kg/m²). Gdy wiatr w porywie osiągnie 120 km/h (33.3 m/s), siła uderzenia wzrasta aż do <strong>680 Pa (ponad 70 kg nacisku na każdy metr kwadratowy!)</strong>, co bez trudu zrywa poszycia dachowe i łamie pnie starych drzew.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Tabela stopni skali Beauforta na lądzie i morzu</h2>
+        <div class="table-wrap" style="margin: 1.5rem 0; overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; border: 1px solid var(--border); background: var(--bg-soft); border-radius: 12px;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--border); text-align: left; background: rgba(255,255,255,0.05);">
+                <th style="padding: 12px; border-right: 1px solid var(--border);">Stopień (°B)</th>
+                <th style="padding: 12px; border-right: 1px solid var(--border);">Prędkość (km/h)</th>
+                <th style="padding: 12px; border-right: 1px solid var(--border);">Węzły (knots)</th>
+                <th style="padding: 12px; border-right: 1px solid var(--border);">Określenie</th>
+                <th style="padding: 12px;">Objawy na lądzie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border);"><strong>0</strong></td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">&lt; 1</td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">&lt; 1</td>
+                <td style="padding: 12px;">Cisza (Flauta)</td>
+                <td style="padding: 12px;">Dym unosi się pionowo ku górze.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border);"><strong>2</strong></td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">6 – 11</td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">4 – 6</td>
+                <td style="padding: 12px;">Słaby wiatr</td>
+                <td style="padding: 12px;">Powiew wyczuwalny na twarzy, liście szeleszczą.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border);"><strong>4</strong></td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">20 – 28</td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">11 – 16</td>
+                <td style="padding: 12px;">Umiarkowany wiatr</td>
+                <td style="padding: 12px;">Unosi kurz i kawałki papieru, porusza gałązkami.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border); color:#ffd166; font-weight:700;"><strong>6</strong></td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">39 – 49</td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">22 – 27</td>
+                <td style="padding: 12px;">Silny wiatr</td>
+                <td style="padding: 12px;">Porusza grubymi gałęziami, świszcze w instalacjach.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border); color:#ff6b6b; font-weight:700;"><strong>8</strong></td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">62 – 74</td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">34 – 40</td>
+                <td style="padding: 12px;">Wichura (Sztorm)</td>
+                <td style="padding: 12px;">Łamie gałęzie, utrudnia chodzenie pod wiatr.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border); color:#ff3366; font-weight:700;"><strong>10</strong></td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">89 – 102</td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">48 – 55</td>
+                <td style="padding: 12px;">Bardzo silny sztorm</td>
+                <td style="padding: 12px;">Wyrywa drzewa z korzeniami, uszkadza dachy budynków.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border); color:#ff3366; font-weight:900;"><strong>12</strong></td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">&gt; 118</td>
+                <td style="padding: 12px; border-right: 1px solid var(--border);">&gt; 64</td>
+                <td style="padding: 12px;">Huragan / Orkan</td>
+                <td style="padding: 12px;">Katastrofalne zniszczenia, zrywanie całych konstrukcji dachowych.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/radar-wiatru/">Radar wiatru</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const kmhIn = document.getElementById('wind-kmh');
+    const msIn = document.getElementById('wind-ms');
+    const knotsIn = document.getElementById('wind-knots');
+    const bftIn = document.getElementById('wind-bft');
+
+    const bftName = document.getElementById('bft-name-text');
+    const bftPress = document.getElementById('bft-press-text');
+    const bftDesc = document.getElementById('bft-desc-text');
+    const card = document.getElementById('beaufort-result-card');
+
+    const bftData = [
+      { name: "0°B — CISZA (FLAUTA)", desc: "Dym unosi się pionowo. Zwierciadło morza gładkie jak tafla szkła." },
+      { name: "1°B — POWIEW", desc: "Dym odchyla się zgodnie z kierunkiem wiatru. Drobne zmarszczki na wodzie bez grzywaczy." },
+      { name: "2°B — SŁABY WIATR", desc: "Powiew wyczuwalny na twarzy. Liście drzew cicho szeleszczą. Wiatrowskazy poruszają się." },
+      { name: "3°B — ŁAGODNY WIATR", desc: "Liście i drobne gałązki w ciągłym ruchu. Lekkie flagi rozwijają się. Małe falki z pianą." },
+      { name: "4°B — UMIARKOWANY WIATR", desc: "Unosi kurz i drobny papier. Cienkie gałęzie kołyszą się. Zaczynają się tworzyć wyraźne grzywacze." },
+      { name: "5°B — DOŚĆ SILNY WIATR", desc: "Małe drzewa kołyszą się. Na jeziorach tworzą się fale z pianą. Trudności w utrzymaniu otwartego parasola." },
+      { name: "6°B — SILNY WIATR", desc: "Grube konary drzew w ruchu. Świst wiatru w przewodach teletechnicznych. Duże fale z pianą." },
+      { name: "7°B — BARDZO SILNY WIATR", desc: "Całe drzewa w ruchu. Trudno iść pod wiatr. Piana na morzu układa się w widoczne smugi." },
+      { name: "8°B — WICHURA (SZTORM)", desc: "Łamie gałęzie drzew. Zwykle niemożliwe jest posuwanie się pieszo pod wiatr. Groźne fale dla żeglugi." },
+      { name: "9°B — SILNY SZTORM", desc: "Drobne uszkodzenia budynków: zrywa dachówki, przewraca kominy i lekkie płoty." },
+      { name: "10°B — BARDZO SILNY SZTORM", desc: "Rzadko spotykany w głębi lądu. Wyrywa drzewa z korzeniami, znaczne uszkodzenia domów." },
+      { name: "11°B — GWAŁTOWNY SZTORM", desc: "Rozległe zniszczenia infrastruktury budowlanej i leśnej. Morze całkowicie pokryte białą pianą." },
+      { name: "12°B — HURAGAN / ORKAN", desc: "Katastrofalne zniszczenia konstrukcji dachowych, linii energetycznych i budynków." }
+    ];
+
+    function getBftFromKmh(kmh) {
+      if (kmh < 2) return 0;
+      if (kmh <= 5) return 1;
+      if (kmh <= 11) return 2;
+      if (kmh <= 19) return 3;
+      if (kmh <= 28) return 4;
+      if (kmh <= 38) return 5;
+      if (kmh <= 49) return 6;
+      if (kmh <= 61) return 7;
+      if (kmh <= 74) return 8;
+      if (kmh <= 88) return 9;
+      if (kmh <= 102) return 10;
+      if (kmh <= 117) return 11;
+      return 12;
+    }
+
+    function updateFromKmh() {
+      const kmh = parseFloat(kmhIn.value) || 0;
+      const ms = kmh / 3.6;
+      const knots = kmh / 1.852;
+      const bft = getBftFromKmh(kmh);
+
+      msIn.value = ms.toFixed(1);
+      knotsIn.value = knots.toFixed(1);
+      bftIn.value = bft;
+
+      renderDetails(bft, ms);
+    }
+
+    function updateFromMs() {
+      const ms = parseFloat(msIn.value) || 0;
+      const kmh = ms * 3.6;
+      kmhIn.value = Math.round(kmh);
+      knotsIn.value = (kmh / 1.852).toFixed(1);
+      const bft = getBftFromKmh(kmh);
+      bftIn.value = bft;
+      renderDetails(bft, ms);
+    }
+
+    function updateFromKnots() {
+      const knots = parseFloat(knotsIn.value) || 0;
+      const kmh = knots * 1.852;
+      kmhIn.value = Math.round(kmh);
+      msIn.value = (kmh / 3.6).toFixed(1);
+      const bft = getBftFromKmh(kmh);
+      bftIn.value = bft;
+      renderDetails(bft, kmh / 3.6);
+    }
+
+    function updateFromBft() {
+      const bft = parseInt(bftIn.value, 10);
+      const medianKmh = [0, 4, 9, 15, 24, 34, 44, 55, 68, 81, 96, 110, 130][bft];
+      kmhIn.value = medianKmh;
+      msIn.value = (medianKmh / 3.6).toFixed(1);
+      knotsIn.value = (medianKmh / 1.852).toFixed(1);
+      renderDetails(bft, medianKmh / 3.6);
+    }
+
+    function renderDetails(bft, ms) {
+      const q = 0.5 * 1.225 * ms * ms; // Pa
+      const kgm2 = q / 9.80665;
+
+      bftName.textContent = bftData[bft].name;
+      bftDesc.textContent = bftData[bft].desc;
+      bftPress.textContent = `Dynamiczne parcie wiatru: ~${Math.round(q)} Pa (ok. ${kgm2.toFixed(1)} kg nacisku na m²)`;
+
+      if (bft >= 10) {
+        card.style.borderColor = '#ff3366';
+        bftName.style.color = '#ff3366';
+      } else if (bft >= 8) {
+        card.style.borderColor = '#ff6b6b';
+        bftName.style.color = '#ff6b6b';
+      } else if (bft >= 6) {
+        card.style.borderColor = '#ffd166';
+        bftName.style.color = '#ffd166';
+      } else {
+        card.style.borderColor = '#79ffb7';
+        bftName.style.color = '#79ffb7';
+      }
+    }
+
+    kmhIn.addEventListener('input', updateFromKmh);
+    msIn.addEventListener('input', updateFromMs);
+    knotsIn.addEventListener('input', updateFromKnots);
+    bftIn.addEventListener('change', updateFromBft);
+
+    updateFromKmh();
+  </script>
+  <script src="/script.js"></script>
+</body>
+</html>

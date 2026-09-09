@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator punktu rosy i ryzyka mgły — Wzór Magnusa | MeteoLive</title>
+  <meta name="description" content="Oblicz dokładną temperaturę punktu rosy na podstawie temperatury powietrza i wilgotności względnej wg wzoru Magnusa-Tetensa. Sprawdź ryzyko mgły i parności.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/punkt-rosy/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator punktu rosy i ryzyka mgły | MeteoLive">
+  <meta property="og:description" content="Oblicz punkt rosy (Dew Point) wg wzoru Magnusa. Ocena ryzyka mgły radiacyjnej i parności termicznej.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/punkt-rosy/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator punktu rosy",
+          "item": "https://meteolive.pl/kalkulatory/punkt-rosy/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Co to jest temperatura punktu rosy (Dew Point)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Punkt rosy to temperatura, do której należy schłodzić porcję powietrza przy stałym ciśnieniu i wilgotności bezwzględnej, aby zawarta w nim para wodna osiągnęła stan nasycenia (100% wilgotności względnej) i zaczęła ulegać skraplaniu w postaci rosy, mgły lub chmur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kiedy punkt rosy oznacza nieznośną parność latem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wartości punktu rosy powyżej 16°C zaczynają być odczuwane jako parne. Punkt rosy powyżej 18-20°C oznacza skrajną parność tropikalną — pot przestaje parować ze skóry, a warunki sprzyjają powstawaniu gwałtownych burz termicznych."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Punkt rosy</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Termodynamika gazów atmosferycznych</span>
+        <h1>Kalkulator punktu rosy i ryzyka mgły.</h1>
+        <p class="lead">Wprowadź temperaturę powietrza i wilgotność względną, aby obliczyć dokładny punkt rosy według formuły Magnusa-Tetensa oraz sprawdzić ryzyko wystąpienia mgły i parności.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Oblicz punkt rosy (\(T_d\))</h2>
+        
+        <form id="dew-calc-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+          <div>
+            <label for="dew-temp" style="display:block; margin-bottom:0.5rem; font-weight:700;">Temperatura powietrza (\(T\) w °C):</label>
+            <input type="number" id="dew-temp" class="calc-input" value="22.0" min="-40" max="50" step="0.5" style="width:100%;">
+          </div>
+
+          <div>
+            <label for="dew-rh" style="display:block; margin-bottom:0.5rem; font-weight:700;">Wilgotność względna (\(RH\) w %):</label>
+            <input type="number" id="dew-rh" class="calc-input" value="65" min="1" max="100" step="1" style="width:100%;">
+          </div>
+        </form>
+
+        <div id="dew-result-card" style="margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(6, 16, 29, 0.85); border: 2px solid #38d5ff; text-align: center;">
+          <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim);">Obliczona temperatura punktu rosy</div>
+          <div id="dew-result-val" style="font-size: 2.8rem; font-weight: 900; color: #38d5ff; margin: 0.5rem 0;">+15.1°C</div>
+          <div id="dew-status-badge" style="display:inline-block; padding: 4px 14px; border-radius:20px; background: rgba(56, 213, 255, 0.2); color:#38d5ff; font-weight:700; margin-bottom:0.75rem;">Odczucie: Przyjemnie / Umiarkowana wilgoć</div>
+          <p id="dew-fog-text" style="margin: 0; color: var(--text);">Różnica między temperaturą a punktem rosy wynosi 6.9°C. Ryzyko mgły w ciągu dnia znikome (możliwa rosa nocą).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Fizyka wzoru Magnusa-Tetensa — Matematyka nasycenia pary</h2>
+        <p>Precyzyjne wyznaczenie punktu rosy wymaga rozwiązania równania Clausiusa-Clapeyrona dla równowagi fazowej ciecz-para. W praktyce synoptycznej i stacjach automatycznych stosuje się powszechnie wzór empiryczny <strong>Magnusa-Tetensa</strong>, cechujący się błędem poniżej 0.1°C w zakresie od -45°C do +50°C:</p>
+
+        <div style="margin: 1.5rem 0; text-align: center; font-size: 1.2rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ \gamma(T, RH) = \frac{a \cdot T}{b + T} + \ln\left(\frac{RH}{100}\right) \]
+          \[ T_d = \frac{b \cdot \gamma(T, RH)}{a - \gamma(T, RH)} \]
+        </div>
+
+        <p>Gdzie stałe empiryczne rekomendowane przez WMO wynoszą:</p>
+        <ul style="list-style-type: none; padding-left: 0;">
+          <li><strong>\(a = 17.27\)</strong></li>
+          <li><strong>\(b = 237.7^\circ\text{C}\)</strong></li>
+          <li><strong>\(T\)</strong> — temperatura powietrza w °C</li>
+          <li><strong>\(RH\)</strong> — wilgotność względna wyrażona w procentach (1–100%)</li>
+        </ul>
+
+        <h3>Dlaczego punkt rosy jest lepszy niż wilgotność względna?</h3>
+        <p>Wilgotność względna (\(RH\)) jest wartością mylącą, ponieważ zmienia się gwałtownie w ciągu doby wraz ze wzrostem temperatury (cieplejsze powietrze może pomieścić znacznie więcej pary wodnej). W południe przy 30°C wilgotność może wynosić zaledwie 50%, ale powietrze będzie skrajnie parne. Punkt rosy (\(T_d\)) określa <strong>bezwzględną ilość pary wodnej</strong> w powietrzu i pozostaje stały dopóki nie zmieni się masa powietrza.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Skala parności termicznej na podstawie punktu rosy</h2>
+        <div class="table-wrap" style="margin: 1.5rem 0; overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; border: 1px solid var(--border); background: var(--bg-soft); border-radius: 12px;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--border); text-align: left; background: rgba(255,255,255,0.05);">
+                <th style="padding: 12px; border-right: 1px solid var(--border);">Punkt rosy (\(T_d\))</th>
+                <th style="padding: 12px; border-right: 1px solid var(--border);">Odczucie fizjologiczne człowieka</th>
+                <th style="padding: 12px;">Wpływ na zjawiska pogodowe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border); color:#38d5ff;">&lt; 10°C</td>
+                <td style="padding: 12px;">Suche, rześkie powietrze. Doskonały komfort cieplny.</td>
+                <td style="padding: 12px;">Brak paliwa konwekcyjnego dla gwałtownych burz.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border); color:#79ffb7;">10°C – 15°C</td>
+                <td style="padding: 12px;">Bardzo przyjemnie, optymalne warunki do pracy i sportu.</td>
+                <td style="padding: 12px;">Typowe polskie lato.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border); color:#ffd166;">16°C – 19°C</td>
+                <td style="padding: 12px;">Początek parności, pocenie staje się mniej efektywne.</td>
+                <td style="padding: 12px;">Wzrost energii chwiejności CAPE, możliwe lokalne burze.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border); color:#ff6b6b; font-weight:700;">20°C – 23°C</td>
+                <td style="padding: 12px;"><strong>Nieznośna duchota tropikalna:</strong> pot nie odparowuje, trudności z oddychaniem u osób chorych na serce.</td>
+                <td style="padding: 12px;">Ogromny potencjał nawałnicowy: superkomórki, opady gradu i nawałnice.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px; border-right: 1px solid var(--border); color:#ff3366; font-weight:700;">&gt; 24°C</td>
+                <td style="padding: 12px;"><strong>Ekstremalne zagrożenie hipertermią:</strong> organizm nie jest w stanie się chłodzić bez klimatyzacji!</td>
+                <td style="padding: 12px;">Rzadkość w Polsce — zjawisko typowe dla basenu Zatoki Perskiej i dżungli Amazonii.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Powiązane narzędzia termodynamiczne</h2>
+        <div class="grid">
+          <a class="card" href="/kalkulatory/podstawa-chmur/">
+            <div>
+              <div class="icon">☁️</div>
+              <h3>Kalkulator pułapu chmur LCL</h3>
+              <p>Oblicz wysokość podstawy chmur Cumulus na bazie temperatury i punktu rosy.</p>
+            </div>
+            <span class="card-link">Kalkulator LCL →</span>
+          </a>
+          <a class="card" href="/kalkulatory/temperatura-odczuwalna/">
+            <div>
+              <div class="icon">🌡️</div>
+              <h3>Kalkulator temperatury odczuwalnej</h3>
+              <p>Sprawdź wskaźniki Wind Chill i parności Humidex.</p>
+            </div>
+            <span class="card-link">Kalkulator odczuwalnej →</span>
+          </a>
+          <a class="card" href="/radar-burz/">
+            <div>
+              <div class="icon">⚡</div>
+              <h3>Radar burz na żywo</h3>
+              <p>Śledź komórki burzowe zasilane wysoką zawartością wilgoci w troposferze.</p>
+            </div>
+            <span class="card-link">Otwórz radar →</span>
+          </a>
+          <a class="card" href="/kalkulatory/ryzyko-przymrozku/">
+            <div>
+              <div class="icon">❄️</div>
+              <h3>Kalkulator przymrozków</h3>
+              <p>Wykorzystaj punkt rosy do prognozy przymrozku przy gruncie.</p>
+            </div>
+            <span class="card-link">Przymrozki nocne →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section">
+      <div class="container content-card">
+        <h2>Punkt rosy w fizyce budowli: ochrona przed mostkami termicznymi i pleśnią</h2>
+        <p>Koncepcja temperatury punktu rosy ma fundamentalne znaczenie nie tylko dla synoptyków, ale również dla inżynierów budownictwa, architektów i audytorów energetycznych. W każdym ogrzewanym budynku mieszkalnym powietrze zawiera parę wodną wytwarzaną podczas gotowania, prania, kąpieli oraz oddychania domowników.</p>
+
+        <p>Gdy to wilgotne, ciepłe powietrze (np. 21°C i wilgotność 60%, dla którego punkt rosy wynosi ok. 12.9°C) napotka na wewnętrzną powierzchnię ściany, nadproża lub ościeżnicy okiennej o temperaturze niższej od punktu rosy, natychmiast dochodzi do <strong>kondensacji powierzchniowej</strong>. Długotrwałe zawilgocenie tych miejsc prowadzi do biodegradacji tynków oraz ekspansji toksycznych grzybów pleśniowych (m.in. <em>Aspergillus</em>, <em>Penicillium</em>, <em>Stachybotrys</em>), wywołujących alergie i astmę u mieszkańców.</p>
+
+        <h3>Punkt rosy a powstawanie niszczycielskich burz superkomórkowych</h3>
+        <p>W meteorologii konwekcyjnej wysoka temperatura punktu rosy przy ziemi stanowi główne „paliwo” zasilające chmury burzowe Cumulonimbus. Cząstka powietrza o wysokiej zawartości pary wodnej podczas unoszenia uwalnia potężne ilości ciepła utajonego kondensacji (ok. 2.5 miliona dżuli na każdy skroplony kilogram pary!). To właśnie to ciepło sprawia, że unosząca się cząstka pozostaje cieplejsza od otaczającego ją środowiska, generując potężną energię potencjalną dostępną konwekcyjnie — <strong>CAPE (Convective Available Potential Energy)</strong>.</p>
+
+        <p>W warunkach środkowoeuropejskich punkt rosy powyżej 18°C zwiastuje gwałtowne burze z gradem i ulewami, natomiast wartości przekraczające 20–22°C (zbiegające się z uskokiem wiatru DLS) tworzą środowisko sprzyjające powstawaniu trąb powietrznych i groźnych układów bow echo.</p>
+
+        <h2>Najczęściej zadawane pytania o punkt rosy (FAQ)</h2>
+        <div class="faq-item" style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Czym różni się wilgotność względna od punktu rosy?</h3>
+          <p>Wilgotność względna (w %) określa, w jakim stopniu powietrze jest nasycone parą wodną w danej temperaturze (zmienia się w ciągu doby pod wpływem nagrzewania słońcem). Punkt rosy (w °C) jest natomiast bezwzględną miarą rzeczywistej ilości wilgoci w jednostce objętości powietrza — nie zmienia się, gdy powietrze jest jedynie ogrzewane lub chłodzone bez dopływu nowej pary wodnej.</p>
+        </div>
+        <div class="faq-item">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Dlaczego zimą okulary zachodzą mgłą po wejściu do ciepłego pokoju?</h3>
+          <p>Szkła okularów na mrozie wychładzają się do temperatury otoczenia (np. -5°C). Po wejściu do ogrzanego pokoju (np. +22°C, punkt rosy +11°C) powierzchnia soczewek jest znacznie chłodniejsza niż punkt rosy powietrza w pomieszczeniu. W ułamku sekundy warstwa powietrza stykająca się ze szkłem zostaje schłodzona poniżej punktu nasycenia, a nadmiar pary wodnej skrapla się w postaci tysięcy mikroskopijnych kropel wody.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const tempInput = document.getElementById('dew-temp');
+    const rhInput = document.getElementById('dew-rh');
+    const resultVal = document.getElementById('dew-result-val');
+    const statusBadge = document.getElementById('dew-status-badge');
+    const fogText = document.getElementById('dew-fog-text');
+    const cardEl = document.getElementById('dew-result-card');
+
+    function calculateDewPoint() {
+      const T = parseFloat(tempInput.value);
+      const RH = parseFloat(rhInput.value);
+
+      const a = 17.27;
+      const b = 237.7;
+
+      const alpha = ((a * T) / (b + T)) + Math.log(RH / 100.0);
+      const Td = (b * alpha) / (a - alpha);
+
+      resultVal.textContent = `${Td >= 0 ? '+' : ''}${Td.toFixed(1)}°C`;
+
+      const diff = T - Td;
+
+      if (diff <= 1.5) {
+        fogText.textContent = `Różnica wynosi zaledwie ${diff.toFixed(1)}°C! Bardzo wysokie prawdopodobieństwo gęstej mgły lub nisko zawieszonych chmur Stratus.`;
+      } else {
+        fogText.textContent = `Różnica między temperaturą a punktem rosy wynosi ${diff.toFixed(1)}°C. Im mniejsza różnica, tym większe prawdopodobieństwo mgły.`;
+      }
+
+      if (Td < 10) {
+        cardEl.style.borderColor = '#38d5ff';
+        resultVal.style.color = '#38d5ff';
+        statusBadge.style.background = 'rgba(56, 213, 255, 0.2)';
+        statusBadge.style.color = '#38d5ff';
+        statusBadge.textContent = 'Odczucie: Rześko / Przyjemnie sucho';
+      } else if (Td < 16) {
+        cardEl.style.borderColor = '#79ffb7';
+        resultVal.style.color = '#79ffb7';
+        statusBadge.style.background = 'rgba(121, 255, 183, 0.2)';
+        statusBadge.style.color = '#79ffb7';
+        statusBadge.textContent = 'Odczucie: Komfortowo / Optymalnie';
+      } else if (Td < 20) {
+        cardEl.style.borderColor = '#ffd166';
+        resultVal.style.color = '#ffd166';
+        statusBadge.style.background = 'rgba(255, 209, 102, 0.2)';
+        statusBadge.style.color = '#ffd166';
+        statusBadge.textContent = 'Odczucie: Parno / Duszno';
+      } else {
+        cardEl.style.borderColor = '#ff6b6b';
+        resultVal.style.color = '#ff6b6b';
+        statusBadge.style.background = 'rgba(255, 107, 107, 0.2)';
+        statusBadge.style.color = '#ff6b6b';
+        statusBadge.textContent = 'Odczucie: Tropikalny zaduch / Ekstremalna parność!';
+      }
+    }
+
+    tempInput.addEventListener('input', calculateDewPoint);
+    rhInput.addEventListener('input', calculateDewPoint);
+
+    calculateDewPoint();
+  </script>
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator temperatury i ciśnienia w górach n.p.m. | MeteoLive</title>
+  <meta name="description" content="Oblicz spadek temperatury oraz ciśnienia atmosferycznego wraz ze wzrostem wysokości n.p.m. Sprawdź warunki na szczytach Tatr, Karkonoszy i Beskidów wg gradientu pionowego.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/temperatura-w-gorach/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator temperatury i ciśnienia w górach | MeteoLive">
+  <meta property="og:description" content="Oblicz temperaturę i ciśnienie na szczycie górskim na podstawie warunków w dolinie. Gradient sucho- i wilgotnoadiabatyczny.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/temperatura-w-gorach/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator temperatury w górach",
+          "item": "https://meteolive.pl/kalkulatory/temperatura-w-gorach/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O ile stopni spada temperatura powietrza na każde 100 metrów w górach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W suchym powietrzu (poniżej poziomu chmur) temperatura spada o około 1.0°C na każde 100 metrów podejścia (gradient suchoadiabatyczny). W powietrzu wilgotnym, we mgle lub wewnątrz chmury chłodzenie spowalnia do około 0.6°C na 100 m z powodu wydzielania się ciepła utajonego podczas skraplania pary wodnej."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O ile spada ciśnienie atmosferyczne wraz z wysokością?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W dolnej troposferze na każde 100 metrów wzniesienia ciśnienie barometryczne spada o około 11 do 12 hPa (tzw. stopień baryczny wynosi ok. 8-9 metrów na 1 hPa). Na szczycie Rysów (2499 m n.p.m.) ciśnienie jest o około 250 hPa niższe niż na poziomie morza."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/pogoda-w-gorach/">Pogoda w górach</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Temperatura w górach</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Termodynamika atmosfery górskiej</span>
+        <h1>Kalkulator temperatury i ciśnienia w górach n.p.m.</h1>
+        <p class="lead">Wybierasz się na szlak w Tatrach, Karkonoszach lub Bieszczadach? Sprawdź, jaka temperatura i ciśnienie panują na szczycie na podstawie aktualnych pomiarów w dolinie.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Oblicz profil wysokościowy dla Twojej wycieczki</h2>
+        
+        <form id="mountain-calc-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem;">
+          <div>
+            <label for="mount-base-alt" style="display:block; margin-bottom:0.5rem; font-weight:700;">Wysokość doliny / startu (m n.p.m.):</label>
+            <input type="number" id="mount-base-alt" class="calc-input" value="850" min="0" max="3000" step="50" style="width:100%;">
+            <small style="color:var(--text-dim); display:block; margin-top:4px;">np. Zakopane (850 m), Karpacz (600 m)</small>
+          </div>
+
+          <div>
+            <label for="mount-base-temp" style="display:block; margin-bottom:0.5rem; font-weight:700;">Temperatura w dolinie (°C):</label>
+            <input type="number" id="mount-base-temp" class="calc-input" value="18" min="-30" max="45" step="0.5" style="width:100%;">
+          </div>
+
+          <div>
+            <label for="mount-base-press" style="display:block; margin-bottom:0.5rem; font-weight:700;">Ciśnienie w dolinie (hPa):</label>
+            <input type="number" id="mount-base-press" class="calc-input" value="915" min="700" max="1050" step="1" style="width:100%;">
+            <small style="color:var(--text-dim); display:block; margin-top:4px;">Rzeczywiste ciśnienie na stacji</small>
+          </div>
+
+          <div>
+            <label for="mount-target-alt" style="display:block; margin-bottom:0.5rem; font-weight:700;">Wysokość szczytu / przełęczy (m n.p.m.):</label>
+            <input type="number" id="mount-target-alt" class="calc-input" value="1987" min="0" max="3000" step="50" style="width:100%;">
+            <small style="color:var(--text-dim); display:block; margin-top:4px;">np. Kasprowy (1987 m), Śnieżka (1603 m), Rysy (2499 m)</small>
+          </div>
+
+          <div style="grid-column: 1 / -1;">
+            <label for="mount-cond" style="display:block; margin-bottom:0.5rem; font-weight:700;">Stan atmosfery (profil wilgotności):</label>
+            <select id="mount-cond" class="calc-select" style="width:100%;">
+              <option value="dry">Powietrze suche / bezchmurnie (gradient ~0.98°C / 100m)</option>
+              <option value="medium" selected>Umiarkowane zachmurzenie (gradient średni ~0.65°C / 100m)</option>
+              <option value="wet">Gęste chmury, mgła, deszcz lub śnieg (gradient wilgotny ~0.55°C / 100m)</option>
+            </select>
+          </div>
+        </form>
+
+        <div id="mount-result-card" style="margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(6, 16, 29, 0.85); border: 2px solid #38d5ff; text-align: center;">
+          <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim);">Szacowane warunki na wybranej wysokości</div>
+          <div style="display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; margin:1rem 0;">
+            <div>
+              <div style="font-size:0.85rem; color:var(--text-dim);">Różnica wysokości:</div>
+              <div id="mount-diff-alt" style="font-size:1.6rem; font-weight:900; color:var(--text);">+1137 m</div>
+            </div>
+            <div>
+              <div style="font-size:0.85rem; color:var(--text-dim);">Temperatura na szczycie:</div>
+              <div id="mount-target-temp" style="font-size:1.8rem; font-weight:900; color:#38d5ff;">+10.6°C</div>
+            </div>
+            <div>
+              <div style="font-size:0.85rem; color:var(--text-dim);">Ciśnienie na szczycie:</div>
+              <div id="mount-target-press" style="font-size:1.6rem; font-weight:900; color:#79ffb7;">798 hPa</div>
+            </div>
+          </div>
+          <p id="mount-advice-text" style="margin: 0; color: var(--text-dim); font-size:0.95rem;">Różnica temperatur wynosi ponad 7°C. Pamiętaj o zabraniu dodatkowej wiatroszczelnej warstwy odzieży!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Fizyka gradientów pionowych w górach — Dlaczego na szczycie jest zimno?</h2>
+        <p>Wielu początkujących turystów intuicyjnie sądzi, że skoro na szczycie góry jest się bliżej Słońca, to powinno być tam cieplej. W rzeczywistości atmosfera ziemska nie ogrzewa się bezpośrednio od promieni słonecznych (powietrze jest przezroczyste dla promieniowania krótkofalowego). Atmosfera działa od dołu — ogrzewa się od nagrzanej powierzchni Ziemi, która pochłania promieniowanie i oddaje ciepło w postaci promieniowania podczerwonego.</p>
+
+        <h3>1. Gradient suchoadiabatyczny (\(\Gamma_d\))</h3>
+        <p>Gdy porcja powietrza nie zawiera skroplonej pary wodnej (brak chmur i mgły), jej rozprężanie w miarę spadku ciśnienia na wyższych wysokościach powoduje spadek temperatury dokładnie o <strong>0.98°C (ok. 1.0°C) na każde 100 metrów</strong> przewyższenia:</p>
+
+        <div style="margin: 1.5rem 0; text-align: center; font-size: 1.2rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ \Gamma_d = \frac{g}{c_p} \approx 9.8 \text{ K/km} \approx 1.0^\circ\text{C} / 100\text{ m} \]
+        </div>
+
+        <h3>2. Gradient wilgotnoadiabatyczny (\(\Gamma_s\))</h3>
+        <p>Gdy wznoszące się powietrze osiągnie temperaturę punktu rosy i rozpocznie się kondensacja chmur (mgła, deszcz), zachodzi egzotermiczna przemiana fazowa. Z pary wodnej wydziela się utajone ciepło parowania (\(L \approx 2.5 \cdot 10^6 \text{ J/kg}\)). To uwolnione ciepło częściowo kompensuje ochładzanie adiabatyczne, zmniejszając spadek temperatury do zaledwie <strong>0.5°C – 0.65°C na 100 metrów</strong>.</p>
+
+        <h3>3. Zjawisko inwersji termicznej w górach</h3>
+        <p>Wyjątkiem od powyższych reguł jest inwersja wyżowa. Zimą w czasie stabilnego wyżu zimne powietrze spływa na dno kotliny (np. do Zakopanego, gdzie bywa -15°C), podczas gdy na Kasprowym Wierchu lub Śnieżce świeci słońce i temperatura wynosi +2°C! Szczyty górskie wystają wtedy ponad tzw. morze chmur stratus.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Przydatne narzędzia dla turystów górskich</h2>
+        <div class="grid">
+          <a class="card" href="/pogoda-w-gorach/">
+            <div>
+              <div class="icon">🏔️</div>
+              <h3>Pogoda w polskich górach</h3>
+              <p>Prognozy dla Tatr, Karkonoszy, Beskidów i Bieszczadów.</p>
+            </div>
+            <span class="card-link">Pogoda w górach →</span>
+          </a>
+          <a class="card" href="/kalkulatory/temperatura-odczuwalna/">
+            <div>
+              <div class="icon">💨</div>
+              <h3>Kalkulator Wind Chill</h3>
+              <p>Oblicz rzeczywistą temperaturę odczuwalną przy silnym wietrze na grani.</p>
+            </div>
+            <span class="card-link">Temperatura odczuwalna →</span>
+          </a>
+          <a class="card" href="/radar-burz/">
+            <div>
+              <div class="icon">⚡</div>
+              <h3>Radar burz na szlaku</h3>
+              <p>Burza w górach na otwartej grani to śmiertelne zagrożenie — śledź komórki Cb!</p>
+            </div>
+            <span class="card-link">Radar burz →</span>
+          </a>
+          <a class="card" href="/kalkulatory/podstawa-chmur/">
+            <div>
+              <div class="icon">☁️</div>
+              <h3>Kalkulator pułapu chmur</h3>
+              <p>Sprawdź, od jakiej wysokości szczyty będą schowane w gęstej chmurze.</p>
+            </div>
+            <span class="card-link">Kalkulator chmur →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section">
+      <div class="container content-card">
+        <h2>Wiatr halny i efekt fenowy a asymetria gradientu termicznego w Tatrach</h2>
+        <p>Jednym z najbardziej spektakularnych zjawisk w polskich Karpatach i Sudetach jest <strong>wiatr halny (fen)</strong>. Gdy wilgotna masa powietrza napływa znad Niziny Węgierskiej i uderza w południowe stoki Tatr (po stronie słowackiej), zostaje zmuszona do wznoszenia orograficznego. Wznosząc się, ochładza się według wilgotnoadiabatycznego gradientu (ok. 0.6°C / 100 m), tracąc potężne ilości wilgoci w postaci ulewnych opadów deszczu lub śniegu.</p>
+
+        <p>Gdy to samo osuszone powietrze przekracza grań główną Tatr i opada po polskiej stronie w stronę Zakopanego i Podhala, ulega gwałtownemu sprężaniu według <strong>gradientu suchoadiabatycznego (1.0°C / 100 m)</strong>. W efekcie halny docierający na dno kotliny tatrzańskiej jest wiatrem porywistym, niezwykle suchym i gorącym. Różnica temperatur między Zakopanem a szczytem Kasprowego Wierchu może wówczas drastycznie odbiegać od standardowych modeli atmosfery wzorcowej.</p>
+
+        <h3>Spadek ciśnienia barometrycznego i choroba wysokościowa</h3>
+        <p>Wraz ze wzrostem wysokości bezwzględnej słup powietrza nad nami staje się coraz krótszy, co skutkuje spadkiem ciśnienia atmosferycznego zgodnie z formułą barometryczną Laplace'a. Choć odsetek tlenu w składzie atmosfery pozostaje stały (ok. 20.95%), to <strong>ciśnienie parcjalne tlenu spada</strong> wraz z ciśnieniem całkowitym. W Tatrach Wysokich na wysokości 2000–2500 m n.p.m. ciśnienie wynosi zaledwie ok. 750–800 hPa, co u osób niezaaklimatyzowanych wywołuje przyspieszenie akcji serca, hiperwentylację oraz szybsze zmęczenie mięśniowe.</p>
+
+        <h2>Najczęściej zadawane pytania o temperaturę w górach (FAQ)</h2>
+        <div class="faq-item" style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Czym jest inwersja termiczna w górach i kiedy występuje?</h3>
+          <p>Inwersja termiczna to sytuacja odwrócenia pionowego profilu temperatury — zamiast spadku, ze wzrostem wysokości temperatura rośnie. Zjawisko to występuje najczęściej w chłodnej porze roku w bezwietrznych wyżach barycznych. W Zakopanem lub dolinach może panować kilkunastostopniowy mróz pod warstwą gęstej mgły, podczas gdy na Kasprowym Wierchu świeci słońce i termometr wskazuje +5°C. To zjawisko znane turystom jako „morze chmur”.</p>
+        </div>
+        <div class="faq-item">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Jak wiatr wpływa na wychłodzenie organizmu w partiach szczytowych?</h3>
+          <p>Szybkość utraty ciepła zależy wprost proporcjonalnie od prędkości opływającego nas wiatru. Na otwartej grani, gdzie porywy wiatru osiągają często 70–100 km/h, temperatura powietrza wynosząca -5°C jest odczuwana przez nieosłoniętą skórę jak -18°C lub -22°C (indeks Wind Chill). W takich warunkach odmrożenie policzków, uszu i palców dłoni następuje już po 15–20 minutach.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/pogoda-w-gorach/">Góry</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const baseAltEl = document.getElementById('mount-base-alt');
+    const baseTempEl = document.getElementById('mount-base-temp');
+    const basePressEl = document.getElementById('mount-base-press');
+    const targetAltEl = document.getElementById('mount-target-alt');
+    const condEl = document.getElementById('mount-cond');
+
+    const diffAltEl = document.getElementById('mount-diff-alt');
+    const targetTempEl = document.getElementById('mount-target-temp');
+    const targetPressEl = document.getElementById('mount-target-press');
+    const adviceTextEl = document.getElementById('mount-advice-text');
+
+    function updateMountainCalc() {
+      const bAlt = parseFloat(baseAltEl.value);
+      const bTemp = parseFloat(baseTempEl.value);
+      const bPress = parseFloat(basePressEl.value);
+      const tAlt = parseFloat(targetAltEl.value);
+      const cond = condEl.value;
+
+      const deltaH = tAlt - bAlt;
+      diffAltEl.textContent = `${deltaH >= 0 ? '+' : ''}${Math.round(deltaH)} m`;
+
+      let lapseRate = 0.0065; // C per meter
+      if (cond === 'dry') lapseRate = 0.0098;
+      if (cond === 'wet') lapseRate = 0.0055;
+
+      const calcTemp = bTemp - (deltaH * lapseRate);
+      targetTempEl.textContent = `${calcTemp >= 0 ? '+' : ''}${calcTemp.toFixed(1)}°C`;
+
+      // Barometric formula estimate: p = p0 * (1 - 0.0065 * h / T0)^5.255
+      const tempK = bTemp + 273.15;
+      const calcPress = bPress * Math.pow((1 - (0.0065 * deltaH) / tempK), 5.255);
+      targetPressEl.textContent = `${Math.round(calcPress)} hPa`;
+
+      if (calcTemp <= 0) {
+        targetTempEl.style.color = '#79ffb7';
+        adviceTextEl.textContent = 'Uwaga! Na szczycie temperatura spada poniżej zera — ryzyko oblodzenia skał i łańcuchów (raczki/raki obowiązkowe).';
+      } else if (calcTemp < 10) {
+        targetTempEl.style.color = '#38d5ff';
+        adviceTextEl.textContent = 'Temperatura niska. Zabezpiecz ciepłą czapkę, rękawiczki oraz kurtkę membranową przeciwiatrową.';
+      } else {
+        targetTempEl.style.color = '#ffd166';
+        adviceTextEl.textContent = 'Warunki termiczne komfortowe, ale pamiętaj o zapasie wody i nakryciu głowy chroniącym przed UV.';
+      }
+    }
+
+    [baseAltEl, baseTempEl, basePressEl, targetAltEl, condEl].forEach(el => {
+      el.addEventListener('input', updateMountainCalc);
+      el.addEventListener('change', updateMountainCalc);
+    });
+
+    updateMountainCalc();
+  </script>
+  <script src="/script.js"></script>
+</body>
+</html>

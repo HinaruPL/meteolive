@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator okna opryskowego dla rolników i sadowników | MeteoLive</title>
+  <meta name="description" content="Oblicz optymalne okno opryskowe na podstawie temperatury, prędkości wiatru, wilgotności względnej i czasu do opadu. Chroń uprawy i unikaj znoszenia cieczy.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/okno-opryskowe/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator okna opryskowego | MeteoLive">
+  <meta property="og:description" content="Sprawdź warunki pogodowe do wykonania zabiegu opryskiwaczem. Ocena ryzyka znoszenia i parowania.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/okno-opryskowe/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator okna opryskowego",
+          "item": "https://meteolive.pl/kalkulatory/okno-opryskowe/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jaki wiatr jest maksymalny przy wykonywaniu oprysków polowych w Polsce?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zgodnie z przepisami prawa i dobrą praktyką rolniczą maksymalna dopuszczalna prędkość wiatru wynosi 4 m/s (ok. 14.4 km/h). Powyżej tej wartości znoszenie cieczy roboczej (drifting) powoduje straty preparatu i stwarza zagrożenie dla sąsiadujących upraw."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dlaczego nie wolno pryskać w pełnym słońcu w południe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wysoka temperatura i niska wilgotność powietrza powodują, że drobne krople cieczy odparowują zanim dotrą do powierzchni liści, krystalizując substancję aktywną na roślinie, co wywołuje ciężkie fitotoksyczne poparzenia."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/dla-rolnikow/">Dla rolników</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Okno opryskowe</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Agrometeorologia i ochrona roślin</span>
+        <h1>Kalkulator okna opryskowego.</h1>
+        <p class="lead">Wprowadź prognozowaną temperaturę, prędkość wiatru, wilgotność względną oraz czas do nadejścia opadu deszczu, aby sprawdzić, czy warunki pozwalają na bezpieczne i skuteczne wykonanie zabiegu opryskiwaczem.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Sprawdź parametry zabiegu opryskiwaczem</h2>
+        
+        <form id="spray-calc-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem;">
+          <div>
+            <label for="spray-temp" style="display:block; margin-bottom:0.5rem; font-weight:700;">Temperatura powietrza (°C):</label>
+            <input type="number" id="spray-temp" class="calc-input" value="16" min="-5" max="40" step="0.5" style="width:100%;">
+          </div>
+
+          <div>
+            <label for="spray-wind" style="display:block; margin-bottom:0.5rem; font-weight:700;">Prędkość wiatru (m/s):</label>
+            <input type="number" id="spray-wind" class="calc-input" value="2.0" min="0" max="25" step="0.1" style="width:100%;">
+            <small style="color:var(--text-dim); display:block; margin-top:4px;">1 m/s = 3.6 km/h (2 m/s = 7.2 km/h)</small>
+          </div>
+
+          <div>
+            <label for="spray-rh" style="display:block; margin-bottom:0.5rem; font-weight:700;">Wilgotność względna (%):</label>
+            <input type="number" id="spray-rh" class="calc-input" value="70" min="10" max="100" step="1" style="width:100%;">
+          </div>
+
+          <div>
+            <label for="spray-rain-hours" style="display:block; margin-bottom:0.5rem; font-weight:700;">Czas do opadu deszczu (h):</label>
+            <input type="number" id="spray-rain-hours" class="calc-input" value="8" min="0" max="48" step="1" style="width:100%;">
+          </div>
+        </form>
+
+        <div id="spray-result-card" style="margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(6, 16, 29, 0.85); border: 2px solid #79ffb7; text-align: center;">
+          <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim);">Ocena warunków agrometeorologicznych</div>
+          <div id="spray-status-text" style="font-size: 1.8rem; font-weight: 900; color: #79ffb7; margin: 0.5rem 0;">WARUNKI OPTYMALNE DO ZABIEGU</div>
+          <p id="spray-details-text" style="margin: 0; color: var(--text);">Wszystkie wskaźniki mieszczą się w bezpiecznym oknie agrotechnicznym. Ryzyko znoszenia i poparzeń znikome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Dlaczego parametry pogodowe decydują o skuteczności oprysków?</h2>
+        <p>Środki ochrony roślin stanowią potężną pozycję w budżecie każdego gospodarstwa rolnego i sadowniczego. Niestety, nawet najdroższy preparat układowy lub kontaktowy nie zadziała prawidłowo, jeśli zostanie zaaplikowany w nieodpowiednich warunkach pogodowych:</p>
+
+        <h3>1. Znoszenie cieczy roboczej (Drifting) a prędkość wiatru</h3>
+        <p>Wiatr wiejący z prędkością powyżej 3–4 m/s (11–14 km/h) unosi drobne krople cieczy (poniżej 150 mikrometrów) i przemieszcza je poza chronione pole. Zjawisko to prowadzi do dwóch poważnych konsekwencji: niedostatecznej dawki substancji na docelowej uprawie oraz skażenia pasów ochronnych, cieków wodnych lub zniszczenia sąsiadujących upraw (np. fitotoksyczność herbicydu rzepakowego na sąsiadujące buraki lub zboża).</p>
+
+        <h3>2. Parowanie kropli i deficyt ciśnienia pary wodnej (VPD)</h3>
+        <p>Gdy wilgotność względna spada poniżej 45–50%, a temperatura przekracza 22°C, kropla cieczy wystrzelona z rozpylacza traci wodę w ułamku sekundy. W skrajnych przypadkach kropla ulega całkowitemu wyschnięciu zanim opadnie na blaszkę liściową, zamieniając się w krystaliczny pył znoszony przez prądy konwekcyjne. Z kolei krople, które dotrą do liścia w upale, wywołują lokalne poparzenia tkanek (tzw. efekt soczewkowania i fitotoksyczności soli).</p>
+
+        <h3>3. Czas wchłaniania a zmywanie przez deszcz</h3>
+        <p>Większość preparatów systemicznych wymaga co najmniej 2–4 godzin suchej aury, aby wniknąć przez kutykulę i aparaty szparkowe do tkanek roślinnych. Jeżeli w ciągu 1–2 godzin po oprysku spadnie ulewny deszcz, substancja czynna zostanie całkowicie spłukana do gruntu. Przed wyjazdem w pole należy bezwzględnie sprawdzić <a href="/radar-opadow/" style="color:var(--accent); font-weight:700;">radar opadów na żywo</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Powiązane narzędzia i działy dla rolników</h2>
+        <div class="grid">
+          <a class="card" href="/dla-rolnikow/">
+            <div>
+              <div class="icon">🚜</div>
+              <h3>Hub Agrometeorologia</h3>
+              <p>Poznaj pełne kompendium bilansu wodnego, ochrony przed suszą i przymrozkami.</p>
+            </div>
+            <span class="card-link">Otwórz hub →</span>
+          </a>
+          <a class="card" href="/kalkulatory/ryzyko-przymrozku/">
+            <div>
+              <div class="icon">❄️</div>
+              <h3>Kalkulator przymrozków</h3>
+              <p>Oceń ryzyko przymrozku przygruntowego na podstawie wieczornych odczytów.</p>
+            </div>
+            <span class="card-link">Kalkulator mrozu →</span>
+          </a>
+          <a class="card" href="/radar-wiatru/">
+            <div>
+              <div class="icon">💨</div>
+              <h3>Radar wiatru na żywo</h3>
+              <p>Monitoruj porywy wiatru w swojej gminie przed wyjazdem opryskiwacza.</p>
+            </div>
+            <span class="card-link">Sprawdź wiatr →</span>
+          </a>
+          <a class="card" href="/kalkulatory/punkt-rosy/">
+            <div>
+              <div class="icon">💧</div>
+              <h3>Kalkulator punktu rosy</h3>
+              <p>Sprawdź temperaturę punktu rosy i ryzyko wystąpienia rosy uniemożliwiającej zabieg.</p>
+            </div>
+            <span class="card-link">Punkt rosy →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section">
+      <div class="container content-card">
+        <h2>Dobór rozpylaczy a znoszenie cieczy: klasyfikacja ISO i praktyka polowa</h2>
+        <p>W nowoczesnym rolnictwie precyzyjnym dobór odpowiedniej końcówki opryskiwacza jest równie istotny jak dawkowanie substancji czynnej. Zgodnie z międzynarodowymi standardami ISO wyróżniamy rozpylacze o zróżnicowanym spektrum kropel:</p>
+
+        <ul>
+          <li><strong>Rozpylacze standardowe szczelinowe (Fine / Medium):</strong> Wytwarzają krople o średnicy 100–200 µm. Zapewniają doskonałe pokrycie powierzchni liści w zabiegach fungicydowych i insektycydowych, jednak są ekstremalnie podatne na znoszenie. Mogą być stosowane wyłącznie przy niemal bezwietrznej pogodzie (wiatr poniżej 2 m/s).</li>
+          <li><strong>Rozpylacze eżektorowe pojedyncze (ID / IDK):</strong> Zasysają powietrze przez otwory boczne (efekt Venturiego), tworząc napowietrzone, grube krople o średnicy 350–500 µm. Krople te są wysoce odporne na znoszenie przy wietrze dochodzącym do 4–5 m/s, a w kontakcie z liściem rozbijają się na mniejsze cząstki.</li>
+          <li><strong>Rozpylacze eżektorowe dwustrumieniowe (IDKT):</strong> Emitują dwa strumienie cieczy (jeden skierowany w przód pod kątem 30°, drugi w tył pod kątem 50°). Zapewniają idealną penetrację łanu w gęstych zbożach i rzepaku, chroniąc kłos i dolne partie liści.</li>
+        </ul>
+
+        <h3>Inwersja przygruntowa a nocne opryski — pułapka dla rolnika</h3>
+        <p>Wielu producentów rolnych decyduje się na opryski nocne lub o świcie ze względu na ustanie dziennego wiatru termicznego. Należy jednak uważać na <strong>inwersję radiacyjną</strong>. Gdy przy samej ziemi zalega warstwa zimnego, nieruchomego powietrza, a wyżej znajduje się powietrze cieplejsze, drobne kropelki cieczy mogą zawisnąć w powietrzu w postaci mgiełki i przemieścić się z minimalnym prądem spływowym nawet o kilkaset metrów na sąsiednie plantacje, powodując dotkliwe szkody.</p>
+
+        <h2>Często zadawane pytania o okno opryskowe (FAQ)</h2>
+        <div class="faq-item" style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Czy można pryskać na wilgotne rośliny pokryte poranną rosą?</h3>
+          <p>W przypadku większości zabiegów chwastobójczych (herbicydy doglebowe i nalistne) obecność obfitej rosy jest przeciwwskazaniem, ponieważ ciecz robocza ulega nadmiernemu rozcieńczeniu i spływa z liści do gleby, drastycznie obniżając skuteczność. Wyjątkiem są niektóre fungicydy systemiczne oraz nawozy dolistne, o ile dawka wody została odpowiednio zredukowana.</p>
+        </div>
+        <div class="faq-item">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Jaka jest maksymalna dopuszczalna prędkość wiatru w polskim prawie?</h3>
+          <p>Zgodnie z Rozporządzeniem Ministra Rolnictwa i Rozwoju Wsi zabiegi środkami ochrony roślin na terenie Rzeczypospolitej Polskiej wolno wykonywać wyłącznie przy prędkości wiatru nieprzekraczającej 4 m/s (14,4 km/h), zachowując strefy buforowe od dróg publicznych, pasiek i zbiorników wodnych.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/dla-rolnikow/">Dla rolników</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const inputTemp = document.getElementById('spray-temp');
+    const inputWind = document.getElementById('spray-wind');
+    const inputRh = document.getElementById('spray-rh');
+    const inputRain = document.getElementById('spray-rain-hours');
+
+    const resultCard = document.getElementById('spray-result-card');
+    const statusText = document.getElementById('spray-status-text');
+    const detailsText = document.getElementById('spray-details-text');
+
+    function calculateSprayWindow() {
+      const t = parseFloat(inputTemp.value);
+      const w = parseFloat(inputWind.value);
+      const rh = parseFloat(inputRh.value);
+      const r = parseFloat(inputRain.value);
+
+      let issues = [];
+
+      if (w > 4.0) {
+        issues.push(`Wiatr zbyt silny (${w} m/s) — grozi znoszeniem cieczy poza pole.`);
+      } else if (w > 3.0) {
+        issues.push(`Wiatr umiarkowany (${w} m/s) — wymagane rozpylacze antyznoszeniowe eżektorowe.`);
+      }
+
+      if (t > 24) {
+        issues.push(`Temperatura za wysoka (${t}°C) — wysokie ryzyko poparzenia liści i odparowania kropel.`);
+      } else if (t < 5) {
+        issues.push(`Temperatura zbyt niska (${t}°C) — zahamowane pobieranie preparatów systemicznych.`);
+      }
+
+      if (rh < 50) {
+        issues.push(`Wilgotność niska (${rh}%) — krople wysychają zanim dotrą do liści.`);
+      }
+
+      if (r < 3) {
+        issues.push(`Deszcz prognozowany za ${r}h — preparat zostanie spłukany przed wchłonięciem!`);
+      }
+
+      if (issues.length === 0) {
+        resultCard.style.borderColor = '#79ffb7';
+        statusText.style.color = '#79ffb7';
+        statusText.textContent = '✅ WARUNKI BARDZO DOBRE';
+        detailsText.textContent = 'Temperatura, wiatr i wilgotność w optymalnym przedziale. Brak ryzyka deszczu przez co najmniej 3 godziny.';
+      } else if (issues.length === 1 && (w <= 3.5 && t <= 25 && r >= 3)) {
+        resultCard.style.borderColor = '#ffd166';
+        statusText.style.color = '#ffd166';
+        statusText.textContent = '⚠️ WARUNKI DOPUSZCZALNE Z OGRANICZENIAMI';
+        detailsText.textContent = issues.join(' ');
+      } else {
+        resultCard.style.borderColor = '#ff6b6b';
+        statusText.style.color = '#ff6b6b';
+        statusText.textContent = '⛔ ZABIEG NIEWSKAZANY / ODRADZANY';
+        detailsText.textContent = issues.join(' ');
+      }
+    }
+
+    [inputTemp, inputWind, inputRh, inputRain].forEach(el => {
+      el.addEventListener('input', calculateSprayWindow);
+    });
+
+    calculateSprayWindow();
+  </script>
+  <script src="/script.js"></script>
+</body>
+</html>

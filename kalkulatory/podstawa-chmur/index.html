@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator wysokości podstawy chmur (LCL) — Wzór Henniga | MeteoLive</title>
+  <meta name="description" content="Oblicz wysokość podstawy chmur konwekcyjnych (Cumulus) w metrach nad poziomem gruntu (AGL) na podstawie temperatury i punktu rosy wg wzoru Henniga.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/podstawa-chmur/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator podstawy chmur LCL | MeteoLive">
+  <meta property="og:description" content="Oblicz pułap chmur konwekcyjnych Cumulus. Niezbędnik dla pilotów dronów, paralotniarzy i turystów górskich.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/podstawa-chmur/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator podstawy chmur",
+          "item": "https://meteolive.pl/kalkulatory/podstawa-chmur/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Co to jest poziom kondensacji wymuszonej (LCL)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LCL (Lifting Condensation Level) to wysokość w troposferze, na której wznosząca się porcja powietrza ulega ochłodzeniu adiabatycznemu do temperatury swojego punktu rosy, co powoduje rozpoczęcie widocznej kondensacji pary wodnej i uformowanie płaskiej podstawy chmury Cumulus."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak brzmi wzór Henniga na wysokość podstawy chmur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wzór Henniga w układzie SI to: H = 125 * (T - Td) metrów, gdzie T to temperatura powietrza przy ziemi w °C, a Td to temperatura punktu rosy. Różnica (T - Td) nosi w synoptyce nazwę niedosytu wilgotności."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/atlas-chmur/">Atlas chmur</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Podstawa chmur</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Meteorologia lotnicza i konwekcyjna</span>
+        <h1>Kalkulator wysokości podstawy chmur (LCL).</h1>
+        <p class="lead">Wprowadź temperaturę powietrza i punkt rosy, aby obliczyć wysokość w metrach i stopach, na której uformuje się podstawa chmur kłębiastych Cumulus. Przydatne narzędzie dla lotnictwa ogólnego (GA), paralotniarzy, operatorów dronów i turystów w górach.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Oblicz poziom kondensacji konwekcyjnej</h2>
+        
+        <form id="lcl-calc-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+          <div>
+            <label for="lcl-temp" style="display:block; margin-bottom:0.5rem; font-weight:700;">Temperatura przy gruncie (\(T\) w °C):</label>
+            <input type="number" id="lcl-temp" class="calc-input" value="20.0" min="-20" max="45" step="0.5" style="width:100%;">
+          </div>
+
+          <div>
+            <label for="lcl-dew" style="display:block; margin-bottom:0.5rem; font-weight:700;">Punkt rosy przy gruncie (\(T_d\) w °C):</label>
+            <input type="number" id="lcl-dew" class="calc-input" value="12.0" min="-30" max="35" step="0.5" style="width:100%;">
+          </div>
+        </form>
+
+        <div id="lcl-result-card" style="margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(6, 16, 29, 0.85); border: 2px solid #79ffb7; text-align: center;">
+          <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim);">Obliczona wysokość podstawy chmur (AGL — nad poziomem gruntu)</div>
+          <div id="lcl-result-meters" style="font-size: 2.8rem; font-weight: 900; color: #79ffb7; margin: 0.5rem 0;">1 000 m</div>
+          <div id="lcl-result-feet" style="font-size: 1.2rem; color: var(--accent); margin-bottom: 0.75rem; font-weight: 700;">(ok. 3 280 stóp / ft)</div>
+          <p id="lcl-summary-text" style="margin: 0; color: var(--text);">Różnica (niedosyt punktu rosy) wynosi 8.0°C. Podstawa chmur Cumulus znajduje się na bezpiecznej wysokości operacyjnej dla większości lotów.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Wyprowadzenie matematyczne wzoru Henniga — Fizyka termiki</h2>
+        <p>Wzór na poziom kondensacji wymuszonej opiera się na porównaniu dwóch różnych prędkości spadku temperatury wznoszącej się cząstki powietrza:</p>
+        <ol>
+          <li><strong>Gradient suchoadiabatyczny temperatury (\(\Gamma_d\)):</strong> Sucha porcja powietrza unosząc się do góry, ochładza się w tempie około <strong>0.98°C na 100 m</strong> (w przybliżeniu \(1.0^\circ\text{C} / 100\text{ m}\)).</li>
+          <li><strong>Gradient punktu rosy wznoszącego się powietrza (\(\Gamma_{dp}\)):</strong> Wraz ze spadkiem ciśnienia atmosferycznego punkt rosy powietrza również spada, ale znacznie wolniej — w tempie około <strong>0.18°C na 100 m</strong>.</li>
+        </ol>
+
+        <p>Różnica między tymi dwoma procesami wynosi:</p>
+        <div style="margin: 1.5rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ \Delta\Gamma = \Gamma_d - \Gamma_{dp} \approx 0.98 - 0.18 = 0.80^\circ\text{C} / 100\text{ m} \]
+        </div>
+
+        <p>Oznacza to, że z każdym 100-metrowym wzniesieniem temperatura zbliża się do punktu rosy o 0.8°C. Aby zniwelować różnicę \((T - T_d)\), powietrze musi wznieść się na wysokość:</p>
+
+        <div style="margin: 1.5rem 0; text-align: center; font-size: 1.3rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ H_{LCL} = \frac{T - T_d}{0.80^\circ\text{C} / 100\text{ m}} = 125 \cdot (T - T_d) \text{ metrów} \]
+        </div>
+
+        <p>W krajach anglosaskich stosuje się wariant w stopach i stopniach Fahrenheita: \(H \approx \frac{T_{^\circ\text{F}} - T_{d, ^\circ\text{F}}}{4.4} \cdot 1000 \text{ ft}\).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Zastosowanie kalkulatora w praktyce</h2>
+        <div class="grid">
+          <div class="content-card" style="margin-bottom:0;">
+            <h3>🪂 Paralotniarstwo i szybownictwo</h3>
+            <p>Podstawa chmur wyznacza tzw. sufit termiki — maksymalną wysokość, na jaką pilot szybowca lub paralotni może wznieść się w kominie termicznym bez wlatywania w chmurę.</p>
+          </div>
+          <div class="content-card" style="margin-bottom:0;">
+            <h3>🚁 Operatorzy dronów (UAV)</h3>
+            <p>Przepisy lotnicze wymagają zachowania odpowiedniej separacji od chmur. Jeśli podstawa chmur znajduje się na 120 m, loty dronem w kategorii otwartej stają się niebezpieczne.</p>
+          </div>
+          <div class="content-card" style="margin-bottom:0;">
+            <h3>🧗 Turyści w górach</h3>
+            <p>Jeśli w Zakopanem (850 m) podstawa chmur wynosi 800 m AGL, oznacza to, że wierzchołek Giewontu (1894 m n.p.m.) znajduje się całkowicie w gęstej chmurze i mgle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section">
+      <div class="container content-card">
+        <h2>Zastosowanie wzoru Henniga w szybownictwie i paralotniarstwie</h2>
+        <p>Dla pilotów szybowcowych i paralotniarzy wyznaczenie poziomu kondensacji konwekcyjnej LCL (Lifting Condensation Level) stanowi podstawę planowania przelotów termicznych na dystansach setek kilometrów. Wznoszące się kominy termiczne wyznaczają tzw. szlaki chmur (cloud streets), pod którymi piloci mogą bezpiecznie krążyć i zyskiwać wysokość:</p>
+
+        <ul>
+          <li><strong>Podstawa chmur a pułap bezpiecznego krążenia:</strong> Pilot nie może wlecieć w chmurę ze względów bezpieczeństwa (utrata widoczności i orientacji przestrzennej, oblodzenie płatowca). Znając dokładną podstawę LCL, wie, na jakiej wysokości musi zakończyć krążenie w kominie termicznym i rozpocząć przeskok do kolejnej chmury.</li>
+          <li><strong>Wpływ wilgotności na „termikę bezchmurną” (tzw. suchą):</strong> Gdy powietrze jest ekstremalnie suche (bardzo wysoki deficyt punktu rosy), LCL może znajdować się na wysokości 3500–4000 m n.p.m. W takich warunkach kominy termiczne powstają i unoszą szybowce, ale z powodu braku kondensacji chmury Cumulus nie formują się wcale. Szukanie wznoszeń wymaga wtedy analizy zachowania ptaków drapieżnych lub pyłu unoszonego z pól.</li>
+        </ul>
+
+        <h3>Pułap chmur a minima widzialności w lotnictwie (przepisy VFR)</h3>
+        <p>W lotnictwie ogólnym (General Aviation) piloci wykonujący loty według przepisów z widocznością — <strong>VFR (Visual Flight Rules)</strong> — podlegają rygorystycznym ograniczeniom dotyczącym minimalnej odległości od podstawy chmur. W przestrzeni niekontrolowanej klasy G statek powietrzny musi utrzymywać co najmniej 150 metrów (500 stóp) separacji pionowej od chmur oraz widzialność w locie nie mniejszą niż 5 kilometrów. Zbyt niska podstawa chmur LCL uniemożliwia legalny i bezpieczny start małych samolotów turystycznych typu Cessna czy Piper.</p>
+
+        <h2>Najczęściej zadawane pytania o podstawę chmur (FAQ)</h2>
+        <div class="faq-item" style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Dlaczego chmury Cumulus mają idealnie płaską podstawę?</h3>
+          <p>Podstawa chmury Cumulus wyznacza fizyczną granicę w atmosferze, na której unoszące się z nagrzanej ziemi powietrze osiąga stan 100% nasycenia parą wodną (temperaturę punktu rosy). Ponieważ w danej masie powietrza gradient suchoadiabatyczny i wilgotność są w danym rejonie jednorodne, proces kondensacji w każdym kominie termicznym rozpoczyna się dokładnie na tej samej wysokości bezwzględnej.</p>
+        </div>
+        <div class="faq-item">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Czy wzór Henniga działa dla wszystkich rodzajów chmur?</h3>
+          <p>Wzór Henniga stosuje się wyłącznie dla chmur konwekcyjnych tworzących się w wyniku nagrzewania podłoża przez promieniowanie słoneczne (Cumulus humilis, mediocris, congestus oraz Cumulonimbus). Nie ma on zastosowania do chmur warstwowych (Stratus, Nimbostratus) powstających w wyniku powolnego wślizgu ciepłych mas powietrza na frontach atmosferycznych ani do chmur piętra wysokiego (Cirrus), które zbudowane są wyłącznie z kryształków lodu.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Jak ukształtowanie terenu wpływa na poziom kondensacji LCL?</h3>
+          <p>Nad wzniesieniami, łańcuchami górskimi oraz ciemnymi, nagrzewającymi się powierzchniami (orane pola, lasy iglaste, miasta) powietrze nagrzewa się intensywniej niż nad wilgotnymi łąkami czy jeziorami. W rezultacie kominy termiczne nad wzgórzami startują z wyższą temperaturą początkową, co może lokalnie podnieść pułap chmur Cumulus o 100–300 metrów względem przylegających dolin. Zjawisko to jest doskonale znane pilotom szybowcowym wykorzystującym tzw. termikę orograficzną.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/atlas-chmur/">Atlas chmur</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const tempIn = document.getElementById('lcl-temp');
+    const dewIn = document.getElementById('lcl-dew');
+    const resMeters = document.getElementById('lcl-result-meters');
+    const resFeet = document.getElementById('lcl-result-feet');
+    const summaryEl = document.getElementById('lcl-summary-text');
+    const cardEl = document.getElementById('lcl-result-card');
+
+    function calculateLCL() {
+      const T = parseFloat(tempIn.value);
+      const Td = parseFloat(dewIn.value);
+
+      const spread = T - Td;
+
+      if (spread < 0) {
+        resMeters.textContent = '0 m (MGŁA)';
+        resFeet.textContent = '(0 ft)';
+        summaryEl.textContent = 'Temperatura jest niższa od punktu rosy. Powietrze jest przesycone — przy gruncie występuje gęsta mgła!';
+        cardEl.style.borderColor = '#ffd166';
+        return;
+      }
+
+      const hMeters = Math.round(125 * spread);
+      const hFeet = Math.round(hMeters * 3.28084);
+
+      resMeters.textContent = `${hMeters.toLocaleString('pl-PL')} m`;
+      resFeet.textContent = `(ok. ${hFeet.toLocaleString('pl-PL')} stóp / ft)`;
+
+      summaryEl.textContent = `Niedosyt punktu rosy wynosi ${spread.toFixed(1)}°C. Podstawa chmur kłębiastych Cumulus uformuje się na wysokości ok. ${hMeters} m nad poziomem gruntu.`;
+
+      if (hMeters < 500) {
+        cardEl.style.borderColor = '#ffd166';
+        resMeters.style.color = '#ffd166';
+      } else {
+        cardEl.style.borderColor = '#79ffb7';
+        resMeters.style.color = '#79ffb7';
+      }
+    }
+
+    tempIn.addEventListener('input', calculateLCL);
+    dewIn.addEventListener('input', calculateLCL);
+
+    calculateLCL();
+  </script>
+  <script src="/script.js"></script>
+</body>
+</html>

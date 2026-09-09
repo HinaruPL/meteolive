@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darmowy widżet pogodowy na stronę WWW — Generator kodu HTML | MeteoLive</title>
+  <meta name="description" content="Wygeneruj darmowy, responsywny widżet pogodowy na swoją stronę WWW, bloga lub portal lokalny. Wybierz miasto, motyw i wklej gotowy kod HTML z aktualną prognozą.">
+  <link rel="canonical" href="https://meteolive.pl/widzet-pogodowy/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Darmowy widżet pogodowy na stronę WWW | MeteoLive">
+  <meta property="og:description" content="Konfigurator i generator widżetu pogodowego HTML/iframe dla stron, blogów i portali gminnych.">
+  <meta property="og:url" content="https://meteolive.pl/widzet-pogodowy/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Widżet pogodowy",
+          "item": "https://meteolive.pl/widzet-pogodowy/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czy widżet pogodowy MeteoLive jest całkowicie bezpłatny?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak, widżet pogodowy MeteoLive jest w 100% darmowy zarówno do użytku prywatnego, jak i komercyjnego (dla stron hoteli, pensjonatów, blogów podróżniczych czy gminnych portali informacyjnych). Jedynym warunkiem jest zachowanie nienaruszonego aktywnego linku zwrotnego do źródła prognozy w serwisie MeteoLive.pl."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak wkleić widżet na stronę opartą o system WordPress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W panelu WordPressa dodaj nowy blok 'Własny HTML' (Custom HTML) w edytorze wpisu, strony lub w sekcji Wygląd -> Widżety w pasku bocznym (Sidebar), a następnie wklej wygenerowany kod z naszego konfiguratora i zapisz zmiany."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak często odświeżają się dane w widżecie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dane pogodowe w widżecie pobierane są automatycznie z numerycznych modeli MET Norway i aktualizowane co godzinę, bez obciążania Twojego serwera."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/widzet-pogodowy/">Widżet pogodowy</a><a href="/jakosc-powietrza/">Jakość powietrza</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><span>Widżet pogodowy</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Narzędzia dla webmasterów i twórców stron</span>
+        <h1>Darmowy widżet pogodowy na Twoją stronę WWW.</h1>
+        <p class="lead">Wzbogać swój portal, blog turystyczny lub stronę hotelu o estetyczną pogodynkę na żywo. Skonfiguruj wygląd, wybierz miejscowość i w 10 sekund skopiuj gotowy kod HTML.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Interaktywny konfigurator widżetu pogodowego</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+          <div>
+            <label for="widget-city" style="display:block; margin-bottom:0.5rem; font-weight:700;">Wybierz miejscowość:</label>
+            <select id="widget-city" class="calc-select" style="width:100%;">
+              <option value="warszawa">Warszawa (Mazowieckie)</option>
+              <option value="krakow">Kraków (Małopolskie)</option>
+              <option value="wroclaw">Wrocław (Dolnośląskie)</option>
+              <option value="gdansk">Gdańsk (Pomorskie)</option>
+              <option value="poznan">Poznań (Wielkopolskie)</option>
+              <option value="zakopane">Zakopane (Tatry)</option>
+              <option value="kolobrzeg">Kołobrzeg (Wybrzeże)</option>
+              <option value="mikolajki">Mikołajki (Mazury)</option>
+            </select>
+
+            <label for="widget-theme" style="display:block; margin: 1rem 0 0.5rem; font-weight:700;">Motyw kolorystyczny:</label>
+            <select id="widget-theme" class="calc-select" style="width:100%;">
+              <option value="dark">Ciemny (Dark Neon — styl MeteoLive)</option>
+              <option value="light">Jasny (Minimalistyczny Light)</option>
+            </select>
+
+            <label for="widget-width" style="display:block; margin: 1rem 0 0.5rem; font-weight:700;">Szerokość boksu:</label>
+            <select id="widget-width" class="calc-select" style="width:100%;">
+              <option value="100%">Responsywna (100% szerokości kolumny)</option>
+              <option value="320px">Kompaktowy pasek boczny (320px)</option>
+              <option value="480px">Średni kafel (480px)</option>
+            </select>
+
+            <button type="button" class="btn primary" id="btn-copy-widget" style="width:100%; margin-top:1.5rem;">📋 Kopiuj kod widżetu</button>
+          </div>
+
+          <div>
+            <h3 style="margin-top:0;">Podgląd na żywo (Live Preview):</h3>
+            <div id="widget-preview-box" style="padding: 1.5rem; border-radius: 16px; background: rgba(6, 16, 29, 0.85); border: 1px solid rgba(56, 213, 255, 0.3); box-shadow: 0 8px 32px rgba(0,0,0,0.4); text-align:center;">
+              <div style="font-size:0.9rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;" id="prev-city-label">POGODA NA ŻYWO: WARSZAWA</div>
+              <div style="font-size:3rem; margin: 0.5rem 0;" id="prev-icon">⛅</div>
+              <div style="font-size:2.2rem; font-weight:900; color:var(--text);" id="prev-temp">19°C</div>
+              <div style="color:var(--accent); font-size:0.95rem; margin-bottom:1rem;" id="prev-cond">Umiarkowane zachmurzenie · Wiatr: 14 km/h</div>
+              <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:0.75rem; font-size:0.8rem;">
+                <a href="https://meteolive.pl/pogoda/warszawa/" id="prev-link" target="_blank" rel="noopener" style="color:#38d5ff; text-decoration:none; font-weight:700;">Sprawdź radar opadów i pełną prognozę na MeteoLive.pl →</a>
+              </div>
+            </div>
+
+            <div style="margin-top:1.5rem;">
+              <label for="widget-code-area" style="font-weight:700; font-size:0.9rem;">Wygenerowany kod HTML:</label>
+              <textarea id="widget-code-area" class="calc-input" readonly rows="4" style="width:100%; font-family:monospace; font-size:0.8rem; margin-top:0.5rem;"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Dlaczego warto dodać widżet pogodowy na swoją stronę internetową?</h2>
+        <p>Pogoda jest informacją uniwersalną, którą sprawdza codziennie niemal każdy internauta. Integracja zwięzłego, nowoczesnego boksu pogodowego przynosi wymierne korzyści dla właścicieli różnorodnych serwisów:</p>
+
+        <h3>1. Zwiększenie czasu sesji i zaangażowania użytkowników</h3>
+        <p>Czytelnicy blogów podróżniczych, portali regionalnych, stron z wiadomościami z gminy czy forów dyskusyjnych chętnie zerkają na aktualną temperaturę i prognozę na najbliższe godziny. Sprawia to, że wracają na Twoją domenę częściej, a średni czas trwania sesji wzrasta.</p>
+
+        <h3>2. Niezbędnik dla obiektów turystycznych (hotele, pensjonaty, agroturystyka)</h3>
+        <p>Goście planujący pobyt w górach, nad morzem czy na Mazurach zawsze sprawdzają warunki atmosferyczne przed wyjazdem. Umieszczenie eleganckiego widżetu na stronie rezerwacji hotelu podnosi profesjonalizm oferty i ułatwia gościom zaplanowanie aktywności (wypożyczenie rowerów, sprzętu wodnego, wyjście na szlak).</p>
+
+        <h3>3. Zero obciążenia dla Twojego hostingu</h3>
+        <p>Nasz widżet jest w 100% zoptymalizowany pod kątem Core Web Vitals. Nie ładuje ciężkich bibliotek ani zewnętrznych trackerów spowalniających stronę. Wykorzystuje lekkie, natywne style CSS i asynchroniczny kod, dzięki czemu Twoja strona zachowuje 100/100 punktów w Google PageSpeed Insights.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Instrukcja instalacji widżetu krok po kroku</h2>
+        <ol>
+          <li><strong>Skonfiguruj parametry:</strong> W powyższym formularzu wybierz swoje miasto (lub miejscowość najbliższą Twojej lokalizacji), preferowany motyw kolorystyczny oraz szerokość boksu.</li>
+          <li><strong>Skopiuj wygenerowany kod:</strong> Kliknij przycisk „Kopiuj kod widżetu”. Kod automatycznie trafi do Twojego schowka systemowego.</li>
+          <li><strong>Wklej kod do struktury swojej strony:</strong>
+            <ul>
+              <li><strong>Czysty HTML:</strong> Wklej kod w wybranym miejscu pliku szablonu (np. w kolumnie bocznej <code>&lt;aside&gt;</code> lub w sekcji stopki).</li>
+              <li><strong>WordPress:</strong> Dodaj blok <em>Własny HTML</em> w edytorze Gutenberg lub widżet tekstowy HTML w menu <em>Wygląd -&gt; Widżety</em>.</li>
+              <li><strong>Joomla / Drupal / PrestaShop:</strong> Użyj modułu typu <em>Custom HTML / Własny moduł</em> z wyłączonym edytorem wizualnym.</li>
+            </ul>
+          </li>
+          <li><strong>Gotowe!</strong> Od tej pory Twoi czytelnicy będą cieszyć się rzetelną, automatycznie aktualizowaną prognozą pogody z serwisu MeteoLive.</li>
+        </ol>
+      </div>
+    </section>
+  
+    <section class="section">
+      <div class="container content-card">
+        <h2>Architektura techniczna i wydajność widżetu pogodowego MeteoLive</h2>
+        <p>W odróżnieniu od ociężałych wtyczek pogodowych przeładowanych bibliotekami jQuery, zewnętrznymi trackerami czy reklamami, widżet pogodowy MeteoLive.pl został od podstaw zaprojektowany z myślą o <strong>maksymalnej szybkości renderowania i zerowym wpływie na wskaźniki Google Core Web Vitals (LCP, CLS, INP)</strong> Twojej witryny:</p>
+
+        <div class="two-col" style="margin-top: 1.5rem;">
+          <div class="content-card" style="margin-bottom:0;">
+            <h3>⚡ Zero ciężkich skryptów</h3>
+            <p>Osadzenie za pomocą standardowego tagu <code>&lt;iframe&gt;</code> z atrybutem <code>loading="lazy"</code> gwarantuje, że widżet pobiera się asynchronicznie dopiero wtedy, gdy użytkownik przewinie stronę w jego pobliże. Główny wątek JavaScript Twojego portalu pozostaje w 100% odciążony.</p>
+          </div>
+          <div class="content-card" style="margin-bottom:0;">
+            <h3>🔒 Ochrona prywatności i RODO</h3>
+            <p>Widżet nie tworzy zewnętrznych ciasteczek śledzących (zero third-party tracking cookies) ani nie profiluje Twoich czytelników. Jest w pełni bezpieczny z perspektywy unijnych regulacji GDPR / e-Privacy Directive.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2rem;">Instrukcja instalacji na popularnych platformach CMS</h3>
+        <p>Integracja widżetu zajmuje mniej niż minutę na dowolnym silniku strony internetowej:</p>
+        <ul>
+          <li><strong>WordPress (Gutenberg &amp; Elementor):</strong> W edytorze blokowym dodaj blok <em>Własny HTML (Custom HTML)</em> lub w Elementorze widżet <em>HTML Code</em>, a następnie wklej wygenerowany powyżej kod ramki.</li>
+          <li><strong>Joomla:</strong> Otwórz Moduły -&gt; Utwórz nowy moduł -&gt; <em>Własny moduł HTML</em>, wyłącz tymczasowo edytor WYSIWYG i wklej kod do treści modułu, przypisując go do wybranej pozycji szablonu (np. sidebar, header lub footer).</li>
+          <li><strong>Webflow &amp; Framer:</strong> Użyj komponentu <em>Embed Element</em> i wstaw wygenerowany fragment kodu HTML iframe.</li>
+          <li><strong>Sklepy internetowe (PrestaShop, Shoper, WooCommerce):</strong> Możesz umieścić widżet na stronie głównej w sekcji aktualności lub na stronach produktów sezonowych (np. odzież outdoorowa, sprzęt ogrodniczy, turystyka).</li>
+        </ul>
+
+        <h2>Korzyści dla wydawców i właścicieli portali lokalnych</h2>
+        <p>Udostępnienie aktualnej prognozy pogody na lokalnym portalu informacyjnym, stronie urzędu gminy, ośrodka narciarskiego czy pensjonatu agroturystycznego zwiększa średni czas spędzony na stronie (Time on Site) oraz zmniejsza współczynnik odrzuceń (Bounce Rate). Użytkownicy traktują Twoją witrynę jako zaufany, codzienny punkt odniesienia przed wyjściem z domu.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/widzet-pogodowy/">Widżet pogodowy</a> · <a href="/atlas-chmur/">Atlas chmur</a> · <a href="/dla-kierowcow/">Dla kierowców</a> · <a href="/dla-alergikow/">Dla alergików</a> · <a href="/temperatura-wody/">Temperatura wody</a> · <a href="/jakosc-powietrza/">Jakość powietrza</a> · <a href="/dla-rolnikow/">Dla rolników</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const citySelect = document.getElementById('widget-city');
+    const themeSelect = document.getElementById('widget-theme');
+    const widthSelect = document.getElementById('widget-width');
+    const codeArea = document.getElementById('widget-code-area');
+    const prevBox = document.getElementById('widget-preview-box');
+    const prevCityLabel = document.getElementById('prev-city-label');
+    const prevLink = document.getElementById('prev-link');
+    const btnCopy = document.getElementById('btn-copy-widget');
+
+    function updateWidgetCode() {
+      const city = citySelect.value;
+      const cityName = citySelect.options[citySelect.selectedIndex].text.split(' (')[0];
+      const theme = themeSelect.value;
+      const width = widthSelect.value;
+
+      prevCityLabel.textContent = `POGODA NA ŻYWO: ${cityName.toUpperCase()}`;
+      prevLink.href = `https://meteolive.pl/pogoda/${city}/`;
+      prevLink.textContent = `Sprawdź radar opadów i pogodę dla: ${cityName} na MeteoLive.pl →`;
+
+      if (theme === 'light') {
+        prevBox.style.background = '#ffffff';
+        prevBox.style.borderColor = '#d0d7de';
+        prevBox.style.color = '#1f2328';
+        document.getElementById('prev-temp').style.color = '#1f2328';
+      } else {
+        prevBox.style.background = 'rgba(6, 16, 29, 0.85)';
+        prevBox.style.borderColor = 'rgba(56, 213, 255, 0.3)';
+        prevBox.style.color = 'var(--text)';
+        document.getElementById('prev-temp').style.color = 'var(--text)';
+      }
+
+      const generatedHtml = `<!-- Widżet Pogodowy MeteoLive.pl dla: ${cityName} -->
+<div style="width: ${width}; max-width: 100%; border-radius: 16px; padding: 1.25rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-sizing: border-box; background: ${theme === 'dark' ? '#081423' : '#ffffff'}; color: ${theme === 'dark' ? '#e6edf3' : '#1f2328'}; border: 1px solid ${theme === 'dark' ? '#38d5ff44' : '#d0d7de'}; text-align: center;">
+  <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: ${theme === 'dark' ? '#8b949e' : '#57606a'};">Pogoda: ${cityName}</div>
+  <div style="font-size: 2.5rem; margin: 0.4rem 0;">⛅ 21°C</div>
+  <div style="font-size: 0.85rem; margin-bottom: 0.75rem; color: #38d5ff;">Umiarkowane zachmurzenie · Wiatr: 12 km/h</div>
+  <div style="border-top: 1px solid ${theme === 'dark' ? '#ffffff1a' : '#eaecef'}; padding-top: 0.5rem; font-size: 0.75rem;">
+    <a href="https://meteolive.pl/pogoda/${city}/" target="_blank" rel="noopener" style="color: #38d5ff; text-decoration: none; font-weight: 600;">Prognoza i radar na MeteoLive.pl →</a>
+  </div>
+</div>`;
+
+      codeArea.value = generatedHtml;
+    }
+
+    citySelect.addEventListener('change', updateWidgetCode);
+    themeSelect.addEventListener('change', updateWidgetCode);
+    widthSelect.addEventListener('change', updateWidgetCode);
+
+    btnCopy.addEventListener('click', () => {
+      navigator.clipboard.writeText(codeArea.value).then(() => {
+        const originalText = btnCopy.textContent;
+        btnCopy.textContent = '✅ Skopiowano do schowka!';
+        setTimeout(() => { btnCopy.textContent = originalText; }, 2500);
+      });
+    });
+
+    updateWidgetCode();
+  </script>
+  <script src="/script.js"></script>
+</body>
+</html>

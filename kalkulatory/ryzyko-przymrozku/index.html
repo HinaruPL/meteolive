@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator ryzyka przymrozków nocnych i przygruntowych | MeteoLive</title>
+  <meta name="description" content="Oceń prawdopodobieństwo wystąpienia nocnego przymrozku radiacyjnego na podstawie wieczornej temperatury, punktu rosy, zachmurzenia i wiatru. Ochrona sadów i ogrodów.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/ryzyko-przymrozku/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator ryzyka przymrozków | MeteoLive">
+  <meta property="og:description" content="Prognozuj przymrozek przy gruncie na podstawie wieczornych wskaźników aury. Metoda empiryczna Kamena.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/ryzyko-przymrozku/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator ryzyka przymrozków",
+          "item": "https://meteolive.pl/kalkulatory/ryzyko-przymrozku/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jak ocenić wieczorem, czy w nocy wystąpi przymrozek?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jeśli o godzinie 20:00-21:00 niebo jest bezchmurne, wiatr całkowicie ucichł, a temperatura punktu rosy wynosi poniżej +2°C, prawdopodobieństwo spadku temperatury poniżej 0°C przy gruncie (na wysokości 5 cm) wynosi ponad 80-90%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czym są zimne ogrodnicy i zimna Zośka?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zimni ogrodnicy (Pankracy, Serwacy, Bonifacy - 12-14 maja) oraz Zimna Zośka (15 maja) to ludowe określenie regularnej fali wiosennych przymrozków w Europie Środkowej, spowodowanej zmianą cyrkulacji barycznej i napływem lodowatego powietrza polarnego z północy."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/dla-rolnikow/">Dla rolników</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Ryzyko przymrozku</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Agrometeorologia i ochrona roślin</span>
+        <h1>Kalkulator ryzyka przymrozków nocnych.</h1>
+        <p class="lead">Wprowadź pomiary temperatury i punktu rosy z godziny 20:00–21:00 oraz stopień zachmurzenia i siłę wiatru, aby oszacować prawdopodobieństwo spadku temperatury poniżej 0°C przy gruncie.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Wprowadź wieczorne odczyty meteorologiczne</h2>
+        
+        <form id="frost-calc-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem;">
+          <div>
+            <label for="frost-temp-eve" style="display:block; margin-bottom:0.5rem; font-weight:700;">Temperatura o 21:00 (°C):</label>
+            <input type="number" id="frost-temp-eve" class="calc-input" value="6.0" min="-5" max="25" step="0.5" style="width:100%;">
+          </div>
+
+          <div>
+            <label for="frost-dew-eve" style="display:block; margin-bottom:0.5rem; font-weight:700;">Punkt rosy o 21:00 (°C):</label>
+            <input type="number" id="frost-dew-eve" class="calc-input" value="1.0" min="-15" max="20" step="0.5" style="width:100%;">
+            <small style="color:var(--text-dim); display:block; margin-top:4px;">Z domowej stacji lub naszej prognozy</small>
+          </div>
+
+          <div>
+            <label for="frost-cloud" style="display:block; margin-bottom:0.5rem; font-weight:700;">Prognoza zachmurzenia w nocy:</label>
+            <select id="frost-cloud" class="calc-select" style="width:100%;">
+              <option value="clear" selected>Bezchmurnie (0/8) — maksymalna radiacja</option>
+              <option value="partly">Chmury wysokie / małe zachmurzenie (1-4/8)</option>
+              <option value="overcast">Całkowite zachmurzenie niskie (8/8) — blokada radiacji</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="frost-wind" style="display:block; margin-bottom:0.5rem; font-weight:700;">Prognoza wiatru w nocy:</label>
+            <select id="frost-wind" class="calc-select" style="width:100%;">
+              <option value="calm" selected>Cisza / słaby wiatr (&lt; 1.5 m/s) — silna inwersja</option>
+              <option value="breeze">Wiatr umiarkowany (2 - 4 m/s) — mieszanie warstw</option>
+              <option value="strong">Wiatr silny (&gt; 5 m/s) — brak inwersji</option>
+            </select>
+          </div>
+        </form>
+
+        <div id="frost-result-card" style="margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(6, 16, 29, 0.85); border: 2px solid #ff6b6b; text-align: center;">
+          <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim);">Prognoza minimalnej temperatury przy gruncie (5 cm)</div>
+          <div id="frost-min-temp" style="font-size: 2.2rem; font-weight: 900; color: #ff6b6b; margin: 0.5rem 0;">-2.5°C (PRZY GRUNCIE)</div>
+          <div id="frost-prob-badge" style="display:inline-block; padding: 4px 12px; border-radius:20px; background: rgba(255, 107, 107, 0.2); color:#ff6b6b; font-weight:700; margin-bottom:0.75rem;">Ryzyko przymrozku: BARDZO WYSOKIE (85%)</div>
+          <p id="frost-action-text" style="margin: 0; color: var(--text);">Konieczne uruchomienie zraszaczy nadkoronowych w sadach, okrycie wrażliwych rozsad agrowłókniną lub dogrzewanie upraw!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Metoda empiryczna prognozowania przymrozków radiacyjnych</h2>
+        <p>Przymrozki radiacyjne są zjawiskiem mikroklimatycznym wywołanym nocnym wypromieniowaniem długofalowym Ziemi. W agrometeorologii do przewidywania minimalnej temperatury porannej (\(T_{min}\)) powszechnie stosuje się empiryczne formuły synoptyczne (m.in. zmodyfikowaną regułę Kamena i Brownowa):</p>
+
+        <div style="margin: 1.5rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ T_{min} \approx T_d - c \cdot (T - T_d) \]
+        </div>
+
+        <p>Gdzie:</p>
+        <ul style="list-style-type: none; padding-left: 0;">
+          <li><strong>\(T\)</strong> — temperatura powietrza zmierzona o godzinie 21:00 czasu lokalnego</li>
+          <li><strong>\(T_d\)</strong> — temperatura punktu rosy o godzinie 21:00</li>
+          <li><strong>\(c\)</strong> — współczynnik empiryczny zależny od wilgotności gleby, zachmurzenia i ukształtowania terenu (zwykle w przedziale 0.25–0.45)</li>
+        </ul>
+
+        <h3>Czynniki decydujące o sile przymrozku:</h3>
+        <ol>
+          <li><strong>Zachmurzenie nocne:</strong> Chmury odbijają promieniowanie podczerwone gruntu z powrotem ku Ziemi (działają jak szklarnia). Przy pełnym zachmurzeniu chmurami Stratus lub Stratocumulus przymrozek radiacyjny niemal nigdy nie występuje.</li>
+          <li><strong>Prędkość wiatru:</strong> Wiatr o prędkości powyżej 2–3 m/s wymusza mechaniczne turbulencyjne mieszanie powietrza. Cieplejsze powietrze z wysokości kilkunastu metrów jest sprowadzane ku dołowi, niszcząc inwersję przygruntową.</li>
+          <li><strong>Rzeźba terenu:</strong> Zimne powietrze jest gęstsze i cięższe od ciepłego, dlatego spływa grawitacyjnie w dół zboczy i gromadzi się na dnie dolin rzecznych, tworząc tzw. <em>mrozowiska</em>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Powiązane narzędzia i porady ochronne</h2>
+        <div class="grid">
+          <a class="card" href="/kalkulatory/okno-opryskowe/">
+            <div>
+              <div class="icon">🚜</div>
+              <h3>Kalkulator okna opryskowego</h3>
+              <p>Sprawdź warunki do wykonywania zabiegów chemicznych i nawożenia.</p>
+            </div>
+            <span class="card-link">Kalkulator oprysków →</span>
+          </a>
+          <a class="card" href="/kalkulatory/punkt-rosy/">
+            <div>
+              <div class="icon">💧</div>
+              <h3>Kalkulator punktu rosy</h3>
+              <p>Dokładne obliczenie temperatury nasycenia pary wodnej wg wzoru Magnusa.</p>
+            </div>
+            <span class="card-link">Kalkulator punktu rosy →</span>
+          </a>
+          <a class="card" href="/dla-rolnikow/">
+            <div>
+              <div class="icon">🌾</div>
+              <h3>Agrometeorologia dla rolnictwa</h3>
+              <p>Kompendium wiedzy o bilansie wodnym i suszy glebowej.</p>
+            </div>
+            <span class="card-link">Dział dla rolników →</span>
+          </a>
+          <a class="card" href="/mapa-temperatury/">
+            <div>
+              <div class="icon">🌡</div>
+              <h3>Mapa temperatury w Polsce</h3>
+              <p>Śledź napływ arktycznych mas powietrza na mapie synoptycznej.</p>
+            </div>
+            <span class="card-link">Mapa temperatur →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section">
+      <div class="container content-card">
+        <h2>Przymrozki radiacyjne a adwekcyjne — dwa oblicza wiosennych spadków temperatur</h2>
+        <p>W agrometeorologii wyróżnia się dwa zasadnicze typy przymrozków, które wymagają odmiennej strategii ochrony upraw sadowniczych i warzywniczych:</p>
+
+        <div class="two-col" style="margin-top: 1.5rem;">
+          <div class="content-card" style="margin-bottom:0;">
+            <h3>1. Przymrozki radiacyjne (z wypromieniowania)</h3>
+            <p>Powstają lokalnie podczas bezchmurnych, bezwietrznych nocy w masach suchego powietrza wyżowego. Ziemia intensywnie wypromieniowuje ciepło w podczerwieni w przestrzeń kosmiczną. Najzimniejsze, ciężkie powietrze spływa w dół terenu, gromadząc się w tzw. zastoiskach mrozowych. Warstwa mrozu jest płytka (zwykle do wysokości 1–3 metrów). Zraszanie nadkoronowe, świece parafinowe lub mieszalniki wiatrowe są w tym przypadku niezwykle skuteczne.</p>
+          </div>
+          <div class="content-card" style="margin-bottom:0;">
+            <h3>2. Przymrozki adwekcyjne (napływowe)</h3>
+            <p>Są skutkiem wtargnięcia potężnej, arktycznej masy powietrza o grubości kilku kilometrów z północy lub północnego wschodu. Towarzyszy im umiarkowany lub silny wiatr oraz często zachmurzenie. W przymrozku adwekcyjnym cała troposfera ma ujemną temperaturę, a metody podgrzewania lub mieszania powietrza okazują się nieskuteczne. Jedynym ratunkiem są fizyczne osłony z agrowłókniny lub folii.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Fizyka zraszania antyprzymrozkowego: ciepło utajone krzepnięcia wody</h3>
+        <p>Najbardziej fascynującą i wysoce skuteczną metodą aktywnej ochrony kwitnących sadów jabłoniowych, gruszowych czy borówkowych przed przymrozkami radiacyjnymi do nawet -6°C jest <strong>ciągłe zraszanie wodne</strong>. Paradoksalnie, to właśnie zamarzanie wody ratuje delikatne pąki i zawiązki owoców.</p>
+
+        <p>W procesie przemiany fazowej wody z cieczy w lód uwalnia się tzw. <strong>ciepło utajone krzepnięcia (krystalizacji)</strong>, które wynosi aż <strong>334 000 J/kg (ok. 80 kcal na każdy litr wody)</strong>. Dopóki na pąkach znajduje się mieszanina wody w stanie ciekłym i lodu, temperatura wewnątrz lodowej otoczki nie spada poniżej 0°C. Warunkiem koniecznym jest nieprzerwane podawanie wody aż do momentu, gdy rano temperatura powietrza wzrośnie powyżej zera i lód zacznie samoistnie topnieć.</p>
+
+        <h2>Najczęściej zadawane pytania o przymrozki (FAQ)</h2>
+        <div class="faq-item" style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Dlaczego w zagłębieniach terenu przymrozek jest zawsze silniejszy niż na wzgórzach?</h3>
+          <p>Zimne powietrze charakteryzuje się wyższą gęstością i większym ciężarem właściwym niż powietrze cieplejsze. W warunkach ciszy nocnej zachowuje się jak ciecz — spływa po pochyłościach stoków i gromadzi się w dolinach rzek, nieckach i rowach, tworząc tzw. zastoiska mrozowe (kotlinki chłodu). Różnica temperatur między szczytem wzniesienia a jego podnóżem potrafi wynosić nawet 5–8°C.</p>
+        </div>
+        <div class="faq-item">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Czy wilgotna gleba chroni przed przymrozkiem lepiej niż sucha?</h3>
+          <p>Tak. Mokra, zagęszczona gleba ma znacznie wyższą pojemność cieplną i przewodnictwo termiczne niż sucha, spulchniona ziemia. W ciągu dnia akumuluje więcej energii słonecznej, a w nocy oddaje ją ku górze, podnosząc temperaturę powietrza przy gruncie nawet o 1–2°C. Z tego powodu sadownicy przed spodziewanym przymrozkiem nawadniają międzyrzędzia i unikają talerzowania gleby.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/dla-rolnikow/">Dla rolników</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const tEveEl = document.getElementById('frost-temp-eve');
+    const dEveEl = document.getElementById('frost-dew-eve');
+    const cloudEl = document.getElementById('frost-cloud');
+    const windEl = document.getElementById('frost-wind');
+
+    const minTempEl = document.getElementById('frost-min-temp');
+    const probBadgeEl = document.getElementById('frost-prob-badge');
+    const actionTextEl = document.getElementById('frost-action-text');
+    const resultCardEl = document.getElementById('frost-result-card');
+
+    function updateFrostRisk() {
+      const T = parseFloat(tEveEl.value);
+      const Td = parseFloat(dEveEl.value);
+      const cloud = cloudEl.value;
+      const wind = windEl.value;
+
+      // Kamen formula approximation: Tmin = Td - c*(T - Td)
+      let c = 0.35;
+      if (cloud === 'clear') c = 0.45;
+      if (cloud === 'partly') c = 0.25;
+      if (cloud === 'overcast') c = 0.05;
+
+      let estTmin2m = Td - c * (T - Td);
+
+      // Wind mixing damping
+      if (wind === 'breeze') estTmin2m += 1.5;
+      if (wind === 'strong') estTmin2m += 3.0;
+
+      // Ground (5cm) inversion offset
+      let groundDelta = 3.0;
+      if (wind === 'calm' && cloud === 'clear') groundDelta = 4.0;
+      if (cloud === 'overcast' || wind === 'strong') groundDelta = 1.0;
+
+      const estGroundTmin = estTmin2m - groundDelta;
+
+      minTempEl.textContent = `${estGroundTmin >= 0 ? '+' : ''}${estGroundTmin.toFixed(1)}°C (PRZY GRUNCIE)`;
+
+      if (estGroundTmin <= -1.0) {
+        resultCardEl.style.borderColor = '#ff6b6b';
+        minTempEl.style.color = '#ff6b6b';
+        probBadgeEl.style.background = 'rgba(255, 107, 107, 0.2)';
+        probBadgeEl.style.color = '#ff6b6b';
+        probBadgeEl.textContent = 'Ryzyko przymrozku: BARDZO WYSOKIE (>85%)';
+        actionTextEl.textContent = 'Spadek temperatury poniżej 0°C jest niemal pewny. Zabezpiecz rośliny w gruncie agrowłókniną i włącz zraszacze w sadach.';
+      } else if (estGroundTmin <= 1.0) {
+        resultCardEl.style.borderColor = '#ffd166';
+        minTempEl.style.color = '#ffd166';
+        probBadgeEl.style.background = 'rgba(255, 209, 102, 0.2)';
+        probBadgeEl.style.color = '#ffd166';
+        probBadgeEl.textContent = 'Ryzyko przymrozku: UMIARKOWANE / LOKALNE (~50%)';
+        actionTextEl.textContent = 'Przymrozek wystąpi w zagłębieniach terenu i mrozowiskach. Monitoruj wskazania stacji o 3:00-4:00 rano.';
+      } else {
+        resultCardEl.style.borderColor = '#79ffb7';
+        minTempEl.style.color = '#79ffb7';
+        probBadgeEl.style.background = 'rgba(121, 255, 183, 0.2)';
+        probBadgeEl.style.color = '#79ffb7';
+        probBadgeEl.textContent = 'Ryzyko przymrozku: ZNIKOME (<15%)';
+        actionTextEl.textContent = 'Warunki nie sprzyjają spadkowi temperatury poniżej zera (obecność chmur, wiatru lub wysoki punkt rosy).';
+      }
+    }
+
+    [tEveEl, dEveEl, cloudEl, windEl].forEach(el => {
+      el.addEventListener('input', updateFrostRisk);
+      el.addEventListener('change', updateFrostRisk);
+    });
+
+    updateFrostRisk();
+  </script>
+  <script src="/script.js"></script>
+</body>
+</html>

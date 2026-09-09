@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator złotej i błękitnej godziny dla fotografów | MeteoLive</title>
+  <meta name="description" content="Oblicz dokładny czas trwania złotej godziny (Golden Hour) i błękitnej godziny (Blue Hour) dla dowolnej lokalizacji w Polsce. Sprawdź kąt padania promieni słonecznych i zmierzch.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/zlota-godzina/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator złotej i błękitnej godziny | MeteoLive">
+  <meta property="og:description" content="Oblicz złote i błękitne światło dla fotografii krajobrazowej i portretowej. Godziny wschodu i zachodu słońca.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/zlota-godzina/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator złotej godziny",
+          "item": "https://meteolive.pl/kalkulatory/zlota-godzina/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest złota godzina (Golden Hour) w fotografii?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Złota godzina to krótki okres tuż po wschodzie słońca lub przed jego zachodem, gdy tarcza słoneczna znajduje się pod kątem od -4° do +6° względem horyzontu. Promienie słońca pokonują dłuższą drogę przez atmosferę, co rozprasza niebieskie światło (rozpraszanie Rayleigha) i zalewa krajobraz miękkim, ciepłym, złocisto-czerwonym światłem o długich cieniach."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czym jest błękitna godzina (Blue Hour)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Błękitna godzina to faza zmierzchu, gdy słońce znajduje się od 4° do 6° poniżej horyzontu. Niebo przybiera wtedy głęboki, nasycony odcień indygo i szafiru, idealny do fotografii architektury miejskiej z zapalonymi iluminacjami ulicznymi."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/astronomia/">Astronomia</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Złota godzina</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Optyka atmosferyczna i fotografia</span>
+        <h1>Kalkulator złotej i błękitnej godziny.</h1>
+        <p class="lead">Planujesz sesję zdjęciową w plenerze lub fotografowanie krajobrazów? Wybierz dzień i szerokość geograficzną w Polsce, aby wyliczyć idealny czas na miękkie światło złotej godziny oraz magiczny błękit zmierzchu.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Sprawdź czas oświetlenia dla wybranego dnia</h2>
+        
+        <form id="golden-calc-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem;">
+          <div>
+            <label for="gold-region" style="display:block; margin-bottom:0.5rem; font-weight:700;">Region / Miasto w Polsce:</label>
+            <select id="gold-region" class="calc-select" style="width:100%;">
+              <option value="52.23,21.01" selected>Warszawa / Centrum (52.2°N, 21.0°E)</option>
+              <option value="50.06,19.94">Kraków / Południe (50.1°N, 19.9°E)</option>
+              <option value="54.35,18.65">Gdańsk / Północ (54.4°N, 18.7°E)</option>
+              <option value="51.11,17.03">Wrocław / Zachód (51.1°N, 17.0°E)</option>
+              <option value="53.13,23.16">Białystok / Wschód (53.1°N, 23.2°E)</option>
+              <option value="49.30,19.96">Zakopane / Tatry (49.3°N, 20.0°E)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="gold-date" style="display:block; margin-bottom:0.5rem; font-weight:700;">Data sesji zdjęciowej:</label>
+            <input type="date" id="gold-date" class="calc-input" style="width:100%;">
+          </div>
+        </form>
+
+        <div id="golden-result-card" style="margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(6, 16, 29, 0.85); border: 2px solid #ffd166; text-align: center;">
+          <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim);">Harmonogram oświetlenia słonecznego</div>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+            <div style="padding:1rem; border-radius:12px; background:rgba(255,209,102,0.1); border:1px solid #ffd166;">
+              <div style="font-size:1.5rem;">🌅</div>
+              <div style="font-weight:700; color:#ffd166; margin:0.25rem 0;">Poranna Złota Godzina</div>
+              <div id="gold-morn-time" style="font-size:1.4rem; font-weight:900; color:var(--text);">05:40 – 06:30</div>
+            </div>
+
+            <div style="padding:1rem; border-radius:12px; background:rgba(255,209,102,0.1); border:1px solid #ffd166;">
+              <div style="font-size:1.5rem;">🌇</div>
+              <div style="font-weight:700; color:#ffd166; margin:0.25rem 0;">Wieczorna Złota Godzina</div>
+              <div id="gold-eve-time" style="font-size:1.4rem; font-weight:900; color:var(--text);">18:50 – 19:40</div>
+            </div>
+
+            <div style="padding:1rem; border-radius:12px; background:rgba(56,213,255,0.1); border:1px solid #38d5ff;">
+              <div style="font-size:1.5rem;">🌃</div>
+              <div style="font-weight:700; color:#38d5ff; margin:0.25rem 0;">Błękitna Godzina (Wieczór)</div>
+              <div id="blue-eve-time" style="font-size:1.4rem; font-weight:900; color:var(--text);">19:40 – 20:10</div>
+            </div>
+
+            <div style="padding:1rem; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border);">
+              <div style="font-size:1.5rem;">☀️</div>
+              <div style="font-weight:700; color:var(--accent); margin:0.25rem 0;">Wschód / Zachód Słońca</div>
+              <div id="sun-events-time" style="font-size:1.3rem; font-weight:900; color:var(--text);">06:05 / 19:15</div>
+            </div>
+          </div>
+
+          <p id="gold-advice-text" style="margin: 0; color: var(--text);">Światło w tych godzinach charakteryzuje się niskim kontrastem i brakiem głębokich cieni pod oczami modeli.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Optyka atmosferyczna — Dlaczego złota godzina zachwyca barwami?</h2>
+        <p>W południe słońce znajduje się wysoko nad horyzontem, a jego promienie pokonują najkrótszą drogę przez atmosferę ziemską (tzw. masę powietrza \(AM \approx 1\)). Światło jest ostre, białe, a cienie krótkie i twarde.</p>
+
+        <h3>1. Rozpraszanie Rayleigha i zjawisko poczerwienienia</h3>
+        <p>Gdy słońce zbliża się do linii horyzontu (kąt od -4° do +6°), promienie słoneczne muszą pokonać nawet 10-krotnie grubszą warstwę powietrza i aerozoli. Zgodnie z prawem <strong>rozpraszania Rayleigha</strong>, cząsteczki gazów atmosferycznych rozpraszają fale świetlne z intensywnością odwrotnie proporcjonalną do czwartej potęgi długości fali:</p>
+
+        <div style="margin: 1.5rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ I_{rozproszone} \propto \frac{1}{\lambda^4} \]
+        </div>
+
+        <p>Krótkie fale świetlne (barwa niebieska i fioletowa) zostają niemal całkowicie rozproszone na boki w trakcie długiej drogi przez atmosferę. Do oka obserwatora i obiektywu aparatu docierają bezpośrednio fale najdłuższe — barwa żółta, pomarańczowa i głęboka czerwień. Daje to unikalną temperaturę barwową światła na poziomie <strong>3000–3500 Kelvinów</strong> (w porównaniu do 5500 K w pełnym słońcu).</p>
+
+        <h3>2. Błękitna godzina i warstwa ozonowa (Rozpraszanie Chappuis)</h3>
+        <p>Podczas błękitnej godziny słońce znajduje się już pod horyzontem (od -4° do -8°). Wtedy światło słoneczne oświetla jedynie najwyższe warstwy stratosfery. W tej strefie cząsteczki <strong>ozonu (\(O_3\))</strong> pochłaniają światło żółte i pomarańczowe (pasmo absorpcji Chappuis), przepuszczając jedynie głęboki, chłodny błękit. Dzięki temu niebo uzyskuje intensywną szafirową tonację, tworząc zjawiskowy kontrast z ciepłymi światłami latarni miejskich.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Porady fotograficzne na złotą i błękitną godzinę</h2>
+        <ul>
+          <li><strong>Bądź na miejscu 30 minut wcześniej:</strong> Złota godzina mija błyskawicznie (często trwa realnie zaledwie 25–40 minut). Przygotuj kadr, statyw i kompozycję przed nadejściem optymalnego światła.</li>
+          <li><strong>Fotografuj pod światło (Backlighting):</strong> Wykorzystaj słońce nisko nad horyzontem, aby stworzyć efekt świetlistej aureoli wokół włosów modela (rim light) lub zarysuj sylwetki na tle płonącego nieba.</li>
+          <li><strong>Zdejmij filtr polaryzacyjny:</strong> Podczas złotej godziny światło jest już silnie spolaryzowane atmosferycznie. Filtr polaryzacyjny może spowodować nienaturalne, ciemne plamy na niebie.</li>
+          <li><strong>Używaj statywu w błękitnej godzinie:</strong> Spadek natężenia światła wymaga czasów naświetlania rzędu 5–30 sekund przy niskim ISO (100–200), aby uniknąć szumów na matrycy.</li>
+        </ul>
+      </div>
+    </section>
+  
+    <section class="section">
+      <div class="container content-card">
+        <h2>Fizyka rozpraszania Rayleigha a temperatura barwowa światła słonecznego</h2>
+        <p>Niezwykła magia wizualna złotej i błękitnej godziny wynika bezpośrednio z praw optyki falowej i zjawiska <strong>rozpraszania Rayleigha</strong> na molekułach gazów atmosferycznych (azocie i tlenie). Zgodnie z formułą lorda Rayleigha intensywność rozpraszania jest odwrotnie proporcjonalna do czwartej potęgi długości fali światła (I proporcjonalne do 1/lambda^4):</p>
+
+        <p>Fale krótkie (niebieskie i fioletowe, ok. 400–450 nm) ulegają w atmosferze rozproszeniu niemal 10-krotnie silniej niż fale długie (czerwone i pomarańczowe, ok. 650–700 nm). W ciągu dnia, gdy słońce świeci wysoko, światło pokonuje cienką warstwę atmosfery, a rozproszone fale błękitne docierają do naszych oczu ze wszystkich stron, nadając niebu lazurowy kolor.</p>
+
+        <p>Gdy tarcza słoneczna znajduje się nisko nad horyzontem, promienie muszą przebyć w gęstych warstwach troposfery drogę <strong>od 10 do nawet 30 razy dłuższą</strong> niż w zenicie. Praktycznie całe spektrum barwy niebieskiej zostaje po drodze rozproszone i usunięte z bezpośredniej wiązki, a do obiektywu docierają wyłącznie ciepłe, miękkie odcienie złota, miedzi i głębokiej czerwieni o temperaturze barwowej rzędu 3000–3500 Kelwinów.</p>
+
+        <h3>Rola aerozoli i wilgotności powietrza w jakości kadru</h3>
+        <p>Czystość atmosfery ma kluczowe znaczenie dla fotografów. W dniach o niskiej wilgotności i braku smogu barwy zachodzącego słońca są ostre i intensywne. Z kolei w warunkach wysokiej wilgotności (blisko punktu rosy) lub po przejściu pyłu saharyjskiego cząstki aerozoli wywołują tzw. <strong>rozpraszanie Mie</strong>, tworząc malarską, mleczną poświatę i pastelowe rozmycie tła, cenione szczególnie w portretach plenerowych.</p>
+
+        <h2>Najczęściej zadawane pytania o złotą godzinę (FAQ)</h2>
+        <div class="faq-item" style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Dlaczego w Polsce złota godzina trwa dłużej zimą niż latem?</h3>
+          <p>Długość trwania złotej godziny zależy od kąta, pod jakim słońce zbliża się do linii horyzontu. W umiarkowanych szerokościach geograficznych zimą słońce wędruje bardzo płasko nad horyzontem, przez co kąt elewacji od +6° do -4° pokonuje znacznie wolniej niż w czerwcu, gdy zachodzi pod bardziej stromym kątem. Zimą spektakularne złote światło może trwać nawet ponad 80–90 minut.</p>
+        </div>
+        <div class="faq-item">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Kiedy dokładnie zaczyna się błękitna godzina?</h3>
+          <p>Błękitna godzina (Blue Hour) rozpoczyna się w momencie, gdy środek tarczy słońca schowa się pod horyzont (kąt od -4° do -6° poniżej horyzontu). Niebo przybiera wówczas głęboki kobaltowy odcień dzięki obecności ozonu w stratosferze, który pochłania światło żółte i pomarańczowe (tzw. absorpcja Chappuis).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/astronomia/">Astronomia</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const regionSelect = document.getElementById('gold-region');
+    const dateInput = document.getElementById('gold-date');
+
+    const mornEl = document.getElementById('gold-morn-time');
+    const eveEl = document.getElementById('gold-eve-time');
+    const blueEl = document.getElementById('blue-eve-time');
+    const sunEventsEl = document.getElementById('sun-events-time');
+
+    // Set today as default date
+    const today = new Date();
+    dateInput.value = today.toISOString().split('T')[0];
+
+    function calculateSunTimes() {
+      const [latStr, lonStr] = regionSelect.value.split(',');
+      const lat = parseFloat(latStr);
+      const lon = parseFloat(lonStr);
+      const dateVal = new Date(dateInput.value || today);
+
+      const dayOfYear = Math.floor((dateVal - new Date(dateVal.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+
+      // Solar declination approximation
+      const decl = 23.45 * Math.sin((360 / 365) * (dayOfYear - 81) * (Math.PI / 180));
+      const latRad = lat * (Math.PI / 180);
+      const declRad = decl * (Math.PI / 180);
+
+      function getHourAngle(elevationDeg) {
+        const altRad = elevationDeg * (Math.PI / 180);
+        const cosH = (Math.sin(altRad) - Math.sin(latRad) * Math.sin(declRad)) / (Math.cos(latRad) * Math.cos(declRad));
+        if (cosH > 1) return null; // Sun never reaches
+        if (cosH < -1) return null; // Sun never sets
+        return Math.acos(cosH) * (180 / Math.PI);
+      }
+
+      // Solar noon in UTC ~ 12:00 - (lon / 15) hours + equation of time
+      // For Poland (CET/CEST), timezone offset is +1 or +2
+      const isCEST = (dateVal.getMonth() >= 2 && dateVal.getMonth() <= 9);
+      const tzOffset = isCEST ? 2 : 1;
+      const solarNoonHours = 12 - (lon / 15.0) + tzOffset;
+
+      const haHorizon = getHourAngle(-0.833) || 90; // Sunrise/sunset
+      const haGoldHigh = getHourAngle(6.0) || 85;   // 6 deg above
+      const haGoldLow = getHourAngle(-4.0) || 95;   // 4 deg below
+      const haBlueEnd = getHourAngle(-6.0) || 98;   // 6 deg below
+
+      function toTimeString(hoursDec) {
+        let h = Math.floor(hoursDec) % 24;
+        let m = Math.round((hoursDec - Math.floor(hoursDec)) * 60);
+        if (m === 60) { h = (h + 1) % 24; m = 0; }
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      const sunrise = solarNoonHours - (haHorizon / 15.0);
+      const sunset = solarNoonHours + (haHorizon / 15.0);
+
+      const mornGoldStart = solarNoonHours - (haGoldLow / 15.0);
+      const mornGoldEnd = solarNoonHours - (haGoldHigh / 15.0);
+
+      const eveGoldStart = solarNoonHours + (haGoldHigh / 15.0);
+      const eveGoldEnd = solarNoonHours + (haGoldLow / 15.0);
+      const eveBlueEnd = solarNoonHours + (haBlueEnd / 15.0);
+
+      mornEl.textContent = `${toTimeString(mornGoldStart)} – ${toTimeString(mornGoldEnd)}`;
+      eveEl.textContent = `${toTimeString(eveGoldStart)} – ${toTimeString(eveGoldEnd)}`;
+      blueEl.textContent = `${toTimeString(eveGoldEnd)} – ${toTimeString(eveBlueEnd)}`;
+      sunEventsEl.textContent = `${toTimeString(sunrise)} / ${toTimeString(sunset)}`;
+    }
+
+    regionSelect.addEventListener('change', calculateSunTimes);
+    dateInput.addEventListener('input', calculateSunTimes);
+
+    calculateSunTimes();
+  </script>
+  <script src="/script.js"></script>
+</body>
+</html>

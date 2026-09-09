@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kalkulatory pogodowe i synoptyczne online | MeteoLive</title>
-  <meta name="description" content="Interaktywne kalkulatory meteorologiczne: oblicz odległość od burzy, temperaturę odczuwalną, bezpieczny czas opalania (UV) oraz sprawdź swoją wiedzę w quizie.">
+  <title>Kalkulatory pogodowe i synoptyczne online — 11 narzędzi | MeteoLive</title>
+  <meta name="description" content="Zbiór 11 interaktywnych kalkulatorów meteorologicznych: odległość od burzy, temperatura odczuwalna, punkt rosy, podstawa chmur LCL, profil n.p.m., skala Beauforta, ciśnienie QNH, okno opryskowe i złota godzina.">
   <link rel="canonical" href="https://meteolive.pl/kalkulatory/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kalkulatory pogodowe i synoptyczne online | MeteoLive">
-  <meta property="og:description" content="Oblicz parametry atmosferyczne za pomocą interaktywnych narzędzi synoptycznych online.">
+  <meta property="og:description" content="Oblicz parametry atmosferyczne za pomocą 11 interaktywnych narzędzi synoptycznych online.">
   <meta property="og:url" content="https://meteolive.pl/kalkulatory/">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -45,10 +45,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Jakie kalkulatory pogodowe są dostępne w MeteoLive?",
+          "name": "Jakie kalkulatory pogodowe są dostępne w serwisie MeteoLive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "W dziale kalkulatorów udostępniamy trzy interaktywne narzędzia: kalkulator odległości od pioruna (stoper burzowy), kalkulator temperatury odczuwalnej (dla wskaźników Wind Chill i Humidex) oraz kalkulator bezpiecznego opalania z asystentem szacowania indeksu UV i lokalną wyszukiwarką miast."
+            "text": "MeteoLive udostępnia 11 specjalistycznych kalkulatorów synoptycznych podzielonych na 4 kategorie: Termodynamika (punkt rosy, temperatura odczuwalna, bezpieczne opalanie), Góry i Lotnictwo (pułap chmur LCL, profil n.p.m., złota godzina), Wiatr i Ciśnienie (skala Beauforta, parcie wiatru, ciśnienie QNH) oraz Agrometeo (okno opryskowe, ryzyko przymrozków) wraz z quizem burzowym."
           }
         },
         {
@@ -56,7 +56,7 @@
           "name": "Czy kalkulatory pogodowe MeteoLive bazują na oficjalnych wzorach fizycznych?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak, wszystkie obliczenia opierają się na standardowych wzorach meteorologicznych i fizycznych, takich jak wzór na prędkość dźwięku w zależności od temperatury, północnoamerykański model wskaźnika Wind Chill oraz kanadyjski indeks odczuwalności wilgotności Humidex."
+            "text": "Tak, wszystkie obliczenia opierają się na standardowych wzorach meteorologicznych i fizycznych WMO, takich jak wzór Magnusa-Tetensa na punkt rosy, wzór Henniga na wysokość LCL, równanie redukcji barometrycznej Laplace'a oraz model Wind Chill NOAA."
           }
         }
       ]
@@ -68,7 +68,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
-      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/poradniki/">Poradniki</a></nav>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/jakosc-powietrza/">Jakość powietrza</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
     </div>
   </header>
 
@@ -76,29 +76,30 @@
     <section class="hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><span>Kalkulatory</span></nav>
-        <span class="eyebrow"><span class="pulse"></span> Interaktywna fizyka atmosfery</span>
-        <h1>Kalkulatory pogodowe.</h1>
-        <p class="lead">Zrozum zjawiska pogodowe dzięki matematycznym obliczeniom. Skorzystaj z naszych interaktywnych narzędzi synoptycznych, aby obliczyć odległość od burzy, temperaturę odczuwalną, bezpieczny czas opalania lub sprawdzić swoją wiedzę w quizie przetrwania.</p>
+        <span class="eyebrow"><span class="pulse"></span> Interaktywna fizyka atmosfery — 11 narzędzi</span>
+        <h1>Kalkulatory meteorologiczne online.</h1>
+        <p class="lead">Zrozum zjawiska pogodowe dzięki ścisłym równaniom fizyki atmosfery. Skorzystaj z naszych interaktywnych narzędzi do analizy punktu rosy, pułapu chmur, naporu wiatru, profilu górskiego n.p.m. oraz bezpieczeństwa prac polowych i plenerowych.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
+        <h2 style="margin-bottom: 1.5rem;">1. Termodynamika i Odczucie Cieplne</h2>
         <div class="grid">
-          <a class="card" href="/kalkulatory/odleglosc-od-burzy/">
+          <a class="card" href="/kalkulatory/punkt-rosy/">
             <div>
-              <div class="icon">⚡</div>
-              <h3>Kalkulator odległości od pioruna</h3>
-              <p>Uruchom stoper w momencie błysku i zatrzymaj go, gdy usłyszysz grzmot. Oblicz odległość frontu burzowego od Twojej pozycji.</p>
+              <div class="icon">💧</div>
+              <h3>Kalkulator punktu rosy (Dew Point)</h3>
+              <p>Wzór Magnusa-Tetensa: oblicz dokładną temperaturę nasycenia pary wodnej oraz wskaźnik parności i ryzyka mgły.</p>
             </div>
-            <span class="card-link">Uruchom stoper →</span>
+            <span class="card-link">Oblicz punkt rosy →</span>
           </a>
 
           <a class="card" href="/kalkulatory/temperatura-odczuwalna/">
             <div>
               <div class="icon">🌡️</div>
-              <h3>Kalkulator temperatury odczuwalnej</h3>
-              <p>Oblicz wskaźnik Wind Chill (czynnik chłodzący wiatru) w chłodne dni oraz indeks Humidex dla upalnych i wilgotnych dni.</p>
+              <h3>Temperatura odczuwalna (Wind Chill &amp; Humidex)</h3>
+              <p>Oblicz wskaźnik chłodzenia wiatrem w mroźne dni oraz kanadyjski indeks duchoty Humidex w upale.</p>
             </div>
             <span class="card-link">Oblicz temperaturę →</span>
           </a>
@@ -106,81 +107,162 @@
           <a class="card" href="/kalkulatory/bezpieczne-opalanie/">
             <div>
               <div class="icon">☀️</div>
-              <h3>Kalkulator bezpiecznego opalania</h3>
-              <p>Sprawdź bezpieczny czas ekspozycji skóry na słońce w oparciu o Indeks UV, fototyp skóry i zastosowany filtr przeciwsłoneczny SPF.</p>
+              <h3>Kalkulator bezpiecznego opalania i UV</h3>
+              <p>Dopasuj bezpieczny czas ekspozycji skóry na słońce do Indeksu UV, fototypu Fitzpatricka i filtra SPF.</p>
             </div>
             <span class="card-link">Sprawdź bezpieczny czas →</span>
+          </a>
+        </div>
+
+        <h2 style="margin: 3rem 0 1.5rem;">2. Góry, Lotnictwo i Fotografia Plenerowa</h2>
+        <div class="grid">
+          <a class="card" href="/kalkulatory/podstawa-chmur/">
+            <div>
+              <div class="icon">☁️</div>
+              <h3>Wysokość podstawy chmur (LCL)</h3>
+              <p>Wzór Henniga: oblicz wysokość uformowania się podstawy chmur Cumulus dla dronów, paralotni i gór.</p>
+            </div>
+            <span class="card-link">Oblicz pułap chmur →</span>
+          </a>
+
+          <a class="card" href="/kalkulatory/temperatura-w-gorach/">
+            <div>
+              <div class="icon">🏔️</div>
+              <h3>Kalkulator profilu w górach (n.p.m.)</h3>
+              <p>Oblicz spadek temperatury i ciśnienia na szczycie górskim na podstawie pomiarów ze stacji w dolinie.</p>
+            </div>
+            <span class="card-link">Profil wysokościowy →</span>
+          </a>
+
+          <a class="card" href="/kalkulatory/zlota-godzina/">
+            <div>
+              <div class="icon">📸</div>
+              <h3>Kalkulator złotej i błękitnej godziny</h3>
+              <p>Wyznacz godziny idealnego miękkiego światła do zdjęć krajobrazowych i portretowych w Polsce.</p>
+            </div>
+            <span class="card-link">Złota godzina →</span>
+          </a>
+        </div>
+
+        <h2 style="margin: 3rem 0 1.5rem;">3. Wiatr, Ciśnienie i Agrometeorologia</h2>
+        <div class="grid">
+          <a class="card" href="/kalkulatory/skala-beauforta/">
+            <div>
+              <div class="icon">💨</div>
+              <h3>Przelicznik skali Beauforta i parcia wiatru</h3>
+              <p>Przelicz km/h, m/s, węzły na stopnie Beauforta i oblicz fizyczny napór wiatru na m² dachu lub ściany.</p>
+            </div>
+            <span class="card-link">Przelicznik wiatru →</span>
+          </a>
+
+          <a class="card" href="/kalkulatory/cisnienie-barometryczne/">
+            <div>
+              <div class="icon">🧭</div>
+              <h3>Ciśnienie zredukowane do poziomu morza (QNH)</h3>
+              <p>Przelicz rzeczywiste ciśnienie stacyjne na znormalizowane ciśnienie wg wzoru barometrycznego.</p>
+            </div>
+            <span class="card-link">Kalibracja barometru →</span>
+          </a>
+
+          <a class="card" href="/kalkulatory/okno-opryskowe/">
+            <div>
+              <div class="icon">🚜</div>
+              <h3>Kalkulator okna opryskowego dla rolników</h3>
+              <p>Oceń temperaturę, prędkość wiatru, wilgotność i czas do deszczu przed wyjazdem opryskiwaczem.</p>
+            </div>
+            <span class="card-link">Sprawdź okno opryskowe →</span>
+          </a>
+
+          <a class="card" href="/kalkulatory/ryzyko-przymrozku/">
+            <div>
+              <div class="icon">❄️</div>
+              <h3>Kalkulator ryzyka przymrozków nocnych</h3>
+              <p>Szacowanie prawdopodobieństwa przymrozku przy gruncie na bazie wieczornych pomiarów i punktu rosy.</p>
+            </div>
+            <span class="card-link">Prognoza przymrozku →</span>
+          </a>
+        </div>
+
+        <h2 style="margin: 3rem 0 1.5rem;">4. Burze i Bezpieczeństwo</h2>
+        <div class="grid">
+          <a class="card" href="/kalkulatory/odleglosc-od-burzy/">
+            <div>
+              <div class="icon">⚡</div>
+              <h3>Kalkulator odległości od pioruna</h3>
+              <p>Stoper burzowy oparty na prędkości rozchodzenia się dźwięku w powietrzu o określonej temperaturze.</p>
+            </div>
+            <span class="card-link">Uruchom stoper →</span>
+          </a>
+
+          <a class="card" href="/kalkulatory/quiz-burzowy/">
+            <div>
+              <div class="icon">🎓</div>
+              <h3>Quiz wiedzy i generator certyfikatów</h3>
+              <p>10 pytań sytuacyjnych o przetrwaniu burzy i nawałnicy z generatorem certyfikatu PNG.</p>
+            </div>
+            <span class="card-link">Rozpocznij quiz →</span>
           </a>
         </div>
       </div>
     </section>
 
     <section class="section section-light">
-      <div class="container">
-        <div class="grid" style="grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;">
-          <div class="content-card">
-            <h2>Grywalizacja i edukacja: Czy potrafisz przetrwać burzę?</h2>
-            <p>Pogoda bywa fascynująca, ale potrafi też być śmiertelnie niebezpieczna. Czy wiesz, jak prawidłowo zareagować, gdy burza zaskoczy Cię na otwartej przestrzeni, w lesie lub w samochodzie? Czy znasz zasady bezpiecznego zachowania podczas wichury lub fali upałów?</p>
-            <p>Przygotowaliśmy dla Ciebie interaktywny quiz edukacyjny, który weryfikuje Twoją wiedzę z zakresu bezpieczeństwa pogodowego. Rozwiąż 10 praktycznych pytań, poznaj fizyczne podstawy zjawisk i zdobądź odznakę bezpieczeństwa pogodowego, którą możesz podzielić się ze znajomymi.</p>
-            <div class="actions">
-              <a class="btn primary" href="/kalkulatory/quiz-burzowy/">Rozpocznij quiz →</a>
-            </div>
-          </div>
-          <div class="content-card" style="text-align: center;">
-            <div style="font-size: 5rem; margin-bottom: 12px;">✏️</div>
-            <h3>Test Wiedzy Pogodowej</h3>
-            <p>Odpowiedz na 10 pytań sytuacyjnych i sprawdź, czy jesteś bezpieczny podczas załamania aury.</p>
-            <span class="badge" style="display: inline-block; margin-top: 10px;">Średni czas: 3 minuty</span>
-          </div>
+      <div class="container content-card">
+        <h2>Fizyczne podstawy modeli numerycznych stosowanych w kalkulatorach</h2>
+        <p>Wszystkie kalkulatory w serwisie MeteoLive.pl opierają się na kanonicznych prawach fizyki atmosfery, termodynamiki gazów doskonałych oraz aerodynamiki. Zjawiska pogodowe nie są przypadkowymi anomaliami, lecz bezpośrednią manifestacją bilansu radiacyjnego Ziemi, praw zachowania pędu, masy i energii (równania Naviera-Stokesa dla płynów geofizycznych).</p>
+
+        <h3>Równowaga hydrostatyczna i równanie stanu gazu</h3>
+        <p>Atmosfera ziemska znajduje się w stanie quasi-równowagi hydrostatycznej, w której skierowana w dół siła grawitacji jest równoważona przez pionowy gradient ciśnienia:</p>
+
+        <div style="margin: 1.5rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ \frac{\partial p}{\partial z} = -\rho \cdot g = -\frac{p \cdot g}{R_d \cdot T_v} \]
         </div>
+
+        <p>Połączenie równania hydrostatyki z równaniem stanu Clapeyrona (\(p = \rho R_d T\)) pozwala na analityczne wyprowadzenie profilu ciśnienia zredukowanego w kalkulatorze barometrycznym oraz zrozumienie rozprężania adiabatycznego w kalkulatorach pułapu chmur LCL i gradientu termicznego w górach.</p>
       </div>
     </section>
-
+  
     <section class="section">
       <div class="container content-card">
-        <h2>Fizyka i matematyka ukryta w zjawiskach pogodowych</h2>
-        <p>Wszystkie kalkulatory pogodowe w serwisie MeteoLive.pl opierają się na precyzyjnych prawach fizyki i zależnościach termodynamicznych. Poniżej przedstawiamy naukowe omówienie kluczowych pojęć leżących u podstaw naszych narzędzi:</p>
-        
-        <h3>Prędkość dźwięku w zależności od temperatury</h3>
-        <p>W kalkulatorze odległości od burzy odległość wyliczana jest na podstawie czasu, jaki potrzebuje fala dźwiękowa na dotarcie od pioruna do obserwatora. Ponieważ prędkość światła wynosi w przybliżeniu \(3 \cdot 10^8\text{ m/s}\), błysk widzimy natychmiastowo. Dźwięk (fala akustyczna) porusza się znacznie wolniej, a jego prędkość (\(v_s\)) nie jest stała – zależy od temperatury ośrodka (powietrza):</p>
-        
-        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
-          \[ v_s \approx 331.3 + 0.606 \cdot T \]
+        <h2>Praktyczne zastosowanie obliczeń meteorologicznych w gospodarce i życiu codziennym</h2>
+        <p>Współczesna meteorologia stosowana przenika niemal każdą gałąź gospodarki i aktywności człowieka. Choć modele synoptyczne i prognozy globalne podają wartości uśrednione dla całych regionów lub siatek o rozdzielczości kilku kilometrów, to <strong>mikroklimat lokalny</strong> oraz specyficzne warunki fizyczne w danym punkcie terenu decydują o bezpieczeństwie i efektywności ekonomicznej podejmowanych działań.</p>
+
+        <h3>1. Rolnictwo precyzyjne i ochrona upraw</h3>
+        <p>Precyzyjne wyliczenie okna zabiegowego, uwzględniające nie tylko prędkość wiatru na wysokości 2 metrów, ale także wilgotność względną powietrza i punkt rosy, zapobiega stratom finansowym wynikającym ze znoszenia cieczy roboczej (tzw. drift) oraz parowania kropel. Podobnie nocne modele przymrozkowe pozwalają sadownikom na uruchomienie systemów zraszania antyprzymrozkowego lub nagrzewnic dokładnie w krytycznym momencie spadku temperatury poniżej progu letalnego dla pąków kwiatowych.</p>
+
+        <h3>2. Bezpieczeństwo w turystyce wysokogórskiej</h3>
+        <p>Wielu turystów wyrusza na szlaki w Tatrach czy Karkonoszach sugerując się prognozą pogody ze stacji zlokalizowanych w Zakopanem (ok. 850 m n.p.m.) lub Karpaczu (ok. 600 m n.p.m.). Znajomość wilgotnoadiabatycznego gradientu temperatur oraz spadek ciśnienia barometrycznego pozwala oszacować, że na Rysach lub Śnieżce temperatura będzie niższa o 10–14°C, a wiatr zwielokrotni odczucie chłodu poprzez wskaźnik Wind Chill. Kalkulator profilu górskiego eliminuje ryzyko hipotermii i nieodpowiedniego doboru ekwipunku.</p>
+
+        <h3>3. Lotnictwo General Aviation, drony i sporty lotnicze</h3>
+        <p>Piloci szybowcowi, motoparalotniarze oraz certyfikowani operatorzy bezzałogowych statków powietrznych (UAV) muszą nieustannie monitorować poziom kondensacji konwekcyjnej (LCL) oraz ciśnienie zredukowane QNH. Znajomość wysokości podstawy chmur Cumulus decyduje o możliwości wykonania lotu z widocznością ziemi (minima VFR) i pozwala przewidzieć siłę oraz zasięg pionowych kominów termicznych.</p>
+
+        <h3>4. Budownictwo, BHP i prace na wysokościach</h3>
+        <p>Przelicznik siły naporu wiatru w oparciu o skalę Beauforta oraz wzór ciśnienia dynamicznego (q = 1/2 * rho * v^2) stanowi podstawowe narzędzie inżynierów i kierowników budów przy podejmowaniu decyzji o wstrzymaniu pracy dźwigów wieżowych, zabezpieczeniu rusztowań czy montażu płyt warstwowych na halach wielkopowierzchniowych.</p>
+
+        <h2>Najczęściej zadawane pytania o obliczenia pogodowe (FAQ)</h2>
+        <div class="faq-item" style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Dlaczego barometr domowy pokazuje inną wartość niż stacja w telewizji?</h3>
+          <p>Stacje meteorologiczne i serwisy informacyjne zawsze podają ciśnienie <em>zredukowane do poziomu morza (QNH)</em>, aby umożliwić porównywanie układów barycznych (wyżów i niżów) na mapach synoptycznych niezależnie od ukształtowania terenu. Domowy barometr wskazuje ciśnienie bezwzględne (stacyjne QFE), które w miejscowości położonej np. na wysokości 300 m n.p.m. jest naturalnie niższe o około 36 hPa.</p>
         </div>
-        
-        <p>Gdzie \(T\) oznacza temperaturę powietrza w stopniach Celsjusza. Przykładowo, przy temperaturze 15°C prędkość dźwięku wynosi około 340.4 m/s. Stąd wynika popularna zasada trzech sekund na kilometr (dźwięk pokonuje 1000 m w czasie około 2.94 sekundy).</p>
-
-        <h3>Czynnik chłodzący wiatru (Wind Chill Index)</h3>
-        <p>Temperatura odczuwalna w zimne dni jest silnie modyfikowana przez prędkość wiatru. Ludzki organizm wytwarza wokół skóry cienką, cieplejszą warstwę powietrza będącą naturalnym izolatorem. Silny wiatr zdmuchuje tę barierę termiczną, przyspieszając przewodzenie ciepła od ciała do otoczenia. Do obliczeń stosujemy wzór:</p>
-
-        <div style="margin: 2rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
-          \[ T_{WC} = 13.12 + 0.6215 \cdot T - 11.37 \cdot V^{0.16} + 0.3965 \cdot T \cdot V^{0.16} \]
+        <div class="faq-item" style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Co oznacza, że temperatura odczuwalna wynosi -15°C przy termometrze wskazującym 0°C?</h3>
+          <p>Termometr mierzy wyłącznie energię kinetyczną cząsteczek powietrza w cieniu. Ciało ludzkie nieustannie oddaje ciepło do otoczenia, tworząc wokół skóry cienką warstwę izolacyjną nagrzanego powietrza. Silny wiatr natychmiast zdmuchuje tę barierę, drastycznie przyspieszając utratę ciepła na drodze konwekcji. Kalkulator Wind Chill oblicza, w jakim tempie skóra wychładza się w warunkach wietrznych w porównaniu do powietrza nieruchomego.</p>
         </div>
-
-        <p>Gdzie \(T\) to temperatura powietrza (°C), a \(V\) to prędkość wiatru w km/h. Wzór ten jest powszechnie stosowany przez narodowe służby meteorologiczne na całym świecie i pozwala ocenić ryzyko hipotermii oraz odmrożeń tkanek u ludzi.</p>
-        
-        <h3>Wskaźnik wilgotności Humidex</h3>
-        <p>W gorące dni to nie wiatr, lecz wysoka wilgotność stanowi główne zagrożenie dla termoregulacji. Organizm ludzki chłodzi się poprzez parowanie potu z powierzchni skóry. Gdy wilgotność względna powietrza zbliża się do 100%, powietrze nie jest w stanie przyjąć więcej pary wodnej, co uniemożliwia efektywne parowanie potu. Odczuwamy wtedy dotkliwy, parny upał. Kanadyjski indeks *Humidex* szacuje to zjawisko, łącząc temperaturę z ciśnieniem pary wodnej. Wartości Humidex powyżej 30 jednostek oznaczają zauważalny dyskomfort, powyżej 40 — wysokie obciążenie organizmu i konieczność unikania wysiłku fizycznego, a powyżej 45 jednostek — bezpośrednie ryzyko udaru cieplnego i zagrożenie życia.</p>
-
-        <h3>Promieniowanie UV i indeks nasłonecznienia (UV Index)</h3>
-        <p>Indeks UV to międzynarodowa jednostka określająca natężenie promieniowania ultrafioletowego słońca docierającego do powierzchni Ziemi w określonym punkcie geograficznym. Skala ta jest otwarta od dołu (wartość 0) i z reguły sięga do wartości 11+ w warunkach ekstremalnego nasłonecznienia górskiego lub tropikalnego. W Polsce maksymalne wartości Indeksu UV rzadko przekraczają 9-10 w pełnym słońcu w czerwcu i lipcu. Promieniowanie UV dzieli się na pasmo UV-A (wnikające głęboko i niszczące kolagen) oraz UV-B (odpowiedzialne za oparzenia i stymulację syntezy witaminy D). Bezpieczny czas słońca zależy od fototypu skóry według Fitzpatricka (od bardzo jasnego fototypu I do ciemnego fototypu VI) oraz stosowania filtrów SPF (Sun Protection Factor). Nasz kalkulator bezpiecznego opalania pomaga dobrać SPF do Twojej karnacji i aktualnego poziomu promieniowania UV.</p>
-
-        <h3>Wpływ pogody na samopoczucie (Biometeo)</h3>
-        <p>Biometeorologia bada reakcje ludzkiego organizmu na dynamiczne zmiany ciśnienia atmosferycznego, przechodzenie frontów oraz wilgotność i temperaturę. Wzrost siły wiatru powyżej 8 m/s lub szybki spadek ciśnienia (przekraczający 1.5 hPa na 3 godziny) drażni receptory układu nerwowego, powodując bóle głowy, migreny, drażliwość, osłabienie i spadek koncentracji. Z kolei stabilny wyż z umiarkowanym wiatrem i niską wilgotnością stymuluje wydzielanie hormonów poprawiających samopoczucie i koncentrację. Informacje o biometeo prezentujemy bezpośrednio na podstronach miast w celu ułatwienia planowania dnia.</p>
-
-        <h3>Odpowiedzialność i interpretacja wyników</h3>
-        <p>Wszystkie kalkulacje dostarczane przez nasz portal są szacunkami matematycznymi i mają charakter wyłącznie edukacyjno-informacyjny. Choć bazują na oficjalnych fizycznych i medycznych wzorach opracowanych przez wiodące światowe organizacje naukowe (jak NOAA, EPA czy skala Fitzpatricka), rzeczywiste reakcje ludzkiego ciała zależą od wielu zmiennych osobniczych, takich jak ogólny stan zdrowia, nawodnienie czy indywidualna wrażliwość. W przypadku wystąpienia skrajnych zjawisk pogodowych (fal upałów przekraczających 35°C, silnych nawałnic burzowych z wyładowaniami czy wichur wiatrowych) należy bezwzględnie przedkładać oficjalne ostrzeżenia meteorologiczne, zalecenia IMGW-PIB oraz instrukcje Rządowego Centrum Bezpieczeństwa (RCB) ponad wskazania interaktywnych narzędzi online. Dbaj o bezpieczeństwo swoje i swoich najbliższych, a do wskazań kalkulatorów podchodź jako do przydatnej wskazówki fizycznej.</p>
+        <div class="faq-item">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Czy internetowy kalkulator burzowy jest dokładniejszy od radaru?</h3>
+          <p>Kalkulator odległości od pioruna działa lokalnie w czasie rzeczywistym na podstawie różnicy prędkości światła i dźwięku z konkretnego wyładowania. Radar opadów pokazuje natomiast strefy echa opadowego z opóźnieniem 5–10 minut. Kalkulator daje natychmiastową informację o bezpośrednim zagrożeniu w Twoim punkcie, natomiast radar pozwala prześledzić trajektorię przemieszczania się całej chmury Cumulonimbus.</p>
+        </div>
       </div>
     </section>
+
   </main>
 
   <footer class="footer">
     <div class="container footer-grid">
       <span>© <span data-year></span> MeteoLive</span>
-      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/najpopularniejsze-miasta-pogoda/">Najpopularniejsze miasta</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/radar-wiatru/">Radar wiatru</a> · <a href="/mapa-temperatury/">Mapa temperatury</a> · <a href="/ostrzezenia-pogodowe/">Ostrzeżenia pogodowe</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/radar-wiatru/">Radar wiatru</a> · <a href="/jakosc-powietrza/">Jakość powietrza</a> · <a href="/dla-rolnikow/">Dla rolników</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
     </div>
   </footer>
-
   <script src="/script.js"></script>
 </body>
 </html>

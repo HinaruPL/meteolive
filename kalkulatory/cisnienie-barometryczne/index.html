@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator ciśnienia zredukowanego (QNH) do poziomu morza | MeteoLive</title>
+  <meta name="description" content="Przelicz rzeczywiste ciśnienie bezwzględne ze stacji domowej na ciśnienie zredukowane do poziomu morza (QNH/QFF) wg wzoru barometrycznego. Skalibruj swój barometr.">
+  <link rel="canonical" href="https://meteolive.pl/kalkulatory/cisnienie-barometryczne/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kalkulator ciśnienia zredukowanego QNH | MeteoLive">
+  <meta property="og:description" content="Przelicz ciśnienie stacyjne na ciśnienie znormalizowane do poziomu morza. Kalibracja stacji meteo.">
+  <meta property="og:url" content="https://meteolive.pl/kalkulatory/cisnienie-barometryczne/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7645481846348914" crossorigin="anonymous"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://meteolive.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulatory",
+          "item": "https://meteolive.pl/kalkulatory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kalkulator ciśnienia barometrycznego",
+          "item": "https://meteolive.pl/kalkulatory/cisnienie-barometryczne/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym różni się ciśnienie bezwzględne od ciśnienia zredukowanego do poziomu morza?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ciśnienie bezwzględne (stacyjne — QFE) to rzeczywisty nacisk słupa powietrza mierzony przez czujnik w miejscu jego położenia (np. w Krakowie na 220 m n.p.m. wynosi ono ok. 985 hPa). Ciśnienie zredukowane do poziomu morza (QNH/QFF) to wartość przeliczona matematycznie tak, jakby stacja znajdowała się na poziomie morza (0 m n.p.m.), co pozwala na porównywanie ciśnienia między miastami na mapach synoptycznych."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co to jest tendencja baryczna?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tendencja baryczna to zmiana ciśnienia atmosferycznego w ciągu ostatnich 3 godzin. Szybki spadek ciśnienia (o ponad 2-3 hPa w ciągu 3h) jest pewnym zwiastunem zbliżania się głębokiego niżu, silnego wiatru i opadów deszczu."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a>
+      <nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/kalkulatory/">Kalkulatory</a><span>›</span><span>Ciśnienie zredukowane</span></nav>
+        <span class="eyebrow"><span class="pulse"></span> Kalibracja stacji pogody i barometria</span>
+        <h1>Kalkulator ciśnienia zredukowanego (QNH).</h1>
+        <p class="lead">Kupiłeś domową stację pogody i wskazuje ona inne ciśnienie niż w telewizji i radiu? Przelicz ciśnienie stacyjne na znormalizowane ciśnienie poziomu morza wg międzynarodowego wzoru barometrycznego.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Przelicznik ciśnienia stacyjnego na poziom morza</h2>
+        
+        <form id="baro-calc-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem;">
+          <div>
+            <label for="baro-p-stn" style="display:block; margin-bottom:0.5rem; font-weight:700;">Ciśnienie na stacji (hPa):</label>
+            <input type="number" id="baro-p-stn" class="calc-input" value="988" min="700" max="1080" step="0.5" style="width:100%;">
+            <small style="color:var(--text-dim); display:block; margin-top:4px;">Odczyt z niekalibrowanego czujnika</small>
+          </div>
+
+          <div>
+            <label for="baro-altitude" style="display:block; margin-bottom:0.5rem; font-weight:700;">Wysokość stacji (m n.p.m.):</label>
+            <input type="number" id="baro-altitude" class="calc-input" value="215" min="-50" max="3000" step="5" style="width:100%;">
+            <small style="color:var(--text-dim); display:block; margin-top:4px;">Wysokość Twojego domu nad poziomem morza</small>
+          </div>
+
+          <div>
+            <label for="baro-temp" style="display:block; margin-bottom:0.5rem; font-weight:700;">Temperatura zewnętrzna (°C):</label>
+            <input type="number" id="baro-temp" class="calc-input" value="15.0" min="-30" max="45" step="0.5" style="width:100%;">
+          </div>
+        </form>
+
+        <div id="baro-result-card" style="margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(6, 16, 29, 0.85); border: 2px solid #38d5ff; text-align: center;">
+          <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim);">Ciśnienie zredukowane do poziomu morza (QFF / QNH)</div>
+          <div id="baro-res-qnh" style="font-size: 2.8rem; font-weight: 900; color: #38d5ff; margin: 0.5rem 0;">1013.2 hPa</div>
+          <div style="color:var(--accent); font-weight:700; margin-bottom:0.5rem;" id="baro-delta-text">Korekta wysokościowa: +25.2 hPa</div>
+          <p id="baro-info-text" style="margin: 0; color: var(--text);">Taką wartość wpisz w ustawieniach swojej stacji pogody jako ciśnienie względne (Relative Pressure), aby odpowiadała ona oficjalnym mapom synoptycznym.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container content-card">
+        <h2>Fizyka wzoru barometrycznego — Dlaczego redukcja ciśnienia jest konieczna?</h2>
+        <p>Cząsteczki powietrza mają swoją masę. Słup powietrza o podstawie 1 metra kwadratowego rozciągający się od powierzchni morza aż po kres atmosfery waży około 10 300 kilogramów, co wywiera nacisk około 1013 hektopaskali. Jeżeli stacja meteorologiczna znajduje się na wzniesieniu (np. w Krakowie na 220 m n.p.m. czy w Zakopanem na 850 m n.p.m.), słup powietrza nad nią jest krótszy, a zmierzone ciśnienie naturalnie niższe.</p>
+
+        <p>Gdyby na mapach pogody nanoszono ciśnienie surowe, mapa pokazywałaby wyłącznie ukształtowanie terenu (góry jako wieczne głębokie niże baryczne). Aby synoptycy mogli śledzić rzeczywiste układy baryczne (niże i wyże), stosuje się redukcję barometryczną Laplace'a-Babina:</p>
+
+        <div style="margin: 1.5rem 0; text-align: center; font-size: 1.25rem; overflow-x: auto; padding: 1rem; background: var(--bg-soft); border-radius: 8px;">
+          \[ P_0 = P \cdot \exp\left( \frac{g \cdot h}{R_d \cdot (T_v + \frac{a \cdot h}{2})} \right) \]
+        </div>
+
+        <p>Gdzie poszczególne parametry oznaczają:</p>
+        <ul style="list-style-type: none; padding-left: 0;">
+          <li><strong>\(P\)</strong> — zmierzone ciśnienie stacyjne (hPa)</li>
+          <li><strong>\(h\)</strong> — wysokość barometru nad poziomem morza (m)</li>
+          <li><strong>\(g = 9.80665 \text{ m/s}^2\)</strong> — standardowe przyspieszenie ziemskie</li>
+          <li><strong>\(R_d = 287.05 \text{ J/(kg}\cdot\text{K)}\)</strong> — indywidualna stała gazowa dla suchego powietrza</li>
+          <li><strong>\(T_v\)</strong> — wirtualna temperatura powietrza w kelwinach (\(T + 273.15\))</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Wpływ ciśnienia na organizm człowieka (Biometeorologia)</h2>
+        <p>Układ krążenia człowieka jest przystosowany do stabilnego ciśnienia atmosferycznego. Nagłe wahania ciśnienia wywołują szereg dolegliwości u osób wrażliwych na zmiany pogody (biometeopatów):</p>
+        <ul>
+          <li><strong>Gwałtowny spadek ciśnienia (przejście niżu):</strong> Rozszerzenie naczyń krwionośnych, spadek ciśnienia tętniczego krwi, senność, migreny, bóle głowy, spadek koncentracji i wydłużenie czasu reakcji u kierowców.</li>
+          <li><strong>Wysoki, stabilny wyż (&gt; 1030 hPa):</strong> Zwiększenie lepkości krwi, wzrost ciśnienia tętniczego, bezsenność, uczucie rozdrażnienia oraz nasilenie objawów u osób z chorobą wieńcową.</li>
+        </ul>
+      </div>
+    </section>
+  
+    <section class="section">
+      <div class="container content-card">
+        <h2>Standardy ciśnienia w meteorologii i lotnictwie: QFE, QNH oraz QNE</h2>
+        <p>W meteorologii synoptycznej i nawigacji lotniczej posługiwanie się pojęciem „ciśnienia” wymaga ścisłego zdefiniowania powierzchni odniesienia. Wyróżnia się trzy kluczowe nastawy baryczne w kodzie Q:</p>
+
+        <div class="two-col" style="margin-top: 1.5rem;">
+          <div class="content-card" style="margin-bottom:0;">
+            <h3>🧭 QFE (Ciśnienie stacyjne / lotniskowe)</h3>
+            <p>Rzeczywiste ciśnienie atmosferyczne zmierzone na poziomie płyty konkretnego lotniska lub stacji meteo. Gdy pilot ustawi na wysokościomierzu samolotu wartość QFE, przyrząd na pasie startowym wskaże dokładnie 0 metrów (wysokość względną nad lotniskiem AGL).</p>
+          </div>
+          <div class="content-card" style="margin-bottom:0;">
+            <h3>🌊 QNH (Ciśnienie zredukowane wg ISA)</h3>
+            <p>Ciśnienie stacyjne przeliczone do średniego poziomu morza (MSL) z uwzględnieniem Międzynarodowej Atmosfery Wzorcowej. Gdy pilot ustawi QNH, wysokościomierz wskaże bezwzględną wysokość n.p.m. lotniska. Jest to dokładnie ta wartość, którą prezentują mapy synoptyczne i nasz kalkulator.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2rem;">Wpływ gwałtownych skoków ciśnienia na samopoczucie (Meteoropatia)</h3>
+        <p>Choć organizm ludzki posiada wbudowane baroreceptory w łuku aorty i zatokach szyjnych, to szybkie zmiany ciśnienia barycznego (np. spadek o ponad 8–12 hPa w ciągu 12 godzin związany z przechodzeniem głębokiego cyklonu atlantyckiego) wywołują u wielu osób silne objawy meteoropatyczne. Do najczęstszych należą: tępe bóle głowy, migreny, senność, wahania ciśnienia tętniczego krwi, a także nasilenie dolegliwości reumatycznych w stawach.</p>
+
+        <h2>Najczęściej zadawane pytania o ciśnienie barometryczne (FAQ)</h2>
+        <div class="faq-item" style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Dlaczego w chłodny dzień ciśnienie zredukowane rośnie szybciej?</h3>
+          <p>Zimne powietrze jest gęstsze i cięższe od ciepłego. W związku z tym słup chłodnego powietrza o wysokości np. 300 metrów wywiera większy nacisk grawitacyjny niż słup powietrza gorącego o tej samej wysokości. Formuła barometryczna uwzględnia w mianowniku średnią temperaturę wirtualną warstwy powietrza, korygując wynik redukcji.</p>
+        </div>
+        <div class="faq-item">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Jaki jest historyczny rekord ciśnienia w Polsce?</h3>
+          <p>Najwyższe ciśnienie zredukowane w powojennej historii Polski zanotowano 23 stycznia 1906 roku w Suwałkach i wyniosło ono aż 1054.4 hPa podczas potężnego wyżu rosyjskiego. Z kolei najniższe ciśnienie zanotowano podczas orkanu w Szczecinie w lutym 1962 roku — spadło ono do zaledwie 960.2 hPa.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: var(--accent);">Dlaczego w samolotach pasażerskich utrzymuje się ciśnienie odpowiadające 2000 m n.p.m.?</h3>
+          <p>Kadłub samolotu komunikacyjnego leci na wysokości przelotowej 10 000–12 000 metrów, gdzie ciśnienie zewnętrzne wynosi zaledwie 200–260 hPa (temperatura -50°C). Ze względów wytrzymałości struktury kadłuba oraz komfortu pasażerów system hermetyzacji (ECS) utrzymuje tzw. wysokość ciśnieniową w kabinie na poziomie ok. 1800–2400 metrów (ok. 750–800 hPa). Różnica ciśnień między wnętrzem a otoczeniem wywiera potężną siłę rozpierającą na poszycie samolotu.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> MeteoLive</span>
+      <span><a href="/">Strona główna</a> · <a href="/pogoda/">Pogoda</a> · <a href="/radar-opadow/">Radar opadów</a> · <a href="/radar-burz/">Radar burz</a> · <a href="/kalkulatory/">Kalkulatory</a> · <a href="/slownik/">Słownik</a> · <a href="/poradniki/">Poradniki</a> · <a href="/skad-bierzemy-dane-pogodowe/">Źródła danych</a> · <a href="/o-nas/">O nas</a> · <a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a> · <a href="/regulamin/">Regulamin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const pStnIn = document.getElementById('baro-p-stn');
+    const altIn = document.getElementById('baro-altitude');
+    const tempIn = document.getElementById('baro-temp');
+
+    const resQnh = document.getElementById('baro-res-qnh');
+    const deltaText = document.getElementById('baro-delta-text');
+
+    function calculateQNH() {
+      const P = parseFloat(pStnIn.value);
+      const h = parseFloat(altIn.value);
+      const T = parseFloat(tempIn.value);
+
+      const g = 9.80665;
+      const Rd = 287.05;
+      const lapse = 0.0065;
+      const T_mean = (T + 273.15) + (lapse * h) / 2.0;
+
+      const QNH = P * Math.exp((g * h) / (Rd * T_mean));
+      const delta = QNH - P;
+
+      resQnh.textContent = `${QNH.toFixed(1)} hPa`;
+      deltaText.textContent = `Korekta wysokościowa: ${delta >= 0 ? '+' : ''}${delta.toFixed(1)} hPa`;
+    }
+
+    pStnIn.addEventListener('input', calculateQNH);
+    altIn.addEventListener('input', calculateQNH);
+    tempIn.addEventListener('input', calculateQNH);
+
+    calculateQNH();
+  </script>
+  <script src="/script.js"></script>
+</body>
+</html>
