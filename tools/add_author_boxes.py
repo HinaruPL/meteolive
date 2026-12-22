@@ -4,8 +4,8 @@ import re
 poradniki_dir = r"C:\Users\fabia\meteolive\poradniki"
 
 author_html = """<div class="author-box" style="margin-top: 1rem; padding: 0.75rem 1.25rem; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--text-dim); gap: 0.5rem;">
-  <div>✍️ <strong>Autor:</strong> Zespół Ekspertów MeteoLive.pl (Dział Synoptyki i Analiz)</div>
-  <div>📅 <strong>Ostatnia aktualizacja:</strong> Wrzesień 2026 · <strong>Weryfikacja:</strong> Standardy IMGW-PIB / WMO</div>
+  <div><strong>Opracowanie:</strong> MeteoLive</div>
+  <div><strong>Ostatnia aktualizacja:</strong> Wrzesień 2026</div>
 </div>"""
 
 updated_count = 0

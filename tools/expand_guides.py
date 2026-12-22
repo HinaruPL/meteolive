@@ -493,8 +493,7 @@ def update_html_file(file_path, slug):
         html = f.read()
         
     # 1. Update MathJax script in the head if not present
-    mathjax_str = """  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    mathjax_str = """  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>"""
     if "MathJax-script" not in html:
         html = re.sub(r'</head>', lambda m: mathjax_str, html, flags=re.IGNORECASE)
