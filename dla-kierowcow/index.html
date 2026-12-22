@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pogoda dla kierowców — Zagrożenia drogowe i warunki jazdy | MeteoLive</title>
-  <meta name="description" content="Kompleksowy poradnik dla kierowców: czarny lód (gołoledź), zjawisko aquaplaningu, mgły marznące oraz droga hamowania w różnych warunkach pogodowych.">
+  <title>Pogoda dla kierowców dziś — warunki na drogach</title>
+  <meta name="description" content="Pogoda dla kierowców na najbliższe 6 godzin: temperatura, opady, wiatr i ryzyko śliskiej drogi w 12 miastach. Sprawdź przed wyjazdem.">
   <link rel="canonical" href="https://meteolive.pl/dla-kierowcow/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Pogoda dla kierowców — Bezpieczeństwo na drodze | MeteoLive">
-  <meta property="og:description" content="Sprawdź warunki na drogach, ryzyko czarnego lodu, aquaplaningu i długość drogi hamowania.">
+  <meta property="og:title" content="Pogoda dla kierowców dziś — warunki na drogach">
+  <meta property="og:description" content="Pogoda dla kierowców na najbliższe 6 godzin: temperatura, opady, wiatr i ryzyko śliskiej drogi w 12 miastach. Sprawdź przed wyjazdem.">
   <meta property="og:url" content="https://meteolive.pl/dla-kierowcow/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,12 +85,21 @@
       <div class="container">
         <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><span>Pogoda dla kierowców</span></nav>
         <span class="eyebrow"><span class="pulse"></span> Bezpieczeństwo ruchu drogowego</span>
-        <h1>Pogoda dla kierowców i warunki na drogach.</h1>
-        <p class="lead">Sprawdź, jak deszcz, śnieg, wiatr boczny i temperatura nawierzchni wpływają na przyczepność i drogę hamowania. Dowiedz się, jak rozpoznać czarny lód i jak bezpiecznie wyjść z aquaplaningu.</p>
+        <h1>Pogoda dla kierowców na dziś.</h1>
+        <p class="lead">Sprawdź przed wyjazdem, gdzie w ciągu 6 godzin może być ślisko, mokro, mgliście lub wietrznie. Niżej dowiesz się, jak rozpoznać czarny lód i co robić przy aquaplaningu.</p>
         <div class="actions">
           <a class="btn primary" href="/radar-opadow/">Radar opadów na trasie</a>
           <a class="btn" href="/ostrzezenia-pogodowe/">Ostrzeżenia IMGW dla kierowców</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
+        <h2>Warunki na drogach: najbliższe 6 godzin</h2>
+        <p>„Możliwa śliskość” pojawia się, gdy temperatura powietrza ma spaść do 2°C lub niżej, a jednocześnie jest wilgotno albo pada. Brak ostrzeżenia nie oznacza, że droga jest bezpieczna: mosty i odcinki leśne zamarzają wcześniej.</p>
+        <div data-warunki="kierowcy"><p class="notice">Wczytuję prognozę…</p></div>
+        <p>Nie ma tu Twojego miasta? Znajdź je w dziale <a href="/pogoda/">Pogoda dla miast</a>. Zamknięcia dróg i utrudnienia sprawdzisz w serwisie GDDKiA.</p>
       </div>
     </section>
 
@@ -197,6 +206,19 @@
 
     <section class="section">
       <div class="container content-card">
+        <h2>Co wozić w aucie zimą?</h2>
+        <ul>
+          <li><strong>Skrobaczka i szczotka:</strong> odśnież całe auto, także dach i światła.</li>
+          <li><strong>Płyn zimowy i sprawne wycieraczki:</strong> letni płyn zamarza w przewodach i na szybie.</li>
+          <li><strong>Kable rozruchowe lub booster:</strong> mróz osłabia akumulator, a stary może nie uruchomić silnika.</li>
+          <li><strong>Latarka, koc i naładowany powerbank:</strong> przydadzą się w wielogodzinnym korku.</li>
+          <li><strong>Łańcuchy śniegowe:</strong> w górach mogą być obowiązkowe. Przećwicz zakładanie przed wyjazdem.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-card">
         <h2>Przydatne narzędzia pogodowe przed wyruszeniem w trasę</h2>
         <div class="grid">
           <a class="card" href="/radar-opadow/">
@@ -243,5 +265,6 @@
     </div>
   </footer>
   <script src="/script.js"></script>
+  <script src="/warunki.js" defer></script>
 </body>
 </html>

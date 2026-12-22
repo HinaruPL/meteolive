@@ -718,3 +718,24 @@ summary::marker { color: var(--accent); }
   }
 }
 
+
+/* Tabela warunków w miastach (warunki.js) */
+[data-warunki] { min-height: 120px; }
+[data-warunki] a { color: var(--accent); }
+.warunki { width: 100%; border-collapse: collapse; margin-top: 18px; }
+.warunki th, .warunki td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+.warunki thead th { color: var(--muted); font-size: 0.86rem; }
+.warunki-tag { display: inline-block; margin: 2px 0; padding: 3px 10px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; color: #07111f; }
+.warunki-good { background: var(--accent-2); }
+.warunki-mid { background: var(--warning); }
+.warunki-bad { background: #ff9c9c; }
+.map-switch { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.map-switch button { font: inherit; font-weight: 800; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
+.map-switch button[aria-pressed="true"] { background: var(--accent); color: #07111f; }
+@media (max-width: 640px) {
+  .warunki thead { display: none; }
+  .warunki tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .warunki th, .warunki td { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; border: 0; }
+  .warunki td { text-align: right; }
+  .warunki td::before { content: attr(data-label); color: var(--muted); text-align: left; }
+}
