@@ -4,6 +4,11 @@
 const yearEl = document.querySelector('[data-year]');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+// Na telefonie menu przewija się w poziomie: pokaż bieżącą pozycję.
+const navEl = document.querySelector('.nav-links');
+const navCurrent = navEl?.querySelector('[aria-current]');
+if (navCurrent) navEl.scrollLeft = navCurrent.offsetLeft - navEl.offsetLeft - 60;
+
 const statusEl = document.querySelector('[data-live-status]');
 if (statusEl) {
   const now = new Date();
@@ -335,12 +340,16 @@ function injectForecastStyles() {
   style.id = 'meteolive-forecast-styles';
   style.textContent = `
     .forecast-widget { margin-top: 0; }
+    .forecast-widget h2 { margin-top: .6rem; }
+    .forecast-widget h3 { margin-top: 1.6rem; }
+    .forecast-metric:first-child strong { font-size: 2.4rem; line-height: 1.1; }
+    .forecast-hour p, .forecast-day p { margin: .35rem 0; }
     .forecast-header, .city-search-actions { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
     .forecast-current { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
     .forecast-metric, .forecast-hour, .forecast-day, .search-result-card { border: 1px solid rgba(148, 163, 184, .18); border-radius: 18px; padding: 1rem; background: rgba(15, 23, 42, .42); }
     .forecast-metric strong { display: block; font-size: 1.45rem; margin-top: .25rem; color: #f8fafc; }
     .forecast-metric span, .forecast-hour span, .forecast-day span, .forecast-source, .city-search-help, .search-result-card span { color: #94a3b8; font-size: .9rem; }
-    .forecast-hours { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .forecast-hours { display: grid; grid-auto-flow: column; grid-auto-columns: 172px; gap: .75rem; margin-top: 1rem; padding-bottom: .75rem; overflow-x: auto; scrollbar-color: rgba(148, 163, 184, .5) transparent; }
     .forecast-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
     .forecast-hour strong, .forecast-day strong, .search-result-card strong { display: block; margin: .35rem 0; color: #f8fafc; }
     .forecast-source { margin-top: 1rem; }
@@ -355,8 +364,8 @@ function injectForecastStyles() {
     .search-result-card { text-decoration: none; color: inherit; }
     .search-result-card:hover { transform: translateY(-2px); }
     @media (max-width: 1100px) { .forecast-current { grid-template-columns: repeat(3, minmax(0, 1fr)); } .forecast-days, .city-search-results { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 800px) { .forecast-current { grid-template-columns: 1fr 1fr; } .forecast-hours, .city-search-results { grid-template-columns: 1fr 1fr; } .forecast-header, .city-search-actions { display: block; } .city-search-form { grid-template-columns: 1fr; } }
-    @media (max-width: 520px) { .forecast-current, .forecast-hours, .forecast-days, .city-search-results { grid-template-columns: 1fr; } }
+    @media (max-width: 800px) { .forecast-current { grid-template-columns: 1fr 1fr; } .city-search-results { grid-template-columns: 1fr 1fr; } .forecast-header, .city-search-actions { display: block; } .city-search-form { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .forecast-current, .forecast-days { grid-template-columns: 1fr 1fr; gap: .6rem; } .forecast-metric, .forecast-hour, .forecast-day { padding: .8rem; } .city-search-results { grid-template-columns: 1fr; } }
   `;
   document.head.appendChild(style);
 }
@@ -523,7 +532,7 @@ function renderForecast(container, cityName, data, lat, lon) {
   const nowBlock = timeseries[0];
   const details = nowBlock.data.instant.details || {};
   const symbol = nowBlock.data.next_1_hours?.summary?.symbol_code || nowBlock.data.next_6_hours?.summary?.symbol_code || '';
-  const nextBlocks = timeseries.slice(0, 4);
+  const nextBlocks = timeseries.slice(0, 12);
   const dailyForecast = buildDailyForecast(timeseries);
   const updatedAt = new Intl.DateTimeFormat('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date());
 
@@ -556,7 +565,7 @@ function renderForecast(container, cityName, data, lat, lon) {
       </div>
       <div class="forecast-metric">
         <span>Wiatr</span>
-        <strong>${Math.round(details.wind_speed || 0)} m/s</strong>
+        <strong>${Math.round((details.wind_speed || 0) * 3.6)} km/h</strong>
       </div>
       <div class="forecast-metric">
         <span>Opad</span>
@@ -575,8 +584,8 @@ function renderForecast(container, cityName, data, lat, lon) {
       </div>
     </div>
 
-    <h3>Prognoza godzinowa</h3>
-    <div class="forecast-hours">
+    <h3>Najbliższe 12 godzin</h3>
+    <div class="forecast-hours" tabindex="0" role="group" aria-label="Prognoza godzinowa, przewijana w poziomie">
       ${nextBlocks.map((block) => {
         const itemDetails = block.data.instant.details || {};
         const itemSymbol = block.data.next_1_hours?.summary?.symbol_code || block.data.next_6_hours?.summary?.symbol_code || '';
@@ -585,7 +594,7 @@ function renderForecast(container, cityName, data, lat, lon) {
             <span>${formatForecastTime(block.time)}</span>
             <strong>${Math.round(itemDetails.air_temperature)}°C</strong>
             <p>${describeWeather(itemSymbol)}</p>
-            <span>Wiatr: ${Math.round(itemDetails.wind_speed || 0)} m/s · Opad: ${getPrecipitation(block).toFixed(1)} mm</span>
+            <span>Wiatr: ${Math.round((itemDetails.wind_speed || 0) * 3.6)} km/h · Opad: ${getPrecipitation(block).toFixed(1)} mm</span>
           </div>
         `;
       }).join('')}

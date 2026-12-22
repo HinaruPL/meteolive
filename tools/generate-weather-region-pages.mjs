@@ -142,7 +142,7 @@ function generateRegionPage(region, cities) {
   <script type="application/ld+json">${JSON.stringify(ldJson)}</script>
 </head>
 <body>
-  <header class="site-header"><div class="container nav"><a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a><nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Radar burz</a><a href="/radar-wiatru/">Radar wiatru</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/kalkulatory/">Kalkulatory</a><a href="/slownik/">Słownik</a><a href="/poradniki/">Poradniki</a></nav></div></header>
+  <header class="site-header"><div class="container nav"><a class="logo" href="/" aria-label="MeteoLive — strona główna"><span class="logo-mark">☁</span><span>MeteoLive</span></a><nav class="nav-links" aria-label="Główna nawigacja"><a href="/pogoda/" aria-current="true">Pogoda</a><a href="/radar-opadow/">Radar opadów</a><a href="/radar-burz/">Burze</a><a href="/radar-wiatru/">Wiatr</a><a href="/ostrzezenia-pogodowe/">Ostrzeżenia</a><a href="/dla-kierowcow/">Dla kierowców</a><a href="/kalkulatory/">Kalkulatory</a><a href="/poradniki/">Poradniki</a></nav></div></header>
 
   <main>
     <section class="hero">

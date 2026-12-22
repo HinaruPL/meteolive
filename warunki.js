@@ -65,6 +65,14 @@
   const tag = (text, kind) => `<span class="warunki-tag warunki-${kind}">${text}</span>`;
 
   const VIEWS = {
+    start: {
+      limit: 7,
+      head: ['Miasto', 'Teraz', 'Opad (6 h)', 'Wiatr'],
+      row(series) {
+        const s = upcoming(series).slice(0, 6);
+        return { sort: 0, cells: [`<strong>${num(s[0].temp)}°C</strong>`, `${num(s.reduce((sum, p) => sum + p.rain, 0), 1)} mm`, `${num(s[0].wind)} km/h`] };
+      }
+    },
     wiatr: {
       head: ['Miasto', 'Teraz', 'Kierunek (skąd wieje)', 'Najsilniej w ciągu 12 h'],
       row(series) {
@@ -112,10 +120,10 @@
     const view = VIEWS[mode];
     const rows = CITIES.filter(([slug]) => data[slug] && upcoming(data[slug]).length)
       .map(([slug, name]) => ({ slug, name, row: view.row(data[slug]) }))
-      .filter((r) => r.row).sort((a, b) => a.row.sort - b.row.sort);
+      .filter((r) => r.row).sort((a, b) => a.row.sort - b.row.sort).slice(0, view.limit);
     if (!rows.length) throw new Error('brak wierszy');
     const time = new Date(savedAt).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' });
-    box.innerHTML = `<div class="warunki-scroll"><table class="warunki"><thead><tr>${view.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${
+    box.innerHTML = `<div class="warunki-scroll"><table class="warunki${view.head.length > 4 ? ' warunki-stos' : ''}"><thead><tr>${view.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${
       rows.map((r) => `<tr><th scope="row"><a href="/pogoda/${r.slug}/">${r.name}</a></th>${r.row.cells.map((c, i) => `<td data-label="${view.head[i + 1]}">${c}</td>`).join('')}</tr>`).join('')
     }</tbody></table></div><p class="notice">Pobrano o ${time}. Prognoza modelowa, nie pomiar. Dane: <a href="https://api.met.no/" rel="nofollow noopener">MET Norway</a> (CC BY 4.0), przetworzone przez MeteoLive.</p>`;
   }
