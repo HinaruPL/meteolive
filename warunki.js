@@ -82,6 +82,7 @@
         const wind = Math.max(...s.map((p) => p.wind));
         const tags = [];
         if (min <= 2 && (rain > 0 || s.some((p) => p.hum >= 90))) tags.push(tag('możliwa śliskość', 'bad'));
+        else if (min <= 0) tags.push(tag('mróz', 'mid'));
         if (s.some((p) => p.fog >= 50)) tags.push(tag('mgła', 'mid'));
         if (rain >= 5 || s.some((p) => p.rain >= 2)) tags.push(tag('intensywny opad', 'mid'));
         else if (rain >= 0.2) tags.push(tag('mokra droga', 'mid'));
